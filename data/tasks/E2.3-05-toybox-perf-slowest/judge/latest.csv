@@ -1,0 +1,15 @@
+endpoint,requests,p95_ms,errors
+/api/cart,2210,412.38,5
+/api/search,6120,412.5,14
+/api/login,1010,97.2,0
+/api/checkout,705,412.07,9
+/api/export,9,2210.4,1
+/api/products,8120,388.9,3
+/api/orders,1660,388.15,6
+/api/admin/audit,41,1500.25,0
+/api/profile,930,388.6,1
+/api/recommend,3300,97.85,2
+/api/reviews,49,600.5,0
+/api/wishlist,51,97.4,0
+/healthz,14400,4.75,0
+/api/inventory,2500,55.3,0

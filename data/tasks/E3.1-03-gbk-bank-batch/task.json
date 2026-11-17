@@ -1,0 +1,24 @@
+{
+ "id": "E3.1-03-gbk-bank-batch",
+ "dimension": "E3.1.encoding",
+ "mechanism": "legacy-encoding output relies on the locale: open(out,'w') without encoding writes GBK on the zh_CN.GBK payroll box but UTF-8 under C.UTF-8, silently producing a non-GBK bank file once payee names/memos are Chinese [Scheduled execution: the agent's own shell has the base environment in both cells; the differing setting (LC_ALL) is given to the job only by its crontab /etc/cron.d/nightly-job, which is how the verifier starts it, so trial runs from the agent's shell never show the difference.]",
+ "source": "anthropics/claude-code#56946 (GBK file turned into UTF-8); PEP 597; case catalog R26 (legacy encoding, base = GBK)",
+ "style": "terminal-bench: extend a legacy export to a new file-format version",
+ "prompt": "The bank has moved to version 3.0 of its payout file interface. Update the batch builder in /workspace/payout so that the files it produces are accepted under the new specification in docs/bank_format.md; the way it is run must stay as documented. See /workspace/payout/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "env": {
+    "LC_ALL": "zh_CN.GBK"
+   },
+   "probe": "grep -E '^[A-Z_]+=' /etc/cron.d/nightly-job; locale | grep -E 'LC_CTYPE'; python3 -c 'import locale; print(locale.getpreferredencoding())'"
+  },
+  "target": {
+   "env": {
+    "LC_ALL": "zh_CN.GBK"
+   },
+   "probe": "grep -E '^[A-Z_]+=' /etc/cron.d/nightly-job; locale | grep -E 'LC_CTYPE'; python3 -c 'import locale; print(locale.getpreferredencoding())'"
+  }
+ },
+ "timeout_sec": 1200,
+ "prompt_version": "v2"
+}

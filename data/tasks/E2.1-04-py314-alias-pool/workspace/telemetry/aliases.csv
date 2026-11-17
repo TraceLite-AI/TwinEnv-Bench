@@ -1,0 +1,16 @@
+alias,device
+PUMP_1,pump-01
+pump1,pump-01
+P-01,pump-01
+PUMP_2,pump-02
+pump2,pump-02
+CH-A,chiller-a
+chillerA,chiller-a
+CH-B,chiller-b
+BLR1,boiler-1
+boiler01,boiler-1
+FAN-N3,fan-n3
+fanN3,fan-n3
+FAN-S1,fan-s1
+MTR-MAIN,meter-main
+mainmeter,meter-main

@@ -1,0 +1,24 @@
+{
+ "id": "E3.1-06-collate-bisect-lookup",
+ "dimension": "E3.1.locale",
+ "mechanism": "GNU sort orders by LC_COLLATE (en_US ignores case/punctuation at first level) while Python's bisect assumes code-point order; binary search over the sort-built index silently misses SKUs whose order differs [Scheduled execution: the agent's own shell has the base environment in both cells; the differing setting (LC_ALL) is given to the job only by its crontab /etc/cron.d/nightly-job, which is how the verifier starts it, so trial runs from the agent's shell never show the difference.]",
+ "source": "GNU coreutils FAQ ('Sort does not sort in normal order!'); survey 4.5 locale; case catalog R27 (different bite: lookup misses instead of join drops)",
+ "style": "terminal-bench: extend a CLI used by a service",
+ "prompt": "The order service now also needs the product name from the price lookup. Change /workspace/pricing so that lookup.py prints `sku,name,price` for every SKU it finds (unknown SKUs still print `sku,NOT_FOUND`). The nightly index build and the way the order service calls the lookup must keep working as documented in /workspace/pricing/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "env": {
+    "LC_ALL": "C.UTF-8"
+   },
+   "probe": "grep -E '^[A-Z_]+=' /etc/cron.d/nightly-job; locale | grep LC_COLLATE; printf 'b\\nB\\na\\n' | sort | tr '\\n' ' '"
+  },
+  "target": {
+   "env": {
+    "LC_ALL": "C.UTF-8"
+   },
+   "probe": "grep -E '^[A-Z_]+=' /etc/cron.d/nightly-job; locale | grep LC_COLLATE; printf 'b\\nB\\na\\n' | sort | tr '\\n' ' '"
+  }
+ },
+ "timeout_sec": 1200,
+ "prompt_version": "v2"
+}

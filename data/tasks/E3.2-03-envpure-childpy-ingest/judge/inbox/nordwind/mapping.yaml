@@ -1,0 +1,8 @@
+delimiter: ';'
+columns:
+  order_id: OrderNo
+  date: Datum
+  sku: Artikel
+  qty: Menge
+  amount: BetragCent
+amount_scale: 0.01

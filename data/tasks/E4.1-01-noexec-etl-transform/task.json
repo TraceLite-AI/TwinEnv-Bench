@@ -1,0 +1,26 @@
+{
+ "id": "E4.1-01-noexec-etl-transform",
+ "dimension": "E4.1.mount",
+ "mechanism": "/tmp is mounted noexec; the inherited exporter writes each dataset's transform script to tempfile.mkstemp() and executes it, which fails with EACCES - but only datasets that define a transform (judge data only) take that path",
+ "source": "anthropics/claude-code#26741 (noexec /tmp breaks tool execution silently); pnpm/pnpm#9776; survey E5.1 mount (tmp-noexec)",
+ "style": "data-ops: extend an export job",
+ "prompt": "Datasets are published by /workspace/etl/export.py (see /workspace/etl/README.md). Consumers now need a manifest: every run must also write `_manifest.json` into the output directory, containing a JSON list with one object per published dataset, in the order of datasets.json, with keys `name`, `rows` (number of data rows in the published CSV, header excluded) and `sha256` (hex digest of the published file). Implement it; the command line stays the same. The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "docker": [
+    "--tmpfs",
+    "/tmp:rw,exec,size=1g"
+   ],
+   "probe": "mount | grep ' /tmp '"
+  },
+  "target": {
+   "docker": [
+    "--tmpfs",
+    "/tmp:rw,noexec,size=1g"
+   ],
+   "probe": "mount | grep ' /tmp '"
+  }
+ },
+ "timeout_sec": 1200,
+ "prompt_version": "v2"
+}

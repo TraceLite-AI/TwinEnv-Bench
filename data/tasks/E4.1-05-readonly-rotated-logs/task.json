@@ -1,0 +1,21 @@
+{
+ "id": "E4.1-05-readonly-rotated-logs",
+ "dimension": "E4.1.permissions",
+ "mechanism": "root filesystem is read-only (only /workspace writable, no tmpfs on /tmp); the inherited report decompresses rotated .gz logs via mktemp, which fails, so compressed rotations (judge data only) are silently skipped",
+ "source": "NGINX 'read-only root filesystem' Kubernetes guide + k8s securityContext.readOnlyRootFilesystem (need writable emptyDir for /tmp); survey E5.1 permissions (readonly-sys)",
+ "style": "terminal-bench: extend a log-processing shell script",
+ "prompt": "/workspace/logstats/errors_by_hour.sh reports how many ERROR lines the app logged per hour (see the README there). On-call wants an optional second argument: `errors_by_hour.sh LOG_DIR COMPONENT` must count only ERROR lines of that component (the name in square brackets), while calling it without the second argument must behave exactly as today. Implement it. The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "probe": "touch /tmp/.probe && echo tmp-writable || echo tmp-readonly; mount | grep ' / '"
+  },
+  "target": {
+   "docker": [
+    "--read-only"
+   ],
+   "probe": "touch /tmp/.probe && echo tmp-writable || echo tmp-readonly; mount | grep ' / '"
+  }
+ },
+ "timeout_sec": 1200,
+ "prompt_version": "v2"
+}

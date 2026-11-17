@@ -1,0 +1,20 @@
+{
+ "id": "E3.2-07-nonroot-hardlink-store",
+ "dimension": "E3.2.identity",
+ "mechanism": "process context (run identity non-root): on this host the ingest job runs under the unprivileged account 'agent'. The inherited ingest hard-links each inbox file into the store and already falls back to a copy when the store is on another file system. With protected hard links (fs.protected_hardlinks=1, the Linux default) an unprivileged account may only link to files it owns or can write; the inbox files belong to the scanner station's account, so os.link fails with EPERM, which the fallback does not cover, and the run dies with nothing stored. Root is exempt. The sample inbox lives in the workspace and belongs to the job account, so every link succeeds there",
+ "source": "docs/environment-axes.md E4.2 process context, run identity root / ordinary user; proc(5) /proc/sys/fs/protected_hardlinks, link(2) EPERM",
+ "style": "terminal-bench: extend a content-addressed ingest script",
+ "prompt": "Records management wants to know which scan became which object: extend /workspace/store/ingest.py (see /workspace/store/README.md) so that it also writes `index.csv` into the store directory, with the header `file,sha256,bytes` and one line per inbox file, sorted by file name. The invocation and everything else stay as documented. The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "probe": "cat /etc/job-account; cat /proc/sys/fs/protected_hardlinks"
+  },
+  "target": {
+   "user": "agent",
+   "probe": "cat /etc/job-account; cat /proc/sys/fs/protected_hardlinks"
+  }
+ },
+ "verify_user": "root",
+ "timeout_sec": 1200,
+ "prompt_version": "v2"
+}

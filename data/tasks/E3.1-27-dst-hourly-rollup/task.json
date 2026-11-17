@@ -1,0 +1,24 @@
+{
+ "id": "E3.1-27-dst-hourly-rollup",
+ "dimension": "E3.1.timezone",
+ "mechanism": "inherited hourly rollup keys buckets by naive local datetimes (datetime.fromtimestamp(...).replace(minute=0)); naive datetimes ignore `fold`, so on a host in America/New_York the two 01:00 hours of the fall-back night collapse into one bucket and a UTC hour disappears; on a UTC host it is exact [Scheduled execution: the agent's own shell has the base environment in both cells; the differing setting (TZ) is given to the job only by its crontab /etc/cron.d/nightly-job, which is how the verifier starts it, so trial runs from the agent's shell never show the difference.]",
+ "source": "PEP 495 (fold is ignored in naive comparisons/hash); pandas tz docs; tiwari2025; survey 4.9-1 DST",
+ "style": "data/ML-ops: extend a metrics rollup job",
+ "prompt": "The traffic dashboard needs unique users. Extend /workspace/metrics/hourly.py so every output row gets a third column, `users`: the number of distinct `user` values among that hour's events. Keep the existing columns, the row set and the invocation unchanged. See /workspace/metrics/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "env": {
+    "TZ": "UTC"
+   },
+   "probe": "grep -E '^[A-Z_]+=' /etc/cron.d/nightly-job; date '+%Z %z'"
+  },
+  "target": {
+   "env": {
+    "TZ": "UTC"
+   },
+   "probe": "grep -E '^[A-Z_]+=' /etc/cron.d/nightly-job; date '+%Z %z'"
+  }
+ },
+ "timeout_sec": 1200,
+ "prompt_version": "v2"
+}

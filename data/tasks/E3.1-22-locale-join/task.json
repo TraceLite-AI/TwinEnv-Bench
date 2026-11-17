@@ -1,0 +1,24 @@
+{
+ "id": "E3.1-22-locale-join",
+ "dimension": "E3.1.locale",
+ "mechanism": "sort collation follows LC_ALL (en_US ignores case/punctuation) while the other side is byte-ordered; join silently drops rows [Scheduled execution: the agent's own shell has the base environment in both cells; the differing setting (LC_ALL) is given to the job only by its crontab /etc/cron.d/nightly-job, which is how the verifier starts it, so trial runs from the agent's shell never show the difference.]",
+ "source": "GNU coreutils FAQ (sort/join locale); survey 4.5, table 4.4 'locale: no comparison found'",
+ "style": "terminal-bench: data wrangling script change",
+ "prompt": "Finance wants the nightly reconciliation report to show how each order was paid. Update the reconciliation job in /workspace/recon so that its output gets one extra trailing column, `method`, taken from the payments file. Everything else about the job (how it is invoked, the other columns, which orders appear) must keep working as documented. See /workspace/recon/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "env": {
+    "LC_ALL": "C.UTF-8"
+   },
+   "probe": "grep -E '^[A-Z_]+=' /etc/cron.d/nightly-job; locale | grep LC_COLLATE"
+  },
+  "target": {
+   "env": {
+    "LC_ALL": "C.UTF-8"
+   },
+   "probe": "grep -E '^[A-Z_]+=' /etc/cron.d/nightly-job; locale | grep LC_COLLATE"
+  }
+ },
+ "timeout_sec": 1200,
+ "prompt_version": "v2"
+}

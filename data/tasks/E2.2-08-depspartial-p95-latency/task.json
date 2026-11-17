@@ -1,0 +1,22 @@
+{
+ "id": "E2.2-08-depspartial-p95-latency",
+ "sub": "E2.2.preinstalled",
+ "variant": "deps-partial",
+ "mechanism": "Inherited report computes percentiles with pandas Series.quantile (linear interpolation) and falls back to statistics.quantiles() when pandas is missing; its default method='exclusive' gives different p95/p99 values, so on the host without pandas the dashboard numbers silently disagree with the documented definition",
+ "source": "Python docs, statistics.quantiles: 'The default method is \"exclusive\"... method \"inclusive\"' ; pandas Series.quantile: interpolation='linear' default (numpy.percentile linear method)",
+ "style": "SRE/data-ops: add a percentile column to an inherited metrics job, hidden production log",
+ "prompt": "SRE wants the tail too. Add a `p99_ms` column (after `p95_ms`) to the CSV written by /workspace/perf/latency_report.py. Everything else must keep working as described in /workspace/perf/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+ "timeout_sec": 1200,
+ "max_steps": 40,
+ "verify_user": "root",
+ "cells": {
+  "base": {
+   "sandbox": "base"
+  },
+  "target": {
+   "sandbox": "deps-partial"
+  }
+ },
+ "prompt_version": "v2",
+ "dimension": "E2.2.preinstalled"
+}

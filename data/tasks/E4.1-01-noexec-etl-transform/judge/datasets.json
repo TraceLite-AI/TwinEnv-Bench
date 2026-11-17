@@ -1,0 +1,25 @@
+[
+  {
+    "name": "customers_public",
+    "source": "sources/customers.csv",
+    "transform": "#!/usr/bin/env python3\n# drop personal data before publishing\nimport csv, sys\nr = csv.reader(sys.stdin); w = csv.writer(sys.stdout, lineterminator='\\n')\nfor row in r:\n    w.writerow([row[0], row[2], row[4]])\n"
+  },
+  {
+    "name": "products",
+    "source": "sources/products.csv"
+  },
+  {
+    "name": "products_active",
+    "source": "sources/products.csv",
+    "transform": "#!/usr/bin/awk -f\nBEGIN { FS = OFS = \",\" }\nNR == 1 || $4 == \"active\" { print }\n"
+  },
+  {
+    "name": "orders",
+    "source": "sources/orders.csv"
+  },
+  {
+    "name": "orders_bulk",
+    "source": "sources/orders.csv",
+    "transform": "#!/bin/sh\n# bulk orders only\nIFS= read -r header\nprintf '%s\\n' \"$header\"\ngrep -E ',[5-9]$'\n"
+  }
+]

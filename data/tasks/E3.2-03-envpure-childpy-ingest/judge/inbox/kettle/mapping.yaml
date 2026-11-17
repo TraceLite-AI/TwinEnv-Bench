@@ -1,0 +1,6 @@
+columns:
+  order_id: id
+  date: day
+  sku: product
+  qty: units
+  amount: total_eur

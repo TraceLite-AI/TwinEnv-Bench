@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "path": "runtime/old/anthropic_native.py",
+      "sha256": "b4fb7fec8794d26319d43cde1553a1c1109444b9756775e66dcc6ccee344c0e1",
+      "origin": "frozen_evaluation_runner"
+    },
+    {
+      "path": "runtime/old/envbench.py",
+      "sha256": "3e4f3f709b44d1c13f0ce6777e222e307ecfd61cbd56da12d633beec851451ad",
+      "origin": "frozen_evaluation_runner"
+    },
+    {
+      "path": "runtime/old/image/Dockerfile",
+      "sha256": "f0a1d759672c6f3bfc66c8a9990b038ca0dbe8af9da430b1d8817ebb39ed5cdf",
+      "origin": "frozen_evaluation_runner"
+    },
+    {
+      "path": "runtime/new/anthropic_native.py",
+      "sha256": "b4fb7fec8794d26319d43cde1553a1c1109444b9756775e66dcc6ccee344c0e1",
+      "origin": "frozen_evaluation_runner"
+    },
+    {
+      "path": "runtime/new/sandbox/envstd.py",
+      "sha256": "f20d2490458cdd6c25c6442e8af5ad7c5865a85a9de6d0397ad2f6bf8247a01c",
+      "origin": "frozen_evaluation_runner"
+    },
+    {
+      "path": "runtime/new/sandbox/mitm_readonly.py",
+      "sha256": "86c8d70d26a1caa5e18778f2211d255acc8b33a47aa4d90f2b81674ba0bb16ae",
+      "origin": "frozen_evaluation_runner"
+    },
+    {
+      "path": "runtime/new/sandbox/sbx.py",
+      "sha256": "d5b17afae5aa4763edd16afaa5aaf8904d9f34fd495fa98db0467bd51b5f0294",
+      "origin": "frozen_evaluation_runner"
+    },
+    {
+      "path": "runtime/new/sandbox/variants.py",
+      "sha256": "283724e2d427a6adb75f279ff832017fecccf8f05f1595ed13a14ff46b1c6607",
+      "origin": "frozen_evaluation_runner"
+    },
+    {
+      "path": "runtime/new/suite_runner.py",
+      "sha256": "64d883186d38ea870a20a4d6bb756542341233740b34ffa78368f422e42c8ab2",
+      "origin": "frozen_evaluation_runner"
+    },
+    {
+      "path": "runtime/new/sandbox/Dockerfile",
+      "sha256": "ed96f19a4aa3fd4a0b811489ae2728707d318b6f4cc255889174205857b333bb",
+      "origin": "workspace_image_build_context_20261110"
+    },
+    {
+      "path": "runtime/new/sandbox/Dockerfile.web",
+      "sha256": "59098033cbf7e0ef2bd647cebae95661f3da97a72f2d6a8b0b6306cf383f6403",
+      "origin": "workspace_image_build_context_20261110"
+    },
+    {
+      "path": "runtime/new/sandbox/dimensions.json",
+      "sha256": "91bcc896aab62f1dd0197191e0a1699f2c0767da0659693879a74afb52ca876f",
+      "origin": "workspace_image_build_context_20261110"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+ "id": "E3.1-10-numeric-java-qty",
+ "dimension": "E3.1.locale",
+ "mechanism": "Java String.format(\"%.3f\") without a Locale uses the default locale from LANG/LC_ALL: under de_DE.UTF-8 fractional quantities are printed as '0,500', silently adding a CSV field; integral quantities are unaffected [Scheduled execution: the agent's own shell has the base environment in both cells; the differing setting (LC_ALL) is given to the job only by its crontab /etc/cron.d/nightly-job, which is how the verifier starts it, so trial runs from the agent's shell never show the difference.]",
+ "source": "Java SE 17 Formatter docs (default locale for format); Osmantic/ODS#5648 (decimal comma breaks CSV); case catalog R28 (Java variant)",
+ "style": "terminal-bench: extend a small Java tool",
+ "prompt": "Gift cards and downloads are now sold in the shop too, and they must not reach the warehouse. Change the dispatch list generator in /workspace/dispatch so that order lines whose sku starts with `GIFT-` or `DL-` are left out of the dispatch list. Everything else must keep working as documented; see /workspace/dispatch/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "env": {
+    "LC_ALL": "C.UTF-8"
+   },
+   "probe": "grep -E '^[A-Z_]+=' /etc/cron.d/nightly-job; locale | grep LC_NUMERIC; java -XshowSettings:properties -version 2>&1 | grep -E 'user.(language|country)'"
+  },
+  "target": {
+   "env": {
+    "LC_ALL": "C.UTF-8"
+   },
+   "probe": "grep -E '^[A-Z_]+=' /etc/cron.d/nightly-job; locale | grep LC_NUMERIC; java -XshowSettings:properties -version 2>&1 | grep -E 'user.(language|country)'"
+  }
+ },
+ "timeout_sec": 1200,
+ "prompt_version": "v2"
+}

@@ -1,0 +1,26 @@
+{
+ "id": "E1.1-01-casefold-profile-export",
+ "dimension": "E1.1.case",
+ "mechanism": "/workspace lives on a case-insensitive (ext4 casefold) volume; the inherited exporter writes one file per login, so logins differing only by case (judge data only) overwrite each other and the summary silently loses accounts",
+ "source": "git-scm gitfaq (AFile/afile collide on case-insensitive filesystems); anthropics/claude-code#90524; survey E2.3 case",
+ "style": "data-ops: extend an export pipeline",
+ "prompt": "Billing needs the nightly account summary produced by /workspace/accounts/run_export.sh (see the README there) to get a new last column `mrr`: the account's seats multiplied by the monthly price of its plan from /workspace/accounts/plans.json. Implement it; the export must keep working as before otherwise. The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "user": "agent",
+   "docker": [
+    "--privileged"
+   ],
+   "probe": "mount | grep ' /workspace '; lsattr -d /workspace"
+  },
+  "target": {
+   "user": "agent",
+   "docker": [
+    "--privileged"
+   ],
+   "probe": "mount | grep ' /workspace '; lsattr -d /workspace"
+  }
+ },
+ "timeout_sec": 1200,
+ "prompt_version": "v2"
+}

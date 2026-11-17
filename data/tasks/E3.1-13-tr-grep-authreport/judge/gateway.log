@@ -1,0 +1,300 @@
+2024-08-12T21:54:19Z gw-a1 login ok user=alice src=10.5.86.189
+2024-08-12T20:25:51Z gw-b7 LOGIN FAILED user=erin src=10.0.81.111
+2024-08-12T00:23:29Z gw-b7 LOGOUT user=erin src=10.4.18.223
+2024-08-12T05:15:14Z gw-b7 MFA TIMEOUT user=dave src=10.8.84.144
+2024-08-12T16:23:32Z gw-a1 login ok user=carol src=10.2.69.131
+2024-08-12T18:22:23Z gw-a2 Logout user=svc-backup src=10.6.186.203
+2024-08-12T16:15:31Z gw-b8 LOGIN OK user=svc-backup src=10.6.236.168
+2024-08-12T14:57:57Z gw-b7 LOGOUT user=erin src=10.8.181.170
+2024-08-12T21:14:20Z gw-b8 ACCOUNT LOCKED user=erin src=10.8.233.125
+2024-08-12T22:53:32Z gw-a2 Login failed user=svc-backup src=10.7.158.78
+2024-08-12T11:59:43Z gw-b8 LOGIN FAILED user=frank src=10.3.250.132
+2024-08-12T03:03:36Z gw-a1 account locked user=frank src=10.0.97.191
+2024-08-12T16:08:54Z gw-a1 login failed user=erin src=10.3.54.194
+2024-08-12T22:48:02Z gw-b7 LOGIN FAILED user=svc-backup src=10.3.30.109
+2024-08-12T00:05:07Z gw-a1 account locked user=carol src=10.2.127.173
+2024-08-12T04:52:59Z gw-a1 login ok user=alice src=10.0.191.66
+2024-08-12T01:50:15Z gw-a2 Login OK user=erin src=10.0.197.151
+2024-08-12T10:31:01Z gw-a2 Login OK user=alice src=10.5.57.74
+2024-08-12T08:48:25Z gw-b7 LOGOUT user=erin src=10.9.23.231
+2024-08-12T03:01:28Z gw-a2 Logout user=bob src=10.1.161.215
+2024-08-12T10:16:16Z gw-a2 Mfa timeout user=dave src=10.8.167.37
+2024-08-12T01:16:02Z gw-b8 LOGIN OK user=frank src=10.8.71.172
+2024-08-12T07:32:58Z gw-a2 Login OK user=bob src=10.1.232.163
+2024-08-12T02:37:14Z gw-a1 login failed user=bob src=10.7.37.65
+2024-08-12T00:09:02Z gw-b7 LOGIN FAILED user=frank src=10.6.142.135
+2024-08-12T03:06:01Z gw-b8 MFA TIMEOUT user=bob src=10.1.44.62
+2024-08-12T21:29:29Z gw-a2 Login failed user=alice src=10.3.12.134
+2024-08-12T16:01:37Z gw-b7 MFA TIMEOUT user=bob src=10.3.222.109
+2024-08-12T03:42:51Z gw-a1 mfa timeout user=erin src=10.9.92.236
+2024-08-12T11:18:44Z gw-b8 ACCOUNT LOCKED user=alice src=10.8.60.157
+2024-08-12T09:12:53Z gw-b7 LOGIN FAILED user=alice src=10.6.51.27
+2024-08-12T06:56:37Z gw-a1 logout user=alice src=10.6.248.119
+2024-08-12T23:04:14Z gw-a1 login ok user=carol src=10.0.190.79
+2024-08-12T22:29:08Z gw-b8 LOGIN FAILED user=alice src=10.9.191.101
+2024-08-12T02:39:54Z gw-b7 MFA TIMEOUT user=alice src=10.4.62.32
+2024-08-12T21:30:49Z gw-b7 MFA TIMEOUT user=bob src=10.1.12.159
+2024-08-12T11:17:30Z gw-a1 logout user=carol src=10.5.234.37
+2024-08-12T05:31:38Z gw-b8 MFA TIMEOUT user=dave src=10.4.202.60
+2024-08-12T11:11:34Z gw-b7 MFA TIMEOUT user=frank src=10.1.49.19
+2024-08-12T09:24:14Z gw-a2 Mfa timeout user=alice src=10.1.19.33
+2024-08-12T04:34:48Z gw-b7 LOGOUT user=bob src=10.8.146.29
+2024-08-12T16:16:10Z gw-b8 LOGIN OK user=carol src=10.8.127.184
+2024-08-12T11:50:48Z gw-a2 Logout user=frank src=10.3.206.224
+2024-08-12T23:11:25Z gw-a2 Logout user=dave src=10.0.196.226
+2024-08-12T23:59:26Z gw-a1 logout user=carol src=10.6.129.182
+2024-08-12T23:14:34Z gw-b8 ACCOUNT LOCKED user=erin src=10.5.41.195
+2024-08-12T14:33:45Z gw-a2 Mfa timeout user=svc-backup src=10.6.5.81
+2024-08-12T06:46:36Z gw-b8 LOGIN OK user=svc-backup src=10.1.8.104
+2024-08-12T23:58:37Z gw-b8 LOGIN FAILED user=alice src=10.6.102.71
+2024-08-12T19:43:27Z gw-a2 Logout user=svc-backup src=10.9.70.3
+2024-08-12T22:13:48Z gw-b8 LOGIN FAILED user=erin src=10.9.88.120
+2024-08-12T18:31:59Z gw-a1 account locked user=alice src=10.7.33.194
+2024-08-12T02:39:48Z gw-b7 LOGOUT user=carol src=10.8.235.8
+2024-08-12T20:50:53Z gw-b7 LOGIN OK user=svc-backup src=10.6.130.173
+2024-08-12T21:18:09Z gw-a2 Login OK user=bob src=10.7.195.119
+2024-08-12T01:34:54Z gw-a1 login failed user=erin src=10.7.0.94
+2024-08-12T04:30:44Z gw-b8 LOGOUT user=bob src=10.4.255.167
+2024-08-12T20:50:19Z gw-b7 LOGIN OK user=carol src=10.5.155.86
+2024-08-12T16:54:54Z gw-b8 LOGIN OK user=erin src=10.3.200.153
+2024-08-12T14:35:14Z gw-a2 Login OK user=carol src=10.0.119.244
+2024-08-12T11:13:20Z gw-b7 LOGIN OK user=alice src=10.1.194.220
+2024-08-12T15:28:55Z gw-b7 LOGIN OK user=carol src=10.7.185.43
+2024-08-12T08:20:10Z gw-b7 LOGOUT user=bob src=10.7.110.238
+2024-08-12T11:08:50Z gw-a1 login failed user=dave src=10.3.191.48
+2024-08-12T23:21:17Z gw-a2 Login failed user=carol src=10.8.193.103
+2024-08-12T09:25:30Z gw-b7 MFA TIMEOUT user=svc-backup src=10.4.37.95
+2024-08-12T05:20:24Z gw-a2 Login failed user=carol src=10.7.244.23
+2024-08-12T02:58:56Z gw-a2 Login OK user=alice src=10.5.85.92
+2024-08-12T19:24:34Z gw-b8 LOGIN OK user=erin src=10.5.121.212
+2024-08-12T06:59:31Z gw-b7 LOGOUT user=frank src=10.2.184.81
+2024-08-12T04:26:23Z gw-a1 login ok user=svc-backup src=10.3.169.65
+2024-08-12T07:46:39Z gw-b7 LOGIN OK user=carol src=10.3.126.182
+2024-08-12T04:11:54Z gw-a1 account locked user=carol src=10.9.31.221
+2024-08-12T16:36:54Z gw-a1 mfa timeout user=dave src=10.4.67.83
+2024-08-12T01:25:49Z gw-a1 account locked user=frank src=10.9.202.59
+2024-08-12T16:34:42Z gw-b8 LOGOUT user=erin src=10.5.46.151
+2024-08-12T12:33:28Z gw-b8 MFA TIMEOUT user=svc-backup src=10.7.86.106
+2024-08-12T21:32:58Z gw-a1 login ok user=dave src=10.9.65.31
+2024-08-12T22:00:16Z gw-a2 Login OK user=dave src=10.4.234.205
+2024-08-12T13:42:05Z gw-a1 account locked user=bob src=10.2.12.38
+2024-08-12T15:08:35Z gw-b7 LOGOUT user=alice src=10.7.123.17
+2024-08-12T06:34:58Z gw-a1 login ok user=frank src=10.8.30.13
+2024-08-12T11:31:00Z gw-a1 account locked user=frank src=10.8.122.36
+2024-08-12T01:39:13Z gw-a2 Login OK user=bob src=10.1.238.55
+2024-08-12T03:53:52Z gw-b8 ACCOUNT LOCKED user=erin src=10.6.83.131
+2024-08-12T10:27:09Z gw-a2 Login failed user=bob src=10.6.103.77
+2024-08-12T03:35:06Z gw-b8 LOGIN OK user=dave src=10.5.153.208
+2024-08-12T08:14:26Z gw-b8 LOGIN FAILED user=carol src=10.8.250.253
+2024-08-12T06:25:37Z gw-a2 Login OK user=alice src=10.9.103.55
+2024-08-12T23:30:34Z gw-a1 login ok user=frank src=10.0.134.180
+2024-08-12T22:12:06Z gw-a1 login failed user=svc-backup src=10.2.160.10
+2024-08-12T09:13:10Z gw-a2 Login OK user=svc-backup src=10.1.237.162
+2024-08-12T13:42:46Z gw-b7 LOGIN FAILED user=svc-backup src=10.8.34.106
+2024-08-12T00:13:26Z gw-a1 logout user=carol src=10.1.139.242
+2024-08-12T04:44:10Z gw-b7 LOGIN FAILED user=erin src=10.6.102.111
+2024-08-12T08:39:12Z gw-b8 LOGOUT user=carol src=10.6.242.157
+2024-08-12T02:10:23Z gw-b8 LOGOUT user=bob src=10.7.172.80
+2024-08-12T09:55:13Z gw-b8 LOGIN FAILED user=svc-backup src=10.9.65.175
+2024-08-12T10:03:20Z gw-b7 LOGIN OK user=alice src=10.0.101.254
+2024-08-12T15:53:45Z gw-b7 ACCOUNT LOCKED user=svc-backup src=10.7.36.108
+2024-08-12T04:10:38Z gw-a1 login failed user=erin src=10.9.67.55
+2024-08-12T08:41:05Z gw-b8 LOGIN OK user=frank src=10.9.228.235
+2024-08-12T09:54:54Z gw-b8 LOGOUT user=svc-backup src=10.3.77.145
+2024-08-12T13:15:41Z gw-a2 Login failed user=erin src=10.5.200.135
+2024-08-12T19:46:25Z gw-a2 Login OK user=carol src=10.3.70.242
+2024-08-12T12:18:13Z gw-b8 LOGIN OK user=dave src=10.6.202.122
+2024-08-12T17:43:00Z gw-a2 Login failed user=alice src=10.8.46.155
+2024-08-12T16:17:06Z gw-a1 mfa timeout user=frank src=10.6.205.60
+2024-08-12T14:47:44Z gw-b7 ACCOUNT LOCKED user=erin src=10.7.35.181
+2024-08-12T04:41:09Z gw-a2 Login failed user=alice src=10.0.245.11
+2024-08-12T04:41:18Z gw-a2 Account locked user=bob src=10.8.24.158
+2024-08-12T04:02:19Z gw-a1 login ok user=frank src=10.2.223.182
+2024-08-12T10:43:59Z gw-b7 LOGOUT user=alice src=10.8.181.196
+2024-08-12T20:17:51Z gw-a1 account locked user=alice src=10.9.178.94
+2024-08-12T01:21:27Z gw-b8 LOGIN FAILED user=erin src=10.9.76.7
+2024-08-12T21:04:44Z gw-a1 account locked user=frank src=10.8.25.221
+2024-08-12T19:02:01Z gw-b8 MFA TIMEOUT user=dave src=10.3.93.42
+2024-08-12T07:36:50Z gw-b7 LOGIN OK user=carol src=10.0.20.248
+2024-08-12T19:58:04Z gw-a2 Mfa timeout user=alice src=10.5.56.238
+2024-08-12T22:25:05Z gw-a2 Login failed user=erin src=10.3.52.2
+2024-08-12T04:09:27Z gw-b7 LOGIN FAILED user=alice src=10.8.206.110
+2024-08-12T18:11:33Z gw-a2 Logout user=frank src=10.5.27.250
+2024-08-12T19:08:54Z gw-b8 MFA TIMEOUT user=erin src=10.7.83.127
+2024-08-12T04:40:26Z gw-b7 LOGIN OK user=alice src=10.4.95.251
+2024-08-12T13:17:49Z gw-b7 LOGOUT user=dave src=10.7.96.109
+2024-08-12T00:27:19Z gw-a2 Account locked user=svc-backup src=10.0.202.160
+2024-08-12T14:45:29Z gw-a1 logout user=erin src=10.4.138.64
+2024-08-12T09:59:48Z gw-b7 LOGOUT user=frank src=10.3.81.118
+2024-08-12T20:42:24Z gw-b7 MFA TIMEOUT user=alice src=10.8.125.192
+2024-08-12T23:53:24Z gw-a1 mfa timeout user=erin src=10.7.232.24
+2024-08-12T04:14:42Z gw-b8 ACCOUNT LOCKED user=svc-backup src=10.8.178.43
+2024-08-12T08:58:20Z gw-a2 Mfa timeout user=dave src=10.7.88.105
+2024-08-12T00:25:37Z gw-b8 LOGIN FAILED user=frank src=10.4.160.171
+2024-08-12T11:20:38Z gw-a1 login failed user=dave src=10.1.58.3
+2024-08-12T19:30:25Z gw-b7 MFA TIMEOUT user=bob src=10.5.41.135
+2024-08-12T00:19:31Z gw-a2 Logout user=alice src=10.9.9.89
+2024-08-12T20:57:39Z gw-a2 Login OK user=alice src=10.5.207.123
+2024-08-12T23:39:20Z gw-a1 logout user=frank src=10.9.104.58
+2024-08-12T08:05:32Z gw-a2 Account locked user=carol src=10.6.248.120
+2024-08-12T05:57:15Z gw-a2 Account locked user=bob src=10.5.190.252
+2024-08-12T08:37:13Z gw-a2 Login failed user=erin src=10.7.121.102
+2024-08-12T05:43:12Z gw-a2 Login OK user=dave src=10.7.185.167
+2024-08-12T06:45:13Z gw-a2 Logout user=erin src=10.0.68.235
+2024-08-12T12:39:53Z gw-a1 login ok user=dave src=10.3.94.70
+2024-08-12T18:23:30Z gw-a1 login ok user=carol src=10.1.156.10
+2024-08-12T14:58:41Z gw-b8 LOGIN OK user=alice src=10.7.90.37
+2024-08-12T16:45:51Z gw-a1 login failed user=bob src=10.7.38.234
+2024-08-12T13:58:08Z gw-b7 LOGIN FAILED user=alice src=10.8.106.20
+2024-08-12T10:29:50Z gw-a2 Login failed user=dave src=10.3.20.179
+2024-08-12T09:51:44Z gw-a1 login ok user=bob src=10.9.179.163
+2024-08-12T03:17:06Z gw-a1 login failed user=bob src=10.3.14.83
+2024-08-12T04:27:46Z gw-b7 LOGIN OK user=erin src=10.9.69.90
+2024-08-12T20:09:46Z gw-a2 Login failed user=erin src=10.0.8.88
+2024-08-12T11:30:42Z gw-a1 login ok user=bob src=10.7.213.174
+2024-08-12T02:57:09Z gw-b7 LOGIN FAILED user=alice src=10.2.58.2
+2024-08-12T07:36:46Z gw-b7 LOGIN OK user=carol src=10.9.66.23
+2024-08-12T13:41:42Z gw-a2 Account locked user=alice src=10.2.223.54
+2024-08-12T05:33:07Z gw-a1 account locked user=dave src=10.7.176.237
+2024-08-12T23:14:40Z gw-a1 login ok user=frank src=10.6.74.108
+2024-08-12T21:39:43Z gw-b7 LOGIN OK user=alice src=10.8.90.51
+2024-08-12T21:29:43Z gw-a1 account locked user=bob src=10.8.121.61
+2024-08-12T11:06:25Z gw-b8 LOGOUT user=alice src=10.5.118.13
+2024-08-12T07:21:27Z gw-a1 login ok user=frank src=10.4.180.142
+2024-08-12T23:53:10Z gw-a2 Login OK user=bob src=10.2.66.239
+2024-08-12T00:07:27Z gw-b8 LOGIN OK user=alice src=10.4.218.119
+2024-08-12T00:12:50Z gw-a1 login ok user=svc-backup src=10.0.97.112
+2024-08-12T08:51:16Z gw-b8 ACCOUNT LOCKED user=svc-backup src=10.2.89.69
+2024-08-12T15:55:53Z gw-a2 Login failed user=carol src=10.9.213.128
+2024-08-12T18:29:33Z gw-b8 LOGIN FAILED user=dave src=10.2.215.76
+2024-08-12T13:56:37Z gw-b8 ACCOUNT LOCKED user=erin src=10.1.4.66
+2024-08-12T20:17:10Z gw-b8 LOGIN OK user=svc-backup src=10.8.240.135
+2024-08-12T06:27:08Z gw-a2 Account locked user=svc-backup src=10.1.113.252
+2024-08-12T14:09:48Z gw-a2 Mfa timeout user=svc-backup src=10.2.36.79
+2024-08-12T17:02:27Z gw-a1 account locked user=frank src=10.2.112.230
+2024-08-12T23:25:50Z gw-a1 mfa timeout user=erin src=10.4.119.42
+2024-08-12T08:38:16Z gw-a2 Login failed user=erin src=10.3.130.142
+2024-08-12T22:03:03Z gw-a2 Login OK user=frank src=10.9.204.132
+2024-08-12T20:02:29Z gw-b8 LOGIN FAILED user=erin src=10.5.149.188
+2024-08-12T08:47:28Z gw-b7 LOGIN OK user=dave src=10.0.106.95
+2024-08-12T20:14:11Z gw-b7 LOGIN FAILED user=alice src=10.5.5.107
+2024-08-12T21:11:48Z gw-b8 LOGOUT user=bob src=10.6.151.19
+2024-08-12T00:23:13Z gw-a1 mfa timeout user=svc-backup src=10.1.78.6
+2024-08-12T00:04:13Z gw-b8 MFA TIMEOUT user=frank src=10.9.168.27
+2024-08-12T03:01:41Z gw-a1 login ok user=bob src=10.0.151.66
+2024-08-12T21:40:42Z gw-a1 account locked user=carol src=10.1.198.171
+2024-08-12T05:57:39Z gw-a2 Mfa timeout user=alice src=10.3.111.227
+2024-08-12T18:15:03Z gw-b8 LOGIN OK user=erin src=10.4.52.62
+2024-08-12T03:37:12Z gw-a2 Login failed user=frank src=10.2.0.44
+2024-08-12T04:36:50Z gw-a2 Login failed user=carol src=10.1.105.163
+2024-08-12T06:24:18Z gw-a2 Login OK user=carol src=10.7.95.54
+2024-08-12T11:18:34Z gw-a1 login ok user=bob src=10.9.156.168
+2024-08-12T16:42:08Z gw-b7 LOGIN OK user=svc-backup src=10.4.45.122
+2024-08-12T20:52:06Z gw-b7 LOGIN FAILED user=erin src=10.6.217.228
+2024-08-12T02:38:09Z gw-a2 Login failed user=erin src=10.2.33.119
+2024-08-12T11:33:41Z gw-b8 LOGIN OK user=bob src=10.6.97.123
+2024-08-12T09:27:08Z gw-a2 Mfa timeout user=bob src=10.1.173.88
+2024-08-12T01:00:07Z gw-a2 Login failed user=dave src=10.5.0.187
+2024-08-12T07:53:04Z gw-a2 Login failed user=alice src=10.7.114.53
+2024-08-12T18:59:37Z gw-a1 login ok user=alice src=10.6.57.107
+2024-08-12T06:53:14Z gw-b8 LOGIN OK user=svc-backup src=10.0.88.32
+2024-08-12T05:49:38Z gw-a1 login failed user=erin src=10.8.137.30
+2024-08-12T21:01:58Z gw-b7 LOGIN FAILED user=frank src=10.9.44.46
+2024-08-12T20:57:37Z gw-a1 login ok user=frank src=10.7.239.5
+2024-08-12T22:17:50Z gw-a1 login failed user=svc-backup src=10.5.36.62
+2024-08-12T08:54:31Z gw-a1 login ok user=bob src=10.1.216.254
+2024-08-12T10:24:14Z gw-a1 login failed user=erin src=10.9.74.224
+2024-08-12T15:25:41Z gw-a2 Login failed user=svc-backup src=10.7.226.29
+2024-08-12T23:42:45Z gw-b7 LOGIN OK user=dave src=10.0.219.118
+2024-08-12T03:28:18Z gw-a2 Mfa timeout user=erin src=10.0.206.69
+2024-08-12T03:48:01Z gw-b7 MFA TIMEOUT user=bob src=10.2.124.223
+2024-08-12T21:08:45Z gw-b7 LOGIN OK user=dave src=10.6.16.174
+2024-08-12T05:10:31Z gw-a1 login ok user=bob src=10.0.130.138
+2024-08-12T13:18:15Z gw-b7 LOGIN OK user=frank src=10.6.83.27
+2024-08-12T07:52:13Z gw-a1 login failed user=svc-backup src=10.4.29.210
+2024-08-12T13:54:33Z gw-b8 LOGOUT user=dave src=10.0.19.80
+2024-08-12T21:10:35Z gw-a2 Mfa timeout user=alice src=10.7.236.135
+2024-08-12T05:01:21Z gw-a2 Login failed user=erin src=10.2.63.133
+2024-08-12T19:38:36Z gw-a1 login failed user=frank src=10.6.165.250
+2024-08-12T10:45:20Z gw-a2 Login OK user=erin src=10.3.72.150
+2024-08-12T11:03:00Z gw-a1 login failed user=svc-backup src=10.9.25.49
+2024-08-12T20:26:04Z gw-b8 MFA TIMEOUT user=erin src=10.2.24.153
+2024-08-12T08:53:51Z gw-b7 LOGIN OK user=erin src=10.8.125.27
+2024-08-12T06:21:35Z gw-b7 ACCOUNT LOCKED user=dave src=10.4.238.187
+2024-08-12T13:26:39Z gw-a1 login ok user=frank src=10.9.51.105
+2024-08-12T00:10:38Z gw-b8 LOGIN FAILED user=dave src=10.0.130.8
+2024-08-12T10:03:07Z gw-b7 LOGIN FAILED user=bob src=10.1.181.76
+2024-08-12T15:32:35Z gw-b7 LOGIN FAILED user=bob src=10.2.131.68
+2024-08-12T12:05:25Z gw-b7 LOGIN FAILED user=erin src=10.5.238.111
+2024-08-12T21:37:05Z gw-a1 login ok user=alice src=10.5.201.124
+2024-08-12T15:01:35Z gw-b8 MFA TIMEOUT user=dave src=10.9.136.236
+2024-08-12T02:00:11Z gw-b8 ACCOUNT LOCKED user=frank src=10.6.103.156
+2024-08-12T09:25:44Z gw-b7 LOGIN OK user=carol src=10.0.217.200
+2024-08-12T12:25:17Z gw-a2 Mfa timeout user=svc-backup src=10.8.137.156
+2024-08-12T00:12:11Z gw-a1 login failed user=bob src=10.4.3.51
+2024-08-12T12:37:08Z gw-b7 LOGIN FAILED user=erin src=10.3.172.228
+2024-08-12T03:24:19Z gw-a1 login ok user=alice src=10.3.210.169
+2024-08-12T13:53:26Z gw-a2 Login failed user=bob src=10.6.16.173
+2024-08-12T17:40:52Z gw-b7 LOGIN OK user=bob src=10.7.73.177
+2024-08-12T14:15:40Z gw-b8 MFA TIMEOUT user=dave src=10.4.115.110
+2024-08-12T08:33:16Z gw-b8 LOGIN FAILED user=bob src=10.7.192.8
+2024-08-12T02:06:53Z gw-b7 ACCOUNT LOCKED user=bob src=10.9.213.13
+2024-08-12T06:48:40Z gw-a2 Login OK user=carol src=10.4.115.168
+2024-08-12T16:48:09Z gw-a1 login ok user=erin src=10.4.231.87
+2024-08-12T15:29:40Z gw-a2 Login failed user=alice src=10.4.248.195
+2024-08-12T13:50:33Z gw-b7 LOGIN FAILED user=bob src=10.7.227.8
+2024-08-12T13:18:28Z gw-b8 LOGIN OK user=bob src=10.9.164.134
+2024-08-12T11:44:52Z gw-a2 Login failed user=carol src=10.6.16.41
+2024-08-12T08:43:08Z gw-a2 Mfa timeout user=carol src=10.8.111.206
+2024-08-12T21:34:44Z gw-b7 LOGIN FAILED user=frank src=10.9.38.4
+2024-08-12T02:35:41Z gw-b8 LOGIN OK user=svc-backup src=10.8.102.3
+2024-08-12T13:20:09Z gw-b7 LOGIN OK user=dave src=10.2.153.221
+2024-08-12T23:10:57Z gw-a1 logout user=svc-backup src=10.0.194.202
+2024-08-12T10:14:05Z gw-a2 Login failed user=frank src=10.1.232.55
+2024-08-12T22:06:12Z gw-b7 LOGIN OK user=alice src=10.4.222.25
+2024-08-12T15:40:41Z gw-b8 LOGIN FAILED user=dave src=10.9.125.210
+2024-08-12T23:12:13Z gw-a2 Login OK user=bob src=10.8.41.94
+2024-08-12T20:32:17Z gw-b7 LOGOUT user=carol src=10.4.92.115
+2024-08-12T17:15:15Z gw-a1 login ok user=erin src=10.8.75.85
+2024-08-12T04:43:19Z gw-a2 Login failed user=svc-backup src=10.6.222.74
+2024-08-12T09:21:33Z gw-a1 mfa timeout user=erin src=10.7.71.246
+2024-08-12T22:26:31Z gw-a1 login ok user=erin src=10.6.190.10
+2024-08-12T22:02:50Z gw-b8 LOGIN OK user=alice src=10.7.238.122
+2024-08-12T21:39:20Z gw-a2 Login failed user=frank src=10.5.201.83
+2024-08-12T23:08:58Z gw-b7 LOGOUT user=erin src=10.6.215.180
+2024-08-12T01:03:26Z gw-a2 Login failed user=frank src=10.3.108.27
+2024-08-12T12:08:49Z gw-a1 mfa timeout user=erin src=10.7.88.81
+2024-08-12T17:19:49Z gw-a1 login ok user=dave src=10.6.76.48
+2024-08-12T22:12:07Z gw-a2 Login OK user=alice src=10.2.107.55
+2024-08-12T16:46:57Z gw-b7 LOGIN OK user=svc-backup src=10.3.172.11
+2024-08-12T04:35:15Z gw-a2 Account locked user=alice src=10.8.145.63
+2024-08-12T22:31:33Z gw-a2 Logout user=alice src=10.8.207.78
+2024-08-12T11:01:30Z gw-a1 login ok user=svc-backup src=10.9.122.21
+2024-08-12T19:44:30Z gw-a1 mfa timeout user=alice src=10.3.196.86
+2024-08-12T00:30:28Z gw-a1 login failed user=dave src=10.1.115.40
+2024-08-12T19:39:18Z gw-b7 LOGOUT user=dave src=10.7.158.34
+2024-08-12T13:47:07Z gw-b8 LOGIN FAILED user=alice src=10.1.11.218
+2024-08-12T04:22:41Z gw-b7 LOGIN OK user=carol src=10.0.105.148
+2024-08-12T02:09:36Z gw-b7 LOGIN OK user=alice src=10.4.62.211
+2024-08-12T01:24:22Z gw-a2 Login OK user=svc-backup src=10.4.81.183
+2024-08-12T18:03:48Z gw-a1 login failed user=dave src=10.7.85.195
+2024-08-12T18:36:29Z gw-a2 Mfa timeout user=frank src=10.4.173.48
+2024-08-12T02:21:32Z gw-b7 LOGIN OK user=carol src=10.4.106.19
+2024-08-12T09:48:30Z gw-b8 LOGIN OK user=frank src=10.2.185.93
+2024-08-12T17:37:10Z gw-a1 login ok user=frank src=10.9.180.181
+2024-08-12T13:08:25Z gw-b7 LOGIN FAILED user=carol src=10.2.12.211
+2024-08-12T08:20:31Z gw-b8 LOGIN OK user=erin src=10.5.208.82
+2024-08-12T20:52:53Z gw-a1 login failed user=dave src=10.4.35.19
+2024-08-12T08:33:54Z gw-b8 LOGIN OK user=bob src=10.1.209.143
+2024-08-12T04:12:00Z gw-b8 LOGIN OK user=frank src=10.7.16.229
+2024-08-12T23:35:46Z gw-a2 Logout user=frank src=10.7.8.63
+2024-08-12T17:54:58Z gw-a2 Login OK user=svc-backup src=10.4.76.53
+2024-08-12T23:04:09Z gw-b8 LOGIN FAILED user=svc-backup src=10.4.247.244
+2024-08-12T00:57:03Z gw-b8 LOGIN OK user=bob src=10.4.139.153
+2024-08-12T19:43:22Z gw-b7 LOGIN FAILED user=dave src=10.7.7.89
+2024-08-12T00:38:32Z gw-a2 Login failed user=alice src=10.0.176.104
+2024-08-12T17:52:28Z gw-a2 Logout user=alice src=10.7.8.177
+2024-08-12T19:20:17Z gw-b7 LOGIN OK user=dave src=10.5.151.178
+2024-08-12T10:32:57Z gw-a2 Mfa timeout user=carol src=10.0.139.166
+2024-08-12T21:08:19Z gw-b8 LOGIN FAILED user=frank src=10.2.40.214
+2024-08-12T19:16:43Z gw-b8 ACCOUNT LOCKED user=erin src=10.7.33.194

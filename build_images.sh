@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+docker build -t envbench-base:1 runtime/old/image
+for version in 3.12 3.8 3.14; do
+  docker build --build-arg "PY=$version" -t "tlsbx:py$version" runtime/new/sandbox
+done
+docker build -f runtime/new/sandbox/Dockerfile.web -t tlsbx-web:py3.12 runtime/new/sandbox
+
+docker build -t aea-supp-workspace:revised-20261112 supplement

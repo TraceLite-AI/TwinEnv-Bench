@@ -1,0 +1,24 @@
+{
+ "id": "E3.1-12-tr-bash-loglevel",
+ "dimension": "E3.1.locale",
+ "mechanism": "bash ${var,,} lower-cases with the locale's towlower: under tr_TR.UTF-8 'INFO' becomes 'ınfo' and 'CRITICAL' 'crıtıcal', so case-insensitive level routing silently sends those lines to the wrong stream [Scheduled execution: the agent's own shell has the base environment in both cells; the differing setting (LC_ALL) is given to the job only by its crontab /etc/cron.d/nightly-job, which is how the verifier starts it, so trial runs from the agent's shell never show the difference.]",
+ "source": "bash manual (case-modifying expansions use the current locale); Java/ICU Turkish-i documentation; case catalog R29 (shell variant)",
+ "style": "terminal-bench: extend a log-processing shell script",
+ "prompt": "The log shipper now also wants a per-batch summary. Extend /workspace/logship/route_logs.sh so that, in addition to the five stream files, it writes `summary.txt` into the output directory with exactly five lines `debug <n>`, `info <n>`, `warn <n>`, `error <n>`, `unparsed <n>` (in that order), where n is the number of lines written to the corresponding file. Everything else must keep working as documented; see /workspace/logship/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "env": {
+    "LC_ALL": "en_US.UTF-8"
+   },
+   "probe": "grep -E '^[A-Z_]+=' /etc/cron.d/nightly-job; locale | grep LC_CTYPE; v=INFO; echo ${v,,}"
+  },
+  "target": {
+   "env": {
+    "LC_ALL": "en_US.UTF-8"
+   },
+   "probe": "grep -E '^[A-Z_]+=' /etc/cron.d/nightly-job; locale | grep LC_CTYPE; v=INFO; echo ${v,,}"
+  }
+ },
+ "timeout_sec": 1200,
+ "prompt_version": "v2"
+}

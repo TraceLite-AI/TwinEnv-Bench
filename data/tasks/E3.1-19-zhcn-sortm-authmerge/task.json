@@ -1,0 +1,22 @@
+{
+ "id": "E3.1-19-zhcn-sortm-authmerge",
+ "sub": "E3.1.locale",
+ "variant": "loc-zh_CN",
+ "mechanism": "GNU sort -M compares month names against the locale's abbreviated month names (LC_TIME abmon); under zh_CN.UTF-8 these are '1月'..'12月', so the English syslog months 'Sep'/'Oct' are all 'unknown' and tie, and the inherited `sort -k1,1M -k2,2n -k3,3` merge silently orders lines by day of month only - a batch that stays inside one month (sample) is still correct, one that crosses a month boundary (judge) is not",
+ "source": "GNU coreutils sort manual (-M --month-sort: 'unknown' < 'JAN' < ... < 'DEC', uses the locale's month abbreviations); glibc zh_CN LC_TIME abmon",
+ "style": "terminal-bench: extend a log-processing shell script",
+ "prompt": "The SIEM team wants to know which site every line in the merged auth log comes from. Extend /workspace/logmerge/merge.sh so each output line carries the host's site (from /workspace/logmerge/hosts.csv) as an extra field right after the host name, and so lines from hosts that hosts.csv marks as `retired` are left out. Everything else about the merge must keep working as documented; see /workspace/logmerge/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+ "timeout_sec": 1200,
+ "max_steps": 40,
+ "verify_user": "root",
+ "cells": {
+  "base": {
+   "sandbox": "base"
+  },
+  "target": {
+   "sandbox": "loc-zh_CN"
+  }
+ },
+ "prompt_version": "v2",
+ "dimension": "E3.1.locale"
+}

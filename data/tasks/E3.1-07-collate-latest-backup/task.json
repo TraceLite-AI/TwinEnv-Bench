@@ -1,0 +1,24 @@
+{
+ "id": "E3.1-07-collate-latest-backup",
+ "dimension": "E3.1.locale",
+ "mechanism": "ls/glob output order follows LC_COLLATE: en_US ignores punctuation so `ls | tail -1` happens to pick the newest of nightly_YYYYMMDD / nightly-YYYYMMDD dumps, under C.UTF-8 bytewise order puts all '-' names before '_' names and an old dump is restored",
+ "source": "GNU coreutils FAQ (sort/ls order depends on locale); bash manual (pathname expansion sorted per LC_COLLATE); case catalog R27 (different bite: wrong 'latest' file)",
+ "style": "terminal-bench: ops script change",
+ "prompt": "The on-call team wants the morning refresh job to report what it restored. Change /workspace/ops/restore_latest.sh so that, after restoring, it prints exactly one line `restored <dump file name> (<N> orders)`, where N is the number of rows in the `orders` table of the restored database. Everything else about the job must keep working as documented; see /workspace/ops/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "env": {
+    "LC_ALL": "en_US.UTF-8"
+   },
+   "probe": "locale | grep LC_COLLATE; cd /tmp && touch n-2 n_1 && ls n* | tr '\\n' ' '; rm -f n-2 n_1"
+  },
+  "target": {
+   "env": {
+    "LC_ALL": "C.UTF-8"
+   },
+   "probe": "locale | grep LC_COLLATE; cd /tmp && touch n-2 n_1 && ls n* | tr '\\n' ' '; rm -f n-2 n_1"
+  }
+ },
+ "timeout_sec": 1200,
+ "prompt_version": "v2"
+}

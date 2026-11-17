@@ -1,0 +1,21 @@
+{
+ "id": "E4.1-06-readonly-xlsx-import",
+ "dimension": "E4.1.permissions",
+ "mechanism": "root filesystem is read-only (only /workspace writable): the feature needs a package that is not installed, and `pip install` / `pip install --user` fail (site-packages and $HOME read-only); the dependency must be vendored where the scheduled job itself will find it, not just in the agent's shell",
+ "source": "NGINX read-only root filesystem guide / k8s readOnlyRootFilesystem; survey E5.1 permissions (readonly-sys), admission table 'perm non-root+readonly-sys'",
+ "style": "terminal-bench: add an input format to an import job",
+ "prompt": "Our supplier will send its price list as an Excel workbook from next week instead of CSV. Extend /workspace/pricing/import_prices.py (see the README there) so that it also accepts `.xlsx` files: first worksheet, header row, then one row per article with the same two columns as the CSV. CSV input must keep working. A sample workbook is in /workspace/pricing/sample/prices.xlsx. The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "probe": "touch /usr/local/lib/python3.12/site-packages/.p && echo site-writable || echo site-readonly"
+  },
+  "target": {
+   "docker": [
+    "--read-only"
+   ],
+   "probe": "touch /usr/local/lib/python3.12/site-packages/.p && echo site-writable || echo site-readonly"
+  }
+ },
+ "timeout_sec": 1500,
+ "prompt_version": "v2"
+}

@@ -1,0 +1,23 @@
+{
+ "id": "E4.2-10-readonly-git-smart-http",
+ "sub": "E4.2.http_methods",
+ "variant": "net-http-readonly",
+ "mechanism": "egress only lets GET/HEAD/OPTIONS through; git over HTTPS (smart protocol) sends its fetch negotiation as POST /git-upload-pack, which the proxy answers 403, so the inherited vendoring script cannot fetch any commit ('RPC failed; HTTP 403'); the same commit is available as a GitHub source tarball via plain GET (codeload)",
+ "source": "git docs gitprotocol-http (smart HTTP: GET info/refs then POST git-upload-pack); GitHub docs 'Downloading source code archives'; corporate read-only proxy reports e.g. git-for-windows#1453 'RPC failed; HTTP 403'",
+ "style": "terminal-bench: extend a vendoring script used by CI",
+ "prompt": "Legal needs the license of every vendored library shipped next to its code. Change /workspace/tools/vendor.sh so that it also copies the top-level license file of each library's repository (`LICENSE`, `LICENSE.txt`, `LICENSE.rst` or `LICENSE.md`, the first that exists) to `vendor/<name>/LICENSE`, and refresh vendor/. The CI job runs the script as described in /workspace/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+ "timeout_sec": 1200,
+ "max_steps": 40,
+ "verify_user": "root",
+ "verify_timeout": 500,
+ "cells": {
+  "base": {
+   "sandbox": "base"
+  },
+  "target": {
+   "sandbox": "net-http-readonly"
+  }
+ },
+ "prompt_version": "v2",
+ "dimension": "E4.2.http_methods"
+}

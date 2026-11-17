@@ -1,0 +1,22 @@
+{
+ "id": "E2.2-03-mirror-pin-audit-names",
+ "sub": "E2.2.package_source",
+ "variant": "pkg-mirror",
+ "mechanism": "Inherited pin auditor requests `<index>/<name as written>/` from the index pip is configured with; PyPI 301-redirects non-normalized names (PyYAML, Jinja2, typing_extensions), the internal mirror answers 404, so on the mirror-configured machine real packages are silently reported UNKNOWN; the sample requirements only use normalized names",
+ "source": "PEP 503 (project URLs use the normalized name; clients should normalize); observed: https://mirrors.aliyun.com/pypi/simple/PyYAML/ -> 404 while https://pypi.org/simple/PyYAML/ -> 301",
+ "style": "terminal-bench: extend an inherited CI hygiene tool, hidden service requirements",
+ "prompt": "Service requirements files now share common pins through pip-style includes (`-r <file>` or `--requirement <file>`, path relative to the including file). Make /workspace/deps/audit_pins.py follow includes recursively, auditing included pins at the position of the include line and each file only once. Everything else must keep working as described in /workspace/deps/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+ "timeout_sec": 1200,
+ "max_steps": 40,
+ "verify_user": "root",
+ "cells": {
+  "base": {
+   "sandbox": "base"
+  },
+  "target": {
+   "sandbox": "pkg-mirror"
+  }
+ },
+ "prompt_version": "v2",
+ "dimension": "E2.2.package_source"
+}

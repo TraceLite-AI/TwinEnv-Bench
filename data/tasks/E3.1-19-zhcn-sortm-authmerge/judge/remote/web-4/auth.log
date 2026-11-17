@@ -1,0 +1,30 @@
+Sep 26 17:11:42 web-4 sshd[53210]: Accepted publickey for deploy from 10.0.2.217 port 30346 ssh2
+Sep 26 18:52:11 web-4 CRON[52581]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Sep 27 06:22:51 web-4 CRON[58756]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Sep 27 19:43:04 web-4 sshd[35314]: Failed password for invalid user admin from 203.0.113.188 port 40468 ssh2
+Sep 27 21:46:48 web-4 sudo: deploy : TTY=pts/0 ; PWD=/srv/app ; USER=root ; COMMAND=/usr/bin/systemctl restart app
+Sep 28 05:03:55 web-4 CRON[1297]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Sep 28 17:39:46 web-4 CRON[50097]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Sep 29 07:08:04 web-4 sshd[18971]: Disconnected from user deploy 10.0.7.79 port 46183
+Sep 29 10:32:05 web-4 sshd[29749]: Failed password for invalid user admin from 203.0.113.163 port 52586 ssh2
+Sep 29 13:02:02 web-4 sshd[9823]: Disconnected from user deploy 10.0.9.39 port 39663
+Sep 29 20:20:11 web-4 sshd[16072]: Failed password for invalid user admin from 203.0.113.188 port 55814 ssh2
+Sep 30 06:27:02 web-4 sudo: deploy : TTY=pts/0 ; PWD=/srv/app ; USER=root ; COMMAND=/usr/bin/systemctl restart app
+Sep 30 07:21:04 web-4 sudo: deploy : TTY=pts/0 ; PWD=/srv/app ; USER=root ; COMMAND=/usr/bin/systemctl restart app
+Sep 30 11:45:50 web-4 sshd[54211]: Disconnected from user deploy 10.0.2.75 port 51734
+Sep 30 14:51:49 web-4 sshd[36593]: Accepted publickey for deploy from 10.0.8.226 port 60024 ssh2
+Sep 30 15:51:07 web-4 CRON[41115]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Sep 30 23:59:02 web-4 sudo: deploy : TTY=pts/0 ; PWD=/srv/app ; USER=root ; COMMAND=/usr/bin/systemctl restart app
+Oct  2 04:27:52 web-4 sudo: deploy : TTY=pts/0 ; PWD=/srv/app ; USER=root ; COMMAND=/usr/bin/systemctl restart app
+Oct  2 06:33:47 web-4 sshd[56747]: Disconnected from user deploy 10.0.1.137 port 40666
+Oct  2 14:57:17 web-4 sshd[43456]: Failed password for invalid user admin from 203.0.113.53 port 34965 ssh2
+Oct  2 17:49:11 web-4 sshd[46142]: Failed password for invalid user admin from 203.0.113.155 port 58767 ssh2
+Oct  3 03:26:33 web-4 sudo: deploy : TTY=pts/0 ; PWD=/srv/app ; USER=root ; COMMAND=/usr/bin/systemctl restart app
+Oct  3 04:32:25 web-4 sshd[39068]: Accepted publickey for deploy from 10.0.3.92 port 52019 ssh2
+Oct  3 10:27:12 web-4 sshd[26095]: Accepted publickey for deploy from 10.0.8.227 port 31717 ssh2
+Oct  3 11:05:47 web-4 CRON[34115]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Oct  3 14:10:21 web-4 sshd[46293]: Failed password for invalid user admin from 203.0.113.159 port 41924 ssh2
+Oct  3 21:09:36 web-4 sshd[22263]: Disconnected from user deploy 10.0.7.194 port 35969
+Oct  3 23:24:35 web-4 CRON[23089]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Oct  4 14:46:49 web-4 sshd[43842]: Accepted publickey for deploy from 10.0.4.19 port 46654 ssh2
+Oct  4 16:01:31 web-4 sshd[15060]: Disconnected from user deploy 10.0.5.2 port 32135

@@ -1,0 +1,29 @@
+Oct  6 00:57:52 legacy-ftp sshd[56329]: Accepted publickey for deploy from 10.0.3.47 port 56735 ssh2
+Oct  6 03:40:26 legacy-ftp sshd[43467]: Failed password for invalid user admin from 203.0.113.3 port 36451 ssh2
+Oct  6 05:08:14 legacy-ftp sshd[20771]: Disconnected from user deploy 10.0.7.26 port 30694
+Oct  6 05:39:03 legacy-ftp sshd[22418]: Accepted publickey for deploy from 10.0.6.120 port 57947 ssh2
+Oct  6 07:03:52 legacy-ftp sudo: deploy : TTY=pts/0 ; PWD=/srv/app ; USER=root ; COMMAND=/usr/bin/systemctl restart app
+Oct  6 08:22:12 legacy-ftp sshd[12304]: Failed password for invalid user admin from 203.0.113.254 port 48552 ssh2
+Oct  6 09:45:09 legacy-ftp sshd[9686]: Failed password for invalid user admin from 203.0.113.67 port 55421 ssh2
+Oct  6 14:36:38 legacy-ftp sudo: deploy : TTY=pts/0 ; PWD=/srv/app ; USER=root ; COMMAND=/usr/bin/systemctl restart app
+Oct  6 16:56:30 legacy-ftp sshd[12870]: Disconnected from user deploy 10.0.5.155 port 50643
+Oct  6 19:52:38 legacy-ftp sshd[23139]: Disconnected from user deploy 10.0.3.169 port 56616
+Oct  6 23:34:15 legacy-ftp sshd[53540]: Accepted publickey for deploy from 10.0.6.146 port 42513 ssh2
+Oct  7 09:03:20 legacy-ftp sshd[49453]: Disconnected from user deploy 10.0.5.104 port 42787
+Oct  7 11:06:12 legacy-ftp sshd[2592]: Accepted publickey for deploy from 10.0.0.196 port 63739 ssh2
+Oct  7 12:14:01 legacy-ftp sshd[46957]: Failed password for invalid user admin from 203.0.113.196 port 55911 ssh2
+Oct  7 12:43:16 legacy-ftp CRON[23346]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Oct  7 13:31:19 legacy-ftp sshd[29185]: Disconnected from user deploy 10.0.3.154 port 54455
+Oct  7 17:28:30 legacy-ftp sshd[35935]: Failed password for invalid user admin from 203.0.113.100 port 63731 ssh2
+Oct  7 17:29:55 legacy-ftp sshd[54803]: Disconnected from user deploy 10.0.5.30 port 63140
+Oct  7 20:02:43 legacy-ftp sshd[7212]: Failed password for invalid user admin from 203.0.113.203 port 31010 ssh2
+Oct  7 22:12:52 legacy-ftp sshd[33950]: Disconnected from user deploy 10.0.3.206 port 34623
+Oct  8 05:47:50 legacy-ftp sshd[17818]: Failed password for invalid user admin from 203.0.113.103 port 63080 ssh2
+Oct  8 06:12:29 legacy-ftp sshd[54388]: Failed password for invalid user admin from 203.0.113.35 port 51621 ssh2
+Oct  8 07:43:20 legacy-ftp sshd[27590]: Failed password for invalid user admin from 203.0.113.185 port 42112 ssh2
+Oct  8 16:04:05 legacy-ftp CRON[46534]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Oct  8 16:39:56 legacy-ftp sshd[42858]: Disconnected from user deploy 10.0.9.13 port 45211
+Oct  8 16:51:16 legacy-ftp sshd[15296]: Failed password for invalid user admin from 203.0.113.228 port 36347 ssh2
+Oct  8 17:54:26 legacy-ftp CRON[32540]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Oct  8 19:29:39 legacy-ftp sshd[38996]: Accepted publickey for deploy from 10.0.0.35 port 60282 ssh2
+Oct  8 23:22:03 legacy-ftp CRON[2495]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)

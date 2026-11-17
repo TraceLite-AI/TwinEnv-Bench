@@ -1,0 +1,7 @@
+{
+ "psf/requests": "no",
+ "benjaminp/six": "no",
+ "astanin/python-tabulate": "no",
+ "pallets/click": "no",
+ "kjd/idna": "yes"
+}

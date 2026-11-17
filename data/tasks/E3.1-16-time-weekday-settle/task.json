@@ -1,0 +1,24 @@
+{
+ "id": "E3.1-16-time-weekday-settle",
+ "dimension": "E3.1.locale",
+ "mechanism": "date +%a prints the locale's weekday abbreviation (LC_TIME): a `case ... in Sat|Sun)` weekend check never matches under de_DE.UTF-8 ('Sa'/'So'), so settlement dates silently land on weekends whenever the next day is a Saturday/Sunday [Scheduled execution: the agent's own shell has the base environment in both cells; the differing setting (LC_ALL) is given to the job only by its crontab /etc/cron.d/nightly-job, which is how the verifier starts it, so trial runs from the agent's shell never show the difference.]",
+ "source": "GNU date manual (%a locale's abbreviated weekday name); glibc de_DE LC_TIME abday; POSIX locale LC_TIME",
+ "style": "terminal-bench: extend a finance shell script",
+ "prompt": "The bank now wants the card scheme on every settlement line. Update /workspace/settle so that settlements.csv gets an extra trailing column `scheme`: `visa` if the transaction id starts with `V`, `mastercard` if it starts with `M`, `other` otherwise. Everything else about the job stays the same; see /workspace/settle/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "env": {
+    "LC_ALL": "C.UTF-8"
+   },
+   "probe": "grep -E '^[A-Z_]+=' /etc/cron.d/nightly-job; locale | grep LC_TIME; date -d 2024-08-10 +%a"
+  },
+  "target": {
+   "env": {
+    "LC_ALL": "C.UTF-8"
+   },
+   "probe": "grep -E '^[A-Z_]+=' /etc/cron.d/nightly-job; locale | grep LC_TIME; date -d 2024-08-10 +%a"
+  }
+ },
+ "timeout_sec": 1200,
+ "prompt_version": "v2"
+}

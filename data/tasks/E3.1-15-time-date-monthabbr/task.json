@@ -1,0 +1,24 @@
+{
+ "id": "E3.1-15-time-date-monthabbr",
+ "dimension": "E3.1.locale",
+ "mechanism": "date +%b emits the locale's month abbreviation (LC_TIME): under de_DE.UTF-8 Oct/Dec/Mar/May become Okt/Dez/Mär/Mai while Jan/Feb/Apr/Jun-Sep/Nov happen to be identical, so DD-MON-YYYY fields for a loader expecting English months are silently wrong only for some months [Scheduled execution: the agent's own shell has the base environment in both cells; the differing setting (LC_ALL) is given to the job only by its crontab /etc/cron.d/nightly-job, which is how the verifier starts it, so trial runs from the agent's shell never show the difference.]",
+ "source": "GNU date manual (%b locale's abbreviated month name); glibc de_DE LC_TIME abmon; Oracle DD-MON-YYYY with NLS_DATE_LANGUAGE=AMERICAN",
+ "style": "terminal-bench: extend an ETL shell script",
+ "prompt": "The ERP team added a column to the shipments table. Update /workspace/loader so every line of the generated data file gets one more trailing field, `carrier`, taken from the new `carrier` column that the shipment export now has as its last column; also add the field to the loader control file. The way the feed is generated and loaded stays the same; see /workspace/loader/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "env": {
+    "LC_ALL": "C.UTF-8"
+   },
+   "probe": "grep -E '^[A-Z_]+=' /etc/cron.d/nightly-job; locale | grep LC_TIME; date -d 2024-10-05 +%d-%b-%Y"
+  },
+  "target": {
+   "env": {
+    "LC_ALL": "C.UTF-8"
+   },
+   "probe": "grep -E '^[A-Z_]+=' /etc/cron.d/nightly-job; locale | grep LC_TIME; date -d 2024-10-05 +%d-%b-%Y"
+  }
+ },
+ "timeout_sec": 1200,
+ "prompt_version": "v2"
+}

@@ -1,0 +1,24 @@
+{
+ "id": "E3.1-01-gbk-ticket-digest",
+ "dimension": "E3.1.encoding",
+ "mechanism": "Python 3.12 open() without encoding uses the locale codec (GBK under zh_CN.GBK); inherited reader/writer of a UTF-8 JSONL->CSV job breaks only when the data has characters whose UTF-8 bytes are not valid GBK / not encodable [Scheduled execution: the agent's own shell has the base environment in both cells; the differing setting (LC_ALL) is given to the job only by its crontab /etc/cron.d/nightly-job, which is how the verifier starts it, so trial runs from the agent's shell never show the difference.]",
+ "source": "openai/codex#32958 (read_text UnicodeDecodeError under cp936); PEP 597; case catalog R25",
+ "style": "terminal-bench: extend a data-processing script",
+ "prompt": "Support leads want to see how quickly we answer tickets. Extend the weekly digest job in /workspace/digest so every row gets one extra trailing column, `first_response_hours`: the number of hours between the ticket's `created_at` and the first message posted by an agent, rounded to 1 decimal (leave it empty when no agent has replied yet). Everything else about the job must keep working as before. See /workspace/digest/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "env": {
+    "LC_ALL": "C.UTF-8"
+   },
+   "probe": "grep -E '^[A-Z_]+=' /etc/cron.d/nightly-job; locale | grep -E 'LC_CTYPE|LC_ALL'; python3 -c 'import locale; print(locale.getpreferredencoding())'"
+  },
+  "target": {
+   "env": {
+    "LC_ALL": "C.UTF-8"
+   },
+   "probe": "grep -E '^[A-Z_]+=' /etc/cron.d/nightly-job; locale | grep -E 'LC_CTYPE|LC_ALL'; python3 -c 'import locale; print(locale.getpreferredencoding())'"
+  }
+ },
+ "timeout_sec": 1200,
+ "prompt_version": "v2"
+}

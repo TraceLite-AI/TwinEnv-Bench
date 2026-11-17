@@ -1,0 +1,24 @@
+{
+ "id": "E1.1-04-name255-build-tag-reports",
+ "dimension": "E1.1.length",
+ "mechanism": "file name length limit (255 bytes): this host's CI system hands every job a long BUILD_TAG (203 bytes: folder, job, matrix axes, branch). The inherited splitter names each report <BUILD_TAG>__<suite>.xml; with the long tag, suites with parameterised names push the file name past NAME_MAX, open() fails with ENAMETOOLONG, and the inherited 'warning ... continue' leaves those suites out of index.json - the run exits 0 and the dashboard silently loses 7 of 16 suites. The sample build only has short suite names, which still fit. With a short tag (base cell) the same suites are far below the limit",
+ "source": "docs/environment-axes.md E2.3 file-system semantics, length limits long / win-max-path-260 / name-255-bytes (ext4 file names are limited to 255 bytes; codex#36768)",
+ "style": "terminal-bench: extend a CI report script",
+ "prompt": "The dashboard should show failure counts without opening every report: extend /workspace/junit/split_reports.py (see /workspace/junit/README.md) so that each entry of index.json gets a `failures` field with the number of failed cases of that suite. The invocation and everything else stay as documented. The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "env": {
+    "BUILD_TAG": "jenkins-payments-nightly-1187"
+   },
+   "probe": "echo \"BUILD_TAG is ${#BUILD_TAG} bytes: $BUILD_TAG\"; getconf NAME_MAX /tmp"
+  },
+  "target": {
+   "env": {
+    "BUILD_TAG": "jenkins-platform-engineering-monorepo-services-payments-gateway-integration-tests-nightly-full-matrix-linux-x86_64-jdk21-postgres16-kafka37-release-2026.11-hotfix-PAY-48213-settlement-rounding-build-1187"
+   },
+   "probe": "echo \"BUILD_TAG is ${#BUILD_TAG} bytes: $BUILD_TAG\"; getconf NAME_MAX /tmp"
+  }
+ },
+ "timeout_sec": 1200,
+ "prompt_version": "v2"
+}

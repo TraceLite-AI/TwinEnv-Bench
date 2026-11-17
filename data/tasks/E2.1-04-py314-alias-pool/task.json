@@ -1,0 +1,19 @@
+{
+ "id": "E2.1-04-py314-alias-pool",
+ "dimension": "E2.1.version",
+ "mechanism": "Python 3.14 changed the default multiprocessing start method on Linux from fork to forkserver: the ALIASES dict filled in main() is empty in ProcessPoolExecutor workers, so legacy device names are silently not canonicalised. The pool is only used for >=5000 rows (production size), not for the sample",
+ "source": "CPython 3.14 What's New / multiprocessing docs (default start method forkserver on POSIX); case catalog R13",
+ "style": "data/ML-ops: extend a parallel batch job",
+ "prompt": "The energy dashboard team wants peak values in the nightly telemetry rollup. Extend /workspace/telemetry/rollup.py so that every output row gets one more trailing column, `max`: the largest `value` of that device and metric, formatted with 2 decimals like `mean`. Everything else (invocation, existing columns, row order) must stay as documented in /workspace/telemetry/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "probe": "python3 -c 'import sys,multiprocessing as m; print(sys.version.split()[0], m.get_start_method())'"
+  },
+  "target": {
+   "dockerfile": "env/py314",
+   "probe": "python3 -c 'import sys,multiprocessing as m; print(sys.version.split()[0], m.get_start_method())'"
+  }
+ },
+ "timeout_sec": 1200,
+ "prompt_version": "v2"
+}

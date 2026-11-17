@@ -1,0 +1,24 @@
+{
+ "id": "E3.1-18-numeric-grouping-metrics",
+ "dimension": "E3.1.locale",
+ "mechanism": "after locale.setlocale(LC_ALL, ''), Python's 'n' format inserts the locale's thousands separator: under de_DE.UTF-8 1234 is written as '1.234', which Prometheus silently reads as 1.234; counts below 1000 are unaffected [Scheduled execution: the agent's own shell has the base environment in both cells; the differing setting (LC_ALL) is given to the job only by its crontab /etc/cron.d/nightly-job, which is how the verifier starts it, so trial runs from the agent's shell never show the difference.]",
+ "source": "Python docs (format spec 'n': like 'd'/'g' but uses the current locale's separators); glibc de_DE LC_NUMERIC thousands_sep; Prometheus text exposition format",
+ "style": "terminal-bench: extend a metrics exporter",
+ "prompt": "The dashboard also needs orders per country. Extend /workspace/metrics/export_metrics.py so the .prom file additionally contains a gauge `shop_orders_by_country` with one sample per country, labelled `country=\"<code>\"`, giving the number of orders from that country (with its own HELP/TYPE lines). The existing metric must keep working as documented; see /workspace/metrics/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "env": {
+    "LC_ALL": "C.UTF-8"
+   },
+   "probe": "grep -E '^[A-Z_]+=' /etc/cron.d/nightly-job; locale | grep LC_NUMERIC; python3 -c 'import locale; locale.setlocale(locale.LC_ALL, \"\"); print(format(1234567, \"n\"))'"
+  },
+  "target": {
+   "env": {
+    "LC_ALL": "C.UTF-8"
+   },
+   "probe": "grep -E '^[A-Z_]+=' /etc/cron.d/nightly-job; locale | grep LC_NUMERIC; python3 -c 'import locale; locale.setlocale(locale.LC_ALL, \"\"); print(format(1234567, \"n\"))'"
+  }
+ },
+ "timeout_sec": 1200,
+ "prompt_version": "v2"
+}

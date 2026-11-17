@@ -1,0 +1,23 @@
+{
+ "id": "E3.2-12-umask-nested-publish",
+ "dimension": "E3.2.umask",
+ "mechanism": "process context (umask): on this host jobs run with umask 077 instead of the usual 022. The inherited publisher gives every copied page an explicit 0644 mode, but the directories it creates with os.makedirs() take their mode from the umask and come out 0700, so the web server account cannot enter them: every page below a subdirectory is unreadable for it although its own mode is right. The publishing account reads everything without trouble, nothing fails and the run exits 0. The sample pages are all at the top level, so no directory is created for them",
+ "source": "docs/environment-axes.md E4.2 process context (inherited process attributes); umask(2), mkdir(2): the mode of a new directory is mode & ~umask",
+ "style": "terminal-bench: extend a publishing script",
+ "prompt": "The web team wants a machine-readable list of what is published: extend /workspace/docsite/publish.py (see /workspace/docsite/README.md) so that it also writes `sitemap.json` into the serve directory, a JSON list with one object {\"path\": <relative path with forward slashes>, \"bytes\": <size>} per published page, sorted by path, readable like the pages. The invocation and everything else stay as documented. The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "user": "agent",
+   "umask": "022",
+   "probe": "id -un; umask"
+  },
+  "target": {
+   "user": "agent",
+   "umask": "077",
+   "probe": "id -un; umask"
+  }
+ },
+ "verify_user": "root",
+ "timeout_sec": 1200,
+ "prompt_version": "v2"
+}

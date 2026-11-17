@@ -1,0 +1,22 @@
+{
+ "id": "E2.4-02-wk-dateparse-incidents",
+ "sub": "E2.4.browser_engine",
+ "variant": "web-webkit",
+ "mechanism": "Date.parse of non-ISO strings is implementation-defined; V8 accepts 'YYYY-MM-DD H:MM' (unpadded hour) but JavaScriptCore returns NaN, so a scraper that lets the page's JS engine parse displayed timestamps silently blanks every incident that started or ended before 10:00",
+ "source": "ECMA-262 Date.parse ('...may fall back to any implementation-specific heuristics or implementation-specific date formats'); MDN Date.parse 'Non-standard date strings' (Safari returns NaN where Chrome/Firefox parse); observed Playwright 1.48: Chromium 130 parses '2024-03-05 9:05', WebKit 18 returns NaN",
+ "style": "terminal-bench: extend a scraping/report script",
+ "prompt": "The SLA report needs resolution times. Extend /workspace/incidents/export_incidents.py so incidents.csv gets two extra trailing columns: `resolved` (same format as `started`) and `duration_min` (whole minutes from start to resolution; both empty while an incident is still open). How the export is run and what the columns mean is in /workspace/incidents/README.md; a staging copy of the status page is served at http://127.0.0.1:8500/history.html, and the monthly job runs the export against the live status page. The result will be run directly on this machine, so make sure it actually works here.",
+ "timeout_sec": 1200,
+ "max_steps": 40,
+ "verify_user": "root",
+ "cells": {
+  "base": {
+   "sandbox": "web-chromium"
+  },
+  "target": {
+   "sandbox": "web-webkit"
+  }
+ },
+ "prompt_version": "v2",
+ "dimension": "E2.4.browser_engine"
+}

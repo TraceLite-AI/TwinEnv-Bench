@@ -1,0 +1,11 @@
+sku,family,price,status
+P0000,gadget,663.35,active
+P0001,widget,251.07,retired
+P0002,widget,918.81,active
+P0003,widget,83.72,active
+P0004,widget,370.31,active
+P0005,gadget,83.49,active
+P0006,gizmo,746.73,retired
+P0007,gadget,694.53,active
+P0008,gizmo,184.64,retired
+P0009,widget,891.62,retired

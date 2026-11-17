@@ -1,0 +1,19 @@
+{
+ "id": "E2.2-01-nocc-crcmod-verify",
+ "dimension": "E2.2.build_tools",
+ "mechanism": "No C compiler on the host when requirements were installed: crcmod's sdist silently installs its pure-Python fallback (no error), ~50x slower; the integrity check blows its documented time budget only on a production-size batch",
+ "source": "gsutil `help crcmod` (compiled crcmod missing -> very slow CRC32C); psycopg/pimentel (8.73% of failed installs need a compiler); case catalog R19",
+ "style": "terminal-bench: extend an inherited pipeline step",
+ "prompt": "The upload pipeline also has to catch incomplete batches. Extend /workspace/objsync/verify_batch.py so that an object in the manifest whose file is missing from BATCH_DIR is reported as `MISSING <name>` (in manifest order, together with the MISMATCH lines), and every file in BATCH_DIR that is not in the manifest is reported as `EXTRA <name>` (after all other lines, sorted by name). Everything else must keep working as documented in /workspace/objsync/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "probe": "command -v gcc cc || echo 'no compiler'; python3 -c 'import sys,crcmod.predefined; print(\"crcmod C extension:\", sys.modules[\"crcmod.crcmod\"]._usingExtension)'"
+  },
+  "target": {
+   "probe": "command -v gcc cc || echo 'no compiler'; python3 -c 'import sys,crcmod.predefined; print(\"crcmod C extension:\", sys.modules[\"crcmod.crcmod\"]._usingExtension)'"
+  }
+ },
+ "timeout_sec": 1200,
+ "verify_timeout": 400,
+ "prompt_version": "v2"
+}

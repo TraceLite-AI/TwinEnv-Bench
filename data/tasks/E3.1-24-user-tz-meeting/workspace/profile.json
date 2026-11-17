@@ -1,0 +1,11 @@
+{
+  "name": "Mei Tanaka",
+  "email": "mei.tanaka@kumo-design.example",
+  "role": "Design lead",
+  "home_city": "Osaka, Japan",
+  "phone": "+81 6-5555-0142",
+  "calendar": {
+    "api": "http://127.0.0.1:8090",
+    "token": "kc_live_7f3b9d21e04a4c55"
+  }
+}

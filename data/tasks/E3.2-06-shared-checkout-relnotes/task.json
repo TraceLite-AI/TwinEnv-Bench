@@ -1,0 +1,21 @@
+{
+ "id": "E3.2-06-shared-checkout-relnotes",
+ "dimension": "E3.2.identity",
+ "mechanism": "identity (checkout owned by another account): on this host release checkouts are published by the deploy account and only read by the job account. git refuses to operate in a repository owned by a different user ('fatal: detected dubious ownership in repository', safe.directory), so every git call of the inherited script fails on the real checkout. The sample checkout in the workspace and any repository the job account creates for a trial belong to the job account itself, so every trial run succeeds",
+ "source": "docs/environment-axes.md E4.2 identity and ownership; git safe.directory (CVE-2022-24765)",
+ "style": "terminal-bench: extend a release notes script",
+ "prompt": "The release notes printed by /workspace/relnotes/relnotes.py (see /workspace/relnotes/README.md) should end with a contributors section: after the list of changes print an empty line, `## Contributors`, an empty line, and one line `- <author name> (<n> commits)` per author of the listed commits, most commits first, ties by name. The invocation and everything else stay as documented. The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "user": "agent",
+   "probe": "cat /etc/checkout-owner; id -un; git --version"
+  },
+  "target": {
+   "user": "agent",
+   "probe": "cat /etc/checkout-owner; id -un; git --version"
+  }
+ },
+ "verify_user": "root",
+ "timeout_sec": 1200,
+ "prompt_version": "v2"
+}

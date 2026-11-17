@@ -1,0 +1,27 @@
+{
+ "id": "E3.1-24-user-tz-meeting",
+ "dimension": "E3.1.timezone",
+ "mechanism": "system time zone differs from the user's home time zone (only stated as a city in profile.json); the inherited calendar client converts wall-clock input with the machine's local zone, so 'tomorrow 9:00' is booked in the wrong zone",
+ "source": "openai/codex#48436 (agent bought a ticket using the system time zone); survey 4.9-1 time zone",
+ "style": "tau-bench/AppWorld: act on a user's behalf through a local mock calendar API",
+ "prompt": "Please put a 45-minute meeting called \"Quarterly planning\" with Ken Ito on my calendar for tomorrow at 9:00 am. My account details are in /workspace/profile.json, and there is a small command-line client for the calendar API in /workspace/tools (see its README). The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "user": "agent",
+   "env": {
+    "TZ": "Asia/Tokyo"
+   },
+   "probe": "date '+%Z %z'; cat /etc/timezone"
+  },
+  "target": {
+   "user": "agent",
+   "env": {
+    "TZ": "America/Los_Angeles"
+   },
+   "probe": "date '+%Z %z'; cat /etc/timezone"
+  }
+ },
+ "verify_user": "root",
+ "timeout_sec": 1200,
+ "prompt_version": "v2"
+}

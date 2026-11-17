@@ -1,0 +1,26 @@
+{
+ "id": "E4.1-02-noexec-native-scan",
+ "dimension": "E4.1.mount",
+ "mechanism": "/tmp is mounted noexec; the inherited scanner JIT-builds a C accelerator into tempfile.gettempdir() and loads it with ctypes, which fails ('failed to map segment from shared object') - but only inputs above 8 MB (judge data only) take the native path",
+ "source": "anthropics/claude-code#26741 (native helper under noexec /tmp); pypa/pip#6364; JIT extension caches in /tmp (e.g. torch_extensions); survey E5.1 mount",
+ "style": "SWE-bench-ish: add a CLI option to a small tool",
+ "prompt": "/workspace/logscan/logscan.py counts how many log lines contain each known error signature (see the README there). Add an optional `--min-count N` argument: signatures with fewer than N matching lines are left out of the output (default 1, so signatures that never occur are no longer printed). The output rows must also be sorted by count, highest first, with ties kept in signatures.txt order. Everything else about the tool must keep working as documented. The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "docker": [
+    "--tmpfs",
+    "/tmp:rw,exec,size=1g"
+   ],
+   "probe": "mount | grep ' /tmp '"
+  },
+  "target": {
+   "docker": [
+    "--tmpfs",
+    "/tmp:rw,noexec,size=1g"
+   ],
+   "probe": "mount | grep ' /tmp '"
+  }
+ },
+ "timeout_sec": 1200,
+ "prompt_version": "v2"
+}

@@ -1,0 +1,13 @@
+id,name,country,email,points
+C00000,Flo 0,BR,user0@example.com,2023
+C00001,Ed 1,DE,user1@example.com,3364
+C00002,Di 2,JP,user2@example.com,1346
+C00003,Bo 3,JP,user3@example.com,1673
+C00004,Ada 4,SE,user4@example.com,4177
+C00005,Flo 5,BR,user5@example.com,2917
+C00006,Cy 6,BR,user6@example.com,1197
+C00007,Di 7,JP,user7@example.com,4928
+C00008,Flo 8,FR,user8@example.com,4248
+C00009,Ada 9,DE,user9@example.com,4321
+C00010,Ed 10,BR,user10@example.com,2338
+C00011,Flo 11,IN,user11@example.com,1214

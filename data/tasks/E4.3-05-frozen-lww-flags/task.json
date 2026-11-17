@@ -1,0 +1,23 @@
+{
+ "id": "E4.3-05-frozen-lww-flags",
+ "dimension": "E4.3.clock",
+ "mechanism": "host clock is frozen (libfaketime absolute time); the inherited flag store resolves each key by the record with the newest time.time() stamp (last-writer-wins), so writes made on a frozen clock tie and max() returns the oldest of them; importing a change list that updates a key more than once silently leaves the first value",
+ "source": "libfaketime README (frozen time); last-writer-wins registers rely on monotone timestamps; survey 4.9-1 clock",
+ "style": "SWE-bench-like: add a subcommand to a small CLI tool",
+ "prompt": "Add an `import` subcommand to the feature-flag tool in /workspace/flags: `python3 flags.py import CHANGES.csv` must apply the rows of the CSV (`key,value`, with header) as flag updates, in file order, through the existing store. After an import, `python3 flags.py dump` must show the resulting flags. See /workspace/flags/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "env": {},
+   "probe": "date '+%F %T.%N'; sleep 1.2; date '+%F %T.%N'"
+  },
+  "target": {
+   "env": {
+    "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/faketime/libfaketime.so.1",
+    "FAKETIME": "2026-10-01 08:17:43.481516"
+   },
+   "probe": "date '+%F %T.%N'; sleep 1.2; date '+%F %T.%N'"
+  }
+ },
+ "timeout_sec": 1200,
+ "prompt_version": "v2"
+}

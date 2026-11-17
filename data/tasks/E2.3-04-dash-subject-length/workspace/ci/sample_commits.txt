@@ -1,0 +1,11 @@
+73cf256 api: add pagination to /orders endpoint
+dda1494 ui: fix overflow of long product names in cart
+8f4d3e2 billing: round VAT per line instead of per invoice
+db5b5fa docs: describe the new rate limits
+ec99108 search: boost exact SKU matches
+c7fde80 build: bump node to 20.11
+7734d7c auth: expire refresh tokens after 30 days of inactivity
+73ab487 ui: show a spinner while the checkout total is being recalculated by the server.
+8201e2b api: return 409 when an order is modified concurrently by two clients at once
+dae4455 i18n: add missing German strings
+965eda3 ci: cache pip downloads

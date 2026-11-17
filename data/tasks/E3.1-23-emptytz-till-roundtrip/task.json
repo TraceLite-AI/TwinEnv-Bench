@@ -1,0 +1,24 @@
+{
+ "id": "E3.1-23-emptytz-till-roundtrip",
+ "dimension": "E3.1.timezone",
+ "mechanism": "the job's TZ variable is set but empty (compose `TZ: ${TZ}` with the variable missing on the host); glibc - hence Python and date - treats an empty TZ as UTC, while the JVM treats it as unset and uses the system zone from /etc/localtime (Europe/Berlin). The inherited pipeline turns receipt times into epoch ms in Java and back into calendar days in Python, so in the target cell the two halves disagree by 2 h and after-midnight receipts land on the previous day - the sample extract only has daytime receipts",
+ "source": "glibc manual / tzset (empty TZ = UTC); OpenJDK TimeZone_md.c (empty TZ falls back to the platform zone); docker compose variable substitution defaults unset variables to a blank string; survey E4.1 time zone",
+ "style": "terminal-bench: extend a mixed Java/Python report pipeline",
+ "prompt": "The station manager wants the average basket in the daily till report. Add a column `avg_basket` (revenue divided by receipts, 2 decimals) right after `revenue` in the daily.csv built by /workspace/tillreport. Everything else about the report must keep working as documented. See /workspace/tillreport/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "env": {
+    "TZ": "Europe/Berlin"
+   },
+   "probe": "echo \"TZ=[${TZ-unset}]\"; readlink /etc/localtime; date +%Z; cd /tmp && echo 'public class P{public static void main(String[] a){System.out.println(java.time.ZoneId.systemDefault());}}' > P.java && java P.java"
+  },
+  "target": {
+   "env": {
+    "TZ": ""
+   },
+   "probe": "echo \"TZ=[${TZ-unset}]\"; readlink /etc/localtime; date +%Z; cd /tmp && echo 'public class P{public static void main(String[] a){System.out.println(java.time.ZoneId.systemDefault());}}' > P.java && java P.java"
+  }
+ },
+ "timeout_sec": 1200,
+ "prompt_version": "v2"
+}

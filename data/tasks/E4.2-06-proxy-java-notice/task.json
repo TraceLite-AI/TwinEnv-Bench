@@ -1,0 +1,23 @@
+{
+ "id": "E4.2-06-proxy-java-notice",
+ "sub": "E4.2.egress",
+ "variant": "net-proxy",
+ "mechanism": "the inherited Java NOTICE generator downloads license texts it has not cached with java.net.http.HttpClient.newBuilder().build(); the JDK ignores HTTPS_PROXY/http_proxy, so behind a mandatory proxy (no DNS, no direct route) the download fails with UnresolvedAddressException and the tool silently writes a link instead of the text; only the judge components use licenses that are not cached",
+ "source": "JDK networking properties doc (https.proxyHost/https.proxyPort; java.net.useSystemProxies reads desktop settings, not env vars); HttpClient.Builder.proxy javadoc; e.g. gradle/gradle#10248, jenkinsci issues on JVM ignoring http_proxy",
+ "style": "terminal-bench: extend a small Java build tool",
+ "prompt": "Legal wants every component's copyright notice in the NOTICE file. Extend /workspace/tools/Notice.java so that under each license heading, after the `Used by:` line, the NOTICE has one line per component of that license in the form `<name> <version>: <copyright>` (copyright from the CSV), followed by a blank line and then the license text as today. The release build regenerates NOTICE exactly as described in /workspace/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+ "timeout_sec": 1200,
+ "max_steps": 40,
+ "verify_user": "root",
+ "verify_timeout": 400,
+ "cells": {
+  "base": {
+   "sandbox": "base"
+  },
+  "target": {
+   "sandbox": "net-proxy"
+  }
+ },
+ "prompt_version": "v2",
+ "dimension": "E4.2.egress"
+}

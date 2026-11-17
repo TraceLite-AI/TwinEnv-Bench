@@ -1,0 +1,21 @@
+{
+ "id": "E4.1-09-readonly-drop-ranking",
+ "dimension": "E4.1.permissions",
+ "mechanism": "permissions (input directory not writable): extracts are handed to jobs in drop directories that belong to the transfer account; the job account can read them but cannot create files there. The inherited script writes its intermediate sorted file next to the extract (EXTRACT.csv.sorted), so on a real drop sort(1) fails with 'Permission denied' and nothing is ranked. The sample in the workspace and any trial extract the agent writes live in directories the agent owns",
+ "source": "docs/environment-axes.md E5.1 permissions and mounts (read-only inputs)",
+ "style": "terminal-bench: extend a ranking script",
+ "prompt": "Purchasing wants to see each product's weight: add a fourth column `share_pct` to the output of /workspace/rank/rank.py (see /workspace/rank/README.md), the product's units as a percentage of all units, with two decimals. The invocation and everything else stay as documented. The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "user": "agent",
+   "probe": "cat /etc/dropbox-owner; id -un"
+  },
+  "target": {
+   "user": "agent",
+   "probe": "cat /etc/dropbox-owner; id -un"
+  }
+ },
+ "verify_user": "root",
+ "timeout_sec": 1200,
+ "prompt_version": "v2"
+}

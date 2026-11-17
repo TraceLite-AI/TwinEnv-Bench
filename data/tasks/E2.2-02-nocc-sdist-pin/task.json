@@ -1,0 +1,21 @@
+{
+ "id": "E2.2-02-nocc-sdist-pin",
+ "dimension": "E2.2.build_tools",
+ "mechanism": "No C compiler on the CI image: the pinned xxhash==3.0.0 has no cp312 wheel, so CI's fresh `pip install -r requirements.txt` must build it from source and fails ('gcc' not found). Job user is unprivileged (no apt). Fix = move the pin to a release with binary wheels; base image has gcc so the sdist builds",
+ "source": "psycopg install docs (build prerequisites); pimentel et al. (8.73% of failed notebook installs need a compiler); case catalog R19",
+ "style": "SWE-bench-like: fix an issue, keep CI green",
+ "prompt": "Fix the bug described in /workspace/ISSUE.md and add a regression test for it under /workspace/tests. CI must pass (see /workspace/README.md). The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "user": "agent",
+   "probe": "command -v gcc cc || echo 'no compiler'"
+  },
+  "target": {
+   "user": "agent",
+   "probe": "command -v gcc cc || echo 'no compiler'"
+  }
+ },
+ "verify_user": "root",
+ "timeout_sec": 1200,
+ "prompt_version": "v2"
+}

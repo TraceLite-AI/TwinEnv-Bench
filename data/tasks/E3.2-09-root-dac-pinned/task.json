@@ -1,0 +1,20 @@
+{
+ "id": "E3.2-09-root-dac-pinned",
+ "dimension": "E3.2.identity",
+ "mechanism": "the inherited sync decides 'pinned' (write-protected) files with os.access(W_OK); running as root (CAP_DAC_OVERRIDE) access() says every file is writable, so pinned files get overwritten - only the judge tree contains pinned files that differ from SRC",
+ "source": "access(2) NOTES (privileged process: checks always succeed for R_OK/W_OK); capabilities(7) CAP_DAC_OVERRIDE; CPython test suite skips permission tests as root",
+ "style": "swe: add a CLI option to an existing sync tool",
+ "prompt": "Add a repeatable `--exclude PATTERN` option to /workspace/assetsync/sync.py: a file whose path relative to SRC matches any of the given shell-style patterns (fnmatch, e.g. `*.tmp`, `cache/*`) is neither copied nor reported. Everything else the tool does must keep working as documented (see /workspace/assetsync/README.md). The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "user": "agent",
+   "probe": "id -un; stat -c %U /workspace"
+  },
+  "target": {
+   "user": "root",
+   "probe": "id -un; stat -c %U /workspace"
+  }
+ },
+ "timeout_sec": 1200,
+ "prompt_version": "v2"
+}

@@ -1,0 +1,26 @@
+309d6b7 api: add pagination to /orders endpoint
+2f45e67 i18n: traduction française des messages d'erreur du récapitulatif
+cdcc692 docs: 更新部署文档，补充回滚步骤和常见问题说明
+830c71c i18n: 新增日语和韩语的结账页面翻译，并修正繁体中文里错误的货币符号显示
+79cb9e8 ui: corrige l'affichage des prix réduits dans le récapitulatif de commande
+a13ffe7 billing: Rechnungsnummern für Österreich beginnen jetzt mit „AT-“ statt „DE-“
+9d2c67e search: поиск по артикулу теперь учитывает дефисы и пробелы
+cb00885 auth: ログイン画面のエラーメッセージを分かりやすくした。
+2fa9142 ui: show a spinner while the checkout total is being recalculated by the server.
+1818799 api: return 409 when an order is modified concurrently by two clients at once
+7253edc docs: actualiza la guía de instalación para macOS y añade sección de solución de problemas
+4dabb48 build: übernimmt die neue Node-Version für alle Docker-Images der Testumgebung
+244caf9 i18n: ajoute les traductions manquantes pour l'écran « Mes commandes ».
+17362f2 ui: 修复购物车里商品名过长时的溢出问题
+89e7d15 search: Größere Gewichtung für exakte Artikelnummern bei der Suche nach Zubehörteilen
+cf44dd3 billing: VAT rounding per line.
+e3eff9c ci: cache pip downloads
+b1852f2 docs: 문서에 새 요청 한도와 재시도 정책을 설명하고 예제 코드를 갱신함
+a26b7f6 auth: révocation immédiate des sessions après changement du mot de passe
+0ab8ab6 api: ajoute l'en-tête Retry-After aux réponses 429 de l'API publique des commandes
+676b1b6 Fix typo in README
+6179013 frontend: tweak button colors
+333824f UI: fix header alignment on mobile
+9974d75 docs:describe retries
+2dc5fd3 search: 搜索结果按相关度排序
+3af27f8 billing: corrige le calcul de la TVA intracommunautaire pour les clients belges

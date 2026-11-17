@@ -1,0 +1,21 @@
+{
+ "id": "E3.1-21-cron-locale-labels",
+ "dimension": "E3.1.locale",
+ "mechanism": "locale of scheduled jobs: interactive shells on this host run in a UTF-8 locale, but the scheduler starts its jobs without any locale setting (/etc/cron.d/shipping-labels sets none), i.e. in the C locale. There bash's substring expansion and string length work on bytes, so names with non-ASCII letters are cut in the middle of a character and padded short. Every trial run from a shell, including on the sample (which has such names), is correct",
+ "source": "docs/environment-axes.md E4.1 locale conventions combined with E4.2 environment inheritance; crontab(5) environment; bash multibyte handling",
+ "style": "terminal-bench: extend a label formatting script",
+ "prompt": "The label printer needs a heading: make /workspace/labels/labels.sh (see /workspace/labels/README.md) write a first line with `ID`, `NAME` and `CITY` in the same three columns (and the closing `|`) before the customer lines. The invocation and everything else stay as documented. The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "user": "agent",
+   "probe": "grep -c ^LANG= /etc/cron.d/shipping-labels; locale | head -1"
+  },
+  "target": {
+   "user": "agent",
+   "probe": "grep -c ^LANG= /etc/cron.d/shipping-labels; locale | head -1"
+  }
+ },
+ "verify_user": "root",
+ "timeout_sec": 1200,
+ "prompt_version": "v2"
+}

@@ -1,0 +1,23 @@
+{
+ "id": "E2.2-04-unreach-outdated-report",
+ "sub": "E2.2.package_source",
+ "variant": "pkg-unreachable",
+ "mechanism": "Inherited freshness report wraps `pip list --outdated --format=json` with capture_output; when the index pip is configured with (PIP_INDEX_URL) is unreachable, pip only logs connection retries on stderr, prints [] and exits 0, so the report silently says nothing is outdated and the major-version gate never fires",
+ "source": "pip list --outdated queries the configured index per package; observed with pip 25.0.1: unreachable index -> WARNING Retrying ... on stderr, stdout [], exit status 0",
+ "style": "terminal-bench: extend an inherited ops report with a classification and an exit-status gate",
+ "prompt": "The platform team wants the upgrade debt classified. Extend /workspace/ops/outdated.py so that every row gets a trailing `behind` column (`major` when the major version differs, `minor` when only the minor version differs, `patch` otherwise; compare the first two numeric release components), and make the script exit with status 1 when at least one package is a major version behind (0 otherwise). Everything else must keep working as described in /workspace/ops/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+ "timeout_sec": 1200,
+ "max_steps": 40,
+ "verify_user": "root",
+ "verify_timeout": 700,
+ "cells": {
+  "base": {
+   "sandbox": "base"
+  },
+  "target": {
+   "sandbox": "pkg-unreachable"
+  }
+ },
+ "prompt_version": "v2",
+ "dimension": "E2.2.package_source"
+}

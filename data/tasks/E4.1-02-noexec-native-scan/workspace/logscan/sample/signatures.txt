@@ -1,0 +1,6 @@
+ConnectionResetError
+TimeoutError: upstream
+deadlock detected
+OOMKilled
+too many open files
+NoSuchKey

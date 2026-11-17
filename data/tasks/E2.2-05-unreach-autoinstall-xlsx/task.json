@@ -1,0 +1,23 @@
+{
+ "id": "E2.2-05-unreach-autoinstall-xlsx",
+ "sub": "E2.2.package_source",
+ "variant": "pkg-unreachable",
+ "mechanism": "Inherited intake installs the .xlsx reader dependency (openpyxl) with pip on first use and skips the file with a log warning when the install fails; with the configured index unreachable, every Excel delivery note in the hidden inbox is silently dropped; the sample inbox only has CSV notes",
+ "source": "ultralytics `check_requirements()` AutoUpdate (runtime pip install of missing packages, warn and continue on failure); pip honours PIP_INDEX_URL for every install",
+ "style": "terminal-bench: add a mode to an inherited batch job, hidden production inbox",
+ "prompt": "The WMS team also wants per-SKU totals. Add a `--totals` option to /workspace/intake/intake.py that, instead of the line listing, prints `sku,qty` with the total delivered quantity per SKU over all delivery notes in the inbox (sorted by SKU, same header style). Without the option the output must stay as it is; everything else must keep working as described in /workspace/intake/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+ "timeout_sec": 1200,
+ "max_steps": 40,
+ "verify_user": "root",
+ "verify_timeout": 700,
+ "cells": {
+  "base": {
+   "sandbox": "base"
+  },
+  "target": {
+   "sandbox": "pkg-unreachable"
+  }
+ },
+ "prompt_version": "v2",
+ "dimension": "E2.2.package_source"
+}

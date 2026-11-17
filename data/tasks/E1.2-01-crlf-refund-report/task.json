@@ -1,0 +1,18 @@
+{
+ "id": "E1.2-01-crlf-refund-report",
+ "dimension": "E1.2.line_ending",
+ "mechanism": "repo checked out with core.autocrlf=true: data files committed later arrive with CRLF, so awk's last field is 'refund\\r' and the inherited refund test never matches; refunds are silently added instead of subtracted",
+ "source": "anthropics/claude-code#56946, #89307, #88114 (CRLF files mishandled); git-config core.autocrlf docs; survey E2.4 (unbundled from Windows)",
+ "style": "terminal-bench: extend an awk report in a git checkout",
+ "prompt": "The daily sales report in the git checkout /workspace/sales (see its README) prints net revenue per region. Finance wants two additions: a third column `orders` with the number of rows for that region in the day's file, and a final line `TOTAL,<net>,<orders>` summed over all regions, printed after the region lines. Update report.sh; everything else about the report must keep working as documented. The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "probe": "git config --system --get core.autocrlf || echo unset"
+  },
+  "target": {
+   "probe": "git config --system --get core.autocrlf || echo unset"
+  }
+ },
+ "timeout_sec": 1200,
+ "prompt_version": "v2"
+}

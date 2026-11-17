@@ -1,0 +1,18 @@
+{
+ "id": "E1.1-10-nfd-shell-release-assets",
+ "dimension": "E1.1.unicode",
+ "mechanism": "file names on the asset volume are stored decomposed (Unicode NFD), as on HFS+ volumes and shares exported from them, while the release list spells them composed (NFC). The inherited shell script tests `[ -f \"$assets/$name\" ]` with the list's bytes; on Linux that lookup is byte-exact, so every delivered asset whose name contains a decomposable character is 'not on the asset volume' and is skipped with the same warning as a genuinely undelivered one - the release is staged without it and the script exits 0. The sample has ASCII names and 'Ørsted', which has no decomposed form. Emulation: a Linux container has no normalizing file system, so the decomposition is applied by the root-owned sync job through which files reach the volume (described in /srv/assets/.volume-info)",
+ "source": "docs/environment-axes.md E2.3 file-system semantics, Unicode normalization none / nfd-normalizing (claude-code#87822: NFC and NFD spellings of one path are treated as different); Unicode Standard Annex #15",
+ "style": "terminal-bench: extend a shell staging script",
+ "prompt": "The CDN upload needs checksums: extend /workspace/release/stage_assets.sh (see /workspace/release/README.md) so that it also writes a file `SHA256SUMS` into the output directory, with one line in `sha256sum` format for every asset it staged (file names as in the output directory), sorted by file name. The invocation and everything else stay as documented. The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "probe": "cat /srv/assets/.volume-info; ls /srv/assets | head -3"
+  },
+  "target": {
+   "probe": "cat /srv/assets/.volume-info; ls /srv/assets | head -3"
+  }
+ },
+ "timeout_sec": 1200,
+ "prompt_version": "v2"
+}

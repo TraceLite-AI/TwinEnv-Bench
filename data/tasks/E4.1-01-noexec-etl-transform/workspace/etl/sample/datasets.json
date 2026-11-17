@@ -1,0 +1,10 @@
+[
+  {
+    "name": "customers",
+    "source": "customers.csv"
+  },
+  {
+    "name": "products",
+    "source": "products.csv"
+  }
+]

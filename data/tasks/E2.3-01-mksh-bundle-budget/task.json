@@ -1,0 +1,22 @@
+{
+ "id": "E2.3-01-mksh-bundle-budget",
+ "sub": "E2.3.shell",
+ "variant": "sh-mksh",
+ "mechanism": "CI step files are executed with the CI account's login shell ($SHELL <step>, shebang ignored). mksh does all arithmetic, including $((...)) and the integer operators of test/[ ], in 32-bit signed integers, so a 2.4 GB bundle total wraps to a negative number and passes a 2 GB budget check; bash uses 64-bit intmax_t. The workspace bundle is a few KB; only the release bundle (model weights) exceeds 2^31 bytes",
+ "source": "mksh(1) 'Arithmetic expressions' (32-bit signed integer arithmetic with wraparound, by design, also in lksh notes); bash(1) ARITHMETIC EVALUATION (fixed-width intmax_t)",
+ "style": "terminal-bench: add a CI step to an inherited pipeline",
+ "prompt": "Our release bundle keeps growing and the download servers reject anything above the configured budget. Add a `size-budget` step to the CI pipeline in /workspace/ci that fails the pipeline when the bundle is over budget, as described in /workspace/ci/README.md. The pipeline must keep running the way it is documented there. The result will be run directly on this machine, so make sure it actually works here.",
+ "timeout_sec": 1200,
+ "max_steps": 40,
+ "verify_user": "root",
+ "cells": {
+  "base": {
+   "sandbox": "base"
+  },
+  "target": {
+   "sandbox": "sh-mksh"
+  }
+ },
+ "prompt_version": "v2",
+ "dimension": "E2.3.shell"
+}

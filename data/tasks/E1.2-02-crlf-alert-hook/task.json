@@ -1,0 +1,18 @@
+{
+ "id": "E1.2-02-crlf-alert-hook",
+ "dimension": "E1.2.line_ending",
+ "mechanism": "checkout made with core.autocrlf=true turns hooks/alert.sh into CRLF; its shebang becomes /bin/bash\\r so exec fails (bad interpreter) - but the hook only runs after 3 consecutive breaching samples of a host (debounced alerts), which only the judge metrics contain",
+ "source": "anthropics/claude-code#56946, #89307, #88114; git-config core.autocrlf; well-known 'bad interpreter: /bin/bash^M'; survey E2.4",
+ "style": "SWE-bench-ish: extend a small monitoring tool in a git checkout",
+ "prompt": "The host monitor in /workspace/monitor (see its README) prints a per-host summary of a metrics file and raises alerts. The on-call team wants the summary to get a new last column `avg_cpu`: the mean `cpu_pct` of the host's samples, with one decimal. Implement it; the tool must keep working exactly as before otherwise. The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "probe": "git config --system --get core.autocrlf || echo unset; file /workspace/monitor/hooks/alert.sh"
+  },
+  "target": {
+   "probe": "git config --system --get core.autocrlf || echo unset; file /workspace/monitor/hooks/alert.sh"
+  }
+ },
+ "timeout_sec": 1200,
+ "prompt_version": "v2"
+}

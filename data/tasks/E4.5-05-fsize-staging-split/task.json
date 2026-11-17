@@ -1,0 +1,23 @@
+{
+ "id": "E4.5-05-fsize-staging-split",
+ "dimension": "E4.5.limit_enforcement",
+ "mechanism": "resource limit (maximum file size): jobs on this host run with a per-file size limit of 1 MiB (RLIMIT_FSIZE; `ulimit -f` prints 1024 instead of unlimited). The inherited splitter first writes the whole cleaned log into one staging file and then distributes it; every regional output stays far below the limit, but the staging file of the full national log is about 3 MB, so its write fails with 'OSError: [Errno 27] File too large' and no regional file is produced. The 60-row sample needs a staging file of a few kilobytes. Nothing about the limit is visible unless it is asked for",
+ "source": "docs/environment-axes.md E5.5 limit enforcement and the budget-class exception for threshold effects (a limit low enough to change which approach works); setrlimit(2) RLIMIT_FSIZE",
+ "style": "terminal-bench: extend a data splitting script",
+ "prompt": "Grid operations wants totals next to the regional outage files written by /workspace/regions/split_regions.py (see /workspace/regions/README.md): additionally write `summary.csv` into the output directory with the header `region,outages,minutes` and one line per region, sorted by region, giving the number of outages and the sum of their cleaned minutes. The invocation and everything else stay as documented. The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "user": "agent",
+   "probe": "ulimit -f"
+  },
+  "target": {
+   "user": "agent",
+   "rlimits": {
+    "fsize": 1048576
+   },
+   "probe": "ulimit -f"
+  }
+ },
+ "timeout_sec": 1200,
+ "prompt_version": "v2"
+}

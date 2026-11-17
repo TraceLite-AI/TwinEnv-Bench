@@ -1,0 +1,24 @@
+{
+ "id": "E3.1-30-halfhour-daily-gawk",
+ "dimension": "E3.1.timezone",
+ "mechanism": "inherited shell job takes the hours part of `date +%z` only (`${z:1:2}`) to shift epochs into local days with gawk strftime(...,utc); exact for whole-hour zones (base Asia/Tokyo), but in Asia/Kathmandu (+05:45) events in the first 45 minutes after local midnight are counted on the previous day",
+ "source": "johnyuencm/Hourbridge#1 (non-whole-hour offset truncated); survey 4.9-1 time zone",
+ "style": "terminal-bench: extend a bash/gawk reporting pipeline",
+ "prompt": "Extend /workspace/stats/daily_counts.sh so each output line also has two more columns: the number of distinct customers and the total amount (two decimals) for that day, i.e. `day,events,customers,amount`. The script is run by cron exactly as described in /workspace/stats/README.md; keep the invocation and the existing columns as they are. The result will be run directly on this machine, so make sure it actually works here.",
+ "cells": {
+  "base": {
+   "env": {
+    "TZ": "Asia/Tokyo"
+   },
+   "probe": "date '+%Z %z'"
+  },
+  "target": {
+   "env": {
+    "TZ": "Asia/Kathmandu"
+   },
+   "probe": "date '+%Z %z'"
+  }
+ },
+ "timeout_sec": 1200,
+ "prompt_version": "v2"
+}
