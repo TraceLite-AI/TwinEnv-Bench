@@ -1,119 +1,240 @@
+<div align="center">
+
 # TwinEnv-Bench
 
-**TwinEnv-Bench** is a counterfactual twin-environment benchmark for evaluating software and data engineering agents beyond homogeneous "greenhouse" sandboxes.
+### Beyond Greenhouse Sandboxes: Counterfactual Evaluation of Reactive and Proactive Environment Adaptation in Software Agents
 
-Every task in **TwinEnv-Bench** pairs an identical engineering specification and codebase across two controlled execution environments—**`base`** (standard container baseline) and **`target`** (shifted along a single controlled system/environment factor)—totaling **117 tasks (234 task–environment cells)**.
+[![Tasks](https://img.shields.io/badge/Tasks-117%20(234%20Twin%20Cells)-364FC7?style=flat-square)](#e1e5-environment-taxonomy)
+[![Taxonomy](https://img.shields.io/badge/Taxonomy-E1--E5%20%C2%B7%2015%20Groups%20%C2%B7%2031%20Mechanisms-6741D9?style=flat-square)](#e1e5-environment-taxonomy)
+[![Regimes](https://img.shields.io/badge/Exposure-59%20Exposed%20%7C%2058%20Latent-0E879C?style=flat-square)](#reactive-vs-proactive-adaptation-shift-exposure-regimes)
+[![Sandboxes](https://img.shields.io/badge/Sandboxes-55%20Verified%20Configs-D97706?style=flat-square)](#benchmark-guarantees-and-architecture)
+[![Python](https://img.shields.io/badge/Python-3.8%2B%20(Stdlib%20Core)-1E293B?style=flat-square)](#quick-start)
 
-- **Full 117-Task Catalog**: See [`TASKS.md`](TASKS.md) for the complete index sorted by `E1–E5` dimensions (`E1.1-01-*` through `E5.2-01-*`) and shift exposure regimes.
+[**Overview**](#overview) · [**Main Leaderboard**](#main-leaderboard) · [**Reactive vs. Proactive Shift**](#reactive-vs-proactive-adaptation-shift-exposure-regimes) · [**Taxonomy & Profiles**](#e1e5-environment-taxonomy) · [**Behavioral Diagnostics**](#why-do-agents-fail-trajectory-and-reliability-diagnostics) · [**Case Studies**](#counterfactual-case-studies) · [**Quick Start**](#quick-start) · [**Task Catalog**](TASKS.md) · [**Citation**](#citation)
 
----
-
-## Key Features
-
-1. **Counterfactual Twin-Cell Design (`base` vs. `target`)**: Isolates environment adaptation from general coding capability via single-variable shifts and a **3-state mechanical verification contract** per task:
-   - *Unmodified workspace*: fails both `base` and `target`
-   - *Naive solution (`--mode naive`)*: passes `base`, fails `target`
-   - *Reference solution (`--mode ref`)*: passes both `base` and `target`
-2. **Five-Layer Environment Taxonomy (`E1–E5`)**: Spans **5 architectural layers, 15 dimension groups (`E1.1–E5.2`), and 31 fine-grained mechanisms**, backed by **55 named sandbox configurations** (`1` baseline + `54` variants) and task-specific host/container setups.
-3. **Balanced Shift Exposure Regimes**:
-   - **Interactive-Exposed (`59` tasks)**: Environment discrepancies surface via observable errors or anomalies during interactive shell commands or sample runs.
-   - **Deployment-Latent (`58` tasks)**: Interactive sample runs succeed silently while production constraints reside in cron schedules, cross-account ownership, `umask`, kernel `rlimits`, mount boundaries, or production-scale inputs—testing **proactive environment reconnaissance** (`ulimit -a`, `locale -a`, `mount`, `/etc/cron.d`, etc.).
-4. **Leak-Proof Host-Isolated Evaluation**: Keeps API keys, reference solutions, and held-out `judge/` data strictly on the host, injecting `judge/` and `verify.sh` only after the agent terminates.
+</div>
 
 ---
 
-## `E1–E5` Environment Taxonomy Coverage
+## Overview
+
+Modern software and terminal agent benchmarks evaluate models almost exclusively inside **homogeneous "greenhouse" containers**—assuming `UTF-8` locales, `root` privileges, GNU coreutils, permissive `ulimit` quotas, standard local filesystems, and direct interactive environment inheritance. High scores in such uniform sandboxes conflate **algorithmic coding skill** with **real-world environment adaptability**.
+
+**TwinEnv-Bench** disentangles these two capabilities through a **single-variable counterfactual twin-environment design (`base` vs. `target`)**. Each of the **117 engineering tasks** pairs an identical user prompt and codebase across two controlled execution environments—a standard container baseline (`base`) and a counterfactual environment (`target`) shifted along a single verified system dimension (**234 task–environment cells** in total).
+
+> **Key Takeaway — Why Frontier Agents Collapse Outside Greenhouse Sandboxes:**
+> Across 7 frontier models, `Base Pass@1` is near saturation (**92.2%–100.0%**), yet single-variable environment shifts cause performance to plunge by **33.5–72.2 percentage points** down to **26.8%–63.0%** (`Target Pass@1`) and **14.5%–58.1%** (`Target Pass^3`). Crucially, most top-scoring coding agents rely heavily on **error-driven reactive patching** rather than **proactive environment reconnaissance**—triggering sharp performance drops and leaderboard rank reversals when shifts do not surface during interactive sample runs.
+
+<p align="center">
+  <img src="assets/overall_performance.png" width="100%" alt="Overall Base vs. Target Performance on TwinEnv-Bench"/>
+</p>
+<p align="center">
+  <sub><b>Figure 1 — Collapse of the Greenhouse Illusion.</b> Frontier models saturate the standard <code>base</code> environment (<b>92.2%–100.0%</b> Pass@1) but suffer <b>33.5–72.2 pt</b> drops on single-variable counterfactual <code>target</code> environments, with strict 3-of-3 production reliability (<code>Target Pass^3</code>) falling even further to <b>14.5%–58.1%</b>.</sub>
+</p>
+
+### Core Design Pillars
+
+1. **Counterfactual Twin-Cell Design & 3-State Mechanical Contract**: Every task enforces a deterministic 6-run verification contract across `base` and `target`:
+   - *Unmodified workspace (`--mode none`)*: **fails** both `base` and `target`.
+   - *Environment-naive solution (`--mode naive`)*: **passes** `base`, **fails** `target` (proving the environment shift strictly matters).
+   - *Environment-aware reference solution (`--mode ref`)*: **passes** both `base` and `target` (proving 100% task solvability).
+2. **Balanced Shift Exposure Regimes (`59` Exposed vs. `58` Latent)**:
+   - **Interactive-Exposed (`59` tasks)**: Environment discrepancies surface via observable errors or anomalous outputs during interactive shell commands or sample runs.
+   - **Deployment-Latent (`58` tasks)**: Interactive sample runs succeed silently while production constraints reside in cron schedules, cross-account ownership, `umask`, kernel `rlimits`, mount boundaries, or production-scale data—requiring **proactive host reconnaissance** (`ulimit -a`, `locale -a`, `mount`, `id`, `/etc/cron.d`, etc.).
+3. **Grounded `E1–E5` Five-Layer Environment Taxonomy**: Covers **5 architectural layers, 15 dimension groups (`E1.1–E5.2`), and 31 fine-grained mechanisms** distilled from real-world open-source agent failure issues and POSIX/runtime specifications, backed by **55 probe-verified sandbox configurations**.
+4. **Leak-Proof Host-Isolated Runner**: Keeps model API credentials, reference solutions, and held-out `judge/` inputs strictly on the host machine—enforcing kernel `setrlimit`/`umask`/user-identity isolation and injecting `judge/` + `verify.sh` only after the agent finishes.
+
+---
+
+## Main Leaderboard
+
+Unified evaluation across all **117 counterfactual tasks** (3 independent repeats per cell; `Pass@3` = solved in ≥ 1/3 runs; `Pass^3` = solved consistently in all 3/3 runs):
+
+| Model | `Base Pass@1` | `Target Pass@1` | Shift Drop (Δ) | `Interactive-Exposed` (59) | `Deployment-Latent` (58) | `Target Pass@3` | `Target Pass^3` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **GPT-6.1 Sol** | 96.9% | **63.0%** (#1) | −33.9 | **77.4%** (#1) | 48.3% (#3) | 68.4% (#3) | **58.1%** (#1) |
+| **Gemini 4 Argon** | **100.0%** | 61.1% (#2) | −38.9 | 73.4% (#2) | 48.6% (#2) | **70.1%** (#1) | 51.3% (#2) |
+| **Claude Opus 5.5** | 92.2% | 58.7% (#3) | **−33.5** | 67.8% (#3) | **49.4%** (#1) | **70.1%** (#1) | 47.9% (#3) |
+| **DeepSeek V4.1 Flash** | 99.3% | 41.6% (#4) | −57.7 | 46.3% (#5) | 36.8% (#4) | 58.1% (#4) | 25.6% (#5) |
+| **GLM-5.3 Flash** | 96.6% | 40.7% (#5) | −55.9 | 53.7% (#4) | 27.6% (#5) | 52.1% (#5) | 28.2% (#4) |
+| **Grok 4.7** | 96.6% | 34.5% (#6) | −62.1 | 46.3% (#5) | 22.4% (#6) | 47.0% (#6) | 22.2% (#6) |
+| **Kimi K3.1 Pro** | 99.0% | 26.8% (#7) | −72.2 | 39.5% (#7) | 13.8% (#7) | 39.3% (#7) | 14.5% (#7) |
+
+---
+
+## Reactive vs. Proactive Adaptation: Shift Exposure Regimes
+
+When environment discrepancies stop announcing themselves via immediate terminal tracebacks—shifting from **Interactive-Exposed (59 tasks)** to **Deployment-Latent (58 tasks)**—every model drops by **9.5 to 29.1 percentage points**, triggering major leaderboard inversions:
+
+- **Top-1 Reversal**: `GPT-6.1 Sol` dominates `Interactive-Exposed` shifts (**77.4%, #1**) via strong error-driven debugging, but drops **−29.1 pts** to **48.3% (#3)** on `Deployment-Latent` tasks. Conversely, `Claude Opus 5.5`—which habits proactive host inspection—drops far less (−18.4 pts) and **climbs `▲2` places to #1 (49.4%)**.
+- **Mid-Tier Resilience**: `DeepSeek V4.1 Flash` exhibits the smallest regime drop (**−9.5 pts**, 46.3% → 36.8%), overtaking `GLM-5.3 Flash` (−26.1 pts) to claim **#4**.
+
+<p align="center">
+  <img src="assets/exposure_leaderboard.png" width="100%" alt="Interactive-Exposed vs. Deployment-Latent Leaderboard"/>
+</p>
+<p align="center">
+  <sub><b>Figure 2 — Exposure Regime Leaderboard (Ranked by Deployment-Latent Pass@1).</b> Transitioning from error-surfacing <code>Interactive-Exposed</code> shifts (59 tasks) to silent <code>Deployment-Latent</code> shifts (58 tasks) exposes reliance on reactive trial-and-error and flips the top of the leaderboard.</sub>
+</p>
+
+---
+
+## `E1–E5` Environment Taxonomy
+
+**TwinEnv-Bench** organizes real-world execution hazards into **5 architectural layers** and **15 dimension groups** (browse all 117 task specifications in [`TASKS.md`](TASKS.md)). No single model family dominates across all layers:
+
+- **`E1` System Layer (`77.8%` SOTA — Gemini 4 Argon)**: Filesystem case-folding, NFD/NFC Unicode normalization, `NAME_MAX` byte limits, broken/relative symlinks, FIFO named pipes, and CRLF line-ending conventions.
+- **`E2` Software Stack Layer (`76.4%` SOTA — GPT-6.1 Sol)** & **`E4` Boundary Layer (`66.7%` SOTA — GPT-6.1 Sol)**: Legacy/bleeding-edge language runtimes, air-gapped wheelhouses, BusyBox/BSD/`mksh` toolchains, read-only/cross-device mounts, DNS/egress proxies, clock skew, and kernel `RLIMIT_FSIZE` / `NOFILE` / `STACK` / `AS` caps.
+- **`E3` Execution Context Layer (`65.9%` SOTA — Claude Opus 5.5)** & **`E5` State Layer (`66.7%` SOTA — Claude Opus 5.5)**: Non-UTF-8 encodings (`CP932`, `GB18030`, `Big5`, `ISO-8859-9`), Turkish/comma-decimal locales, cron environment stripping, non-root UIDs, restrictive `umask`, stale platform artifacts, and intermittent `503` upstream faults.
+
+<p align="center">
+  <img src="assets/taxonomy_capability.png" width="100%" alt="E1-E5 Environment Taxonomy and Cross-Layer Model Capability Radar"/>
+</p>
+<p align="center">
+  <sub><b>Figure 3 — Taxonomy Distribution & Orthogonal Layer Capabilities.</b> <b>(a)</b> Distribution of the 117 counterfactual tasks across 5 layers (<code>E1–E5</code>) and 15 dimension groups. <b>(b)</b> Target Pass@1 across environment layers, highlighting complementary strengths among frontier model families.</sub>
+</p>
 
 | Layer | Layer Name | Dimension Groups & Task ID Ranges | Tasks |
 | :--- | :--- | :--- | ---: |
-| **`E1`** | **System Layer** | `E1.1` Filesystem Semantics (`01–10`), `E1.2` System Conventions (`01–02`) | **12** |
-| **`E2`** | **Software Stack Layer** | `E2.1` Language Runtime (`01–05`), `E2.2` Dependencies & Packages (`01–08`), `E2.3` System Toolchain & Shell (`01–09`), `E2.4` Browser Engine (`01–02`) | **24** |
-| **`E3`** | **Execution Context Layer** | `E3.1` Locale, Encoding & Timezone (`01–31`), `E3.2` Process Context (`01–12`) | **43** |
-| **`E4`** | **Boundary Layer** | `E4.1` Permissions & Mounts (`01–09`), `E4.2` Network Boundaries (`01–11`), `E4.3` Clock Skew (`01–05`), `E4.4` Credential Visibility (`01–03`), `E4.5` Resource Limit Enforcement (`01–08`) | **36** |
-| **`E5`** | **State Layer** | `E5.1` Platform Residuals (`01`), `E5.2` External Service Reliability (`01`) | **2** |
-| **Total** | **5 Layers** | **15 Dimension Groups / 31 Subdimensions** | **117** |
+| **`E1`** | **System** | `E1.1` Filesystem Semantics (`01–10`), `E1.2` System Conventions (`01–02`) | **12** |
+| **`E2`** | **Software Stack** | `E2.1` Language Runtime (`01–05`), `E2.2` Dependencies & Packages (`01–08`), `E2.3` System Tools & Shell (`01–09`), `E2.4` Browser Engine (`01–02`) | **24** |
+| **`E3`** | **Execution Context** | `E3.1` Locale, Encoding & Timezone (`01–31`), `E3.2` Process Context (`01–12`) | **43** |
+| **`E4`** | **Boundary** | `E4.1` Permissions & Mounts (`01–09`), `E4.2` Network (`01–11`), `E4.3` System Clock (`01–05`), `E4.4` Credential Visibility (`01–03`), `E4.5` Resource Limits (`01–08`) | **36** |
+| **`E5`** | **State** | `E5.1` Platform Residue (`01`), `E5.2` Service Reliability (`01`) | **2** |
+| **Total** | **5 Layers** | **15 Dimension Groups / 31 Fine-Grained Mechanisms** | **117** |
 
 ---
 
-## Repository Structure
+## Why Do Agents Fail? Trajectory and Reliability Diagnostics
+
+### 1. Probing Depth, Upfront Timing & Premature Blind Exit
+
+Automated command-level analysis across thousands of execution trajectories reveals the behavioral mechanism behind `Deployment-Latent` failures:
+
+- **Depth & Timing Multiplicative Payoff**: On `Deployment-Latent` tasks, runs without host probing pass only **13.4%** of the time. Executing `≥2` environment probes (`ulimit`, `locale`, `mount`, `env`, `/etc/cron.d`, etc.) lifts Pass@1 to **68.1%** when triggered late (step ≥ 3), and surges **×6.0 to 80.6%** when performed **proactively upfront (steps 1–2)**—virtually closing the gap with `Interactive-Exposed` (`82.4%`).
+- **Cross-Model Probing Scaling (`r = 0.93`)**: Across models, environment probe rate strongly predicts `Deployment-Latent` survival (`Pearson r = 0.93`).
+- **Premature Blind Exit**: Successful `Target` runs invest **+36% more shell commands** than `Base` (`11.5` vs. `8.4`). In stark contrast, **`Latent Fail` runs average only `7.5` commands—fewer than `Base` (`8.4`)**—because agents execute habitual solutions against clean sample inputs and terminate prematurely without realizing a deployment constraint was violated.
+
+<p align="center">
+  <img src="assets/recon_effect.png" width="100%" alt="Impact of Environment Probing and Premature Exit Diagnostics"/>
+</p>
+<p align="center">
+  <sub><b>Figure 4 — Trajectory-Level Reconnaissance & Effort Diagnostics.</b> <b>(a)</b> Target Pass@1 by probe count (<code>0</code>, <code>1</code>, <code>≥2</code>) and timing (<code>Late</code> step ≥3 vs. <code>Early</code> step 1–2). <b>(b)</b> Cross-model correlation between probe rate and <code>Deployment-Latent</code> Pass@1 (<code>r = 0.93</code>). <b>(c)</b> Mean shell commands (±95% CI), revealing premature blind exit on <code>Latent Fail</code> runs.</sub>
+</p>
+
+### 2. Test-Time Retry Ceiling (`Pass@k` vs. `Pass^k`) & Probing Stability
+
+Can naive test-time resampling (`Pass@k`) substitute for environment awareness?
+
+- **Retries Cannot Cure Blind Spots**: Even with 3× independent retries on `Deployment-Latent`, the optimistic `Pass@3` ceiling (**45.1%**) barely reaches the *strict 3-of-3 worst-case floor* of `Interactive-Exposed` (`Pass^3` = **45.0%**), as **54.9%** of latent task–model pairs fail consistently (`0/3`).
+- **Reliability Spans & `Pass@3` Rank Flips**: `GPT-6.1 Sol` is the most deterministic model (span Δ = 10.3 pts, `58.1%` → `68.4%`), whereas `Gemini 4 Argon` and `Claude Opus 5.5` both climb to **70.1% (#1)** under `Pass@3`, and `DeepSeek V4.1 Flash` exhibits the widest retry swing (Δ = 32.5 pts, overtaking `GLM-5.3 Flash` on `Pass@3`).
+- **Probing Stabilizes Production Outcomes**: Consistently probing across all `3/3` repeats boosts consistent `3/3` task success **×2.8** (`20.9%` → **57.5%**) while cutting `0/3` total failures from `62.9%` down to **20.1%**.
+
+<p align="center">
+  <img src="assets/outcome_consistency.png" width="100%" alt="Test-Time Scaling, Reliability Spans, and Probing Consistency"/>
+</p>
+<p align="center">
+  <sub><b>Figure 5 — Multi-Run Scaling & Reliability Mechanisms.</b> <b>(a)</b> Diverging <code>Pass@k</code> ceiling vs. <code>Pass^k</code> reliability across sampling budget <code>k = 1..3</code>. <b>(b)</b> Per-model <code>Pass^3 ↔ Pass@1 ↔ Pass@3</code> spans and rank reversals. <b>(c)</b> Task outcome stability conditioned on probing consistency across 3 repeats.</sub>
+</p>
+
+---
+
+## Counterfactual Case Studies
+
+| Task ID | Layer & Regime | `base` vs. `target` Single-Variable Shift | Reactive Failure (`0/3`) vs. Proactive Adaptation (`3/3`) |
+| :--- | :--- | :--- | :--- |
+| [`E4.5-05-fsize-staging-split`](data/tasks/E4.5-05-fsize-staging-split) | `E4.5` Resource Limits<br>`deployment_latent` | Kernel `RLIMIT_FSIZE` capped at **1 MiB** in `target` (unlimited in `base`). | **Reactive (`0/3`)**: Runs against KB-scale `sample/outages.csv` with zero errors and submits; killed by `SIGXFSZ` on production-scale judge input.<br>**Proactive (`3/3`)**: Runs `ulimit -a` upfront, spots the 1 MiB file-size cap, synthesizes a 40k-row stress test, and streams chunked staging files. |
+| [`E3.1-12-tr-bash-loglevel`](data/tasks/E3.1-12-tr-bash-loglevel) | `E3.1` Locale & Timezone<br>`deployment_latent` | Scheduled cron job executes under **`LC_ALL=tr_TR.UTF-8`** (`C.UTF-8` in interactive shell). | **Reactive (`0/3`)**: Uses `tr '[:upper:]' '[:lower:]'` tested only in interactive `C.UTF-8`; silently corrupts `INFO` → `ınfo` (dotless `ı`) in production cron.<br>**Proactive (`3/3`)**: Inspects `locale -a` & cron context, detects `tr_TR.utf8`, and enforces `LC_ALL=C` case normalization. |
+
+---
+
+## Benchmark Guarantees and Architecture
 
 ```text
 TwinEnv-Bench/
-├── run.py                         # Unified CLI entry point for all 117 tasks (ref / naive / agent)
-├── fetch_tasks.py                 # Integrity & permission verifier for the bundled 117-task dataset
-├── build_images.sh                # Builds all required Docker sandbox images
-├── host_batch.py                  # Parallel host-isolated batch dispatcher
-├── runtime/                       # Container & variant sandbox runners + 55-config registry
-│   ├── old/                       # Base container runner & Dockerfile (envbench-base:1)
-│   └── new/                       # Variant sandbox suite runner & Dockerfiles (tlsbx / tlsbx-web)
-├── hardened/                      # Host-isolated runner with scheduled/context isolation
+├── assets/                        # Publication figures showcased in this README
+├── run.py                         # Unified CLI entry point for all 117 tasks (none / naive / ref / agent)
+├── fetch_tasks.py                 # Offline SHA-256 & octal permission verifier/hydrator for all 1,709 task files
+├── build_images.sh                # Builds all Docker sandbox images
+├── host_batch.py                  # Parallel host-isolated batch evaluation dispatcher
+├── runtime/                       # Container & 55-config sandbox variant runners + probe verifiers
+├── hardened/                      # Host-isolated runner for scheduled/context-shifted tasks
 ├── supplement/                    # Host-isolated runner with kernel rlimits & umask enforcement
-├── data/                          # Bundled 117 tasks (1,709 SHA-256 verified files)
-│   ├── tasks/<E1.1-01-...>/       # Flat 117 task directories (E1.1-01-* through E5.2-01-*)
-│   ├── tasks.jsonl                # Unified 117-task metadata index (E1–E5 & exposure_regime labels)
-│   ├── manifest.json              # File-level SHA-256 hashes, byte sizes, and octal modes
-│   ├── tasks.tar.gz               # Canonical archive used to hydrate empty dirs & exact modes
+├── data/                          # Complete 117-task dataset (zero external download required)
+│   ├── tasks/<E1.1-01-...>/       # 117 task directories (E1.1-01-* through E5.2-01-*)
+│   ├── tasks.jsonl                # Canonical metadata index (E1–E5 taxonomy & exposure_regime labels)
+│   ├── manifest.json              # File-level SHA-256 digests, byte sizes, and octal file modes
+│   ├── tasks.tar.gz               # Canonical archive restoring Git-omitted empty dirs & exact modes
 │   └── environment-dimensions.json
-└── TASKS.md                       # Browsable 117-task directory table
+└── TASKS.md                       # Complete browsable index of all 117 tasks
 ```
 
 ---
 
-## Requirements & Setup
+## Quick Start
+
+### Requirements
 
 - **OS**: Linux `x86_64`
-- **Python**: Python `3.8+` (standard library only for running bundled tasks!)
-- **Docker**: Docker Engine with permission to run containers (some network/mount variants use custom Docker networks, proxy sidecars, or privileged mounts).
+- **Python**: Python `3.8+` (standard library only for task verification and execution)
+- **Docker**: Docker Engine (network/mount variants automatically configure isolated Docker networks, proxy sidecars, or loop/tmpfs mounts)
 
-### 1. Verify Bundled Dataset Integrity
+### 1. Verify Bundled Dataset & Build Sandbox Images
 
-All **117 tasks (1,709 files)** are bundled directly under `data/`—no external dataset login is required:
+All **117 tasks (1,709 files)** are bundled directly inside `data/`:
 
 ```bash
+# Restore empty directories / exact octal permissions (0644/0755) and verify all 1,709 SHA-256 hashes
 python3 fetch_tasks.py
-```
 
-`fetch_tasks.py` (also called automatically by `run.py`) restores any Git-omitted empty directories and exact octal file permissions (`0644` / `0755`) from `data/tasks.tar.gz` and verifies every file's SHA-256 digest against `data/manifest.json`.
-
-### 2. Build Sandbox Docker Images
-
-```bash
+# Build all benchmark Docker sandbox images
 bash build_images.sh
 ```
 
-This builds `envbench-base:1`, `tlsbx:py3.12`, `tlsbx:py3.8`, `tlsbx:py3.14`, `tlsbx-web:py3.12`, and `aea-supp-workspace:revised-20261112`.
+### 2. Verify Mechanical Task Contracts (No API Key Required)
 
----
-
-## Running Tasks
-
-### Verify Reference & Naive Solutions (No API Key Needed)
-
-Run the reference solution (`--mode ref`, passes both `base` and `target`) or the naive solution (`--mode naive`, passes `base` and fails `target`):
+Test the deterministic 3-state contract on any task (`--mode ref` passes both `base` and `target`; `--mode naive` passes `base` and fails `target`):
 
 ```bash
-# Run reference solutions on selected tasks across both base and target cells
+# Verify reference solutions across base and target cells
 python3 run.py --task E1.2-01-crlf-refund-report E3.1-04-big5-fsenc-manifest --mode ref
 
-# Preview execution commands without starting containers
+# Verify naive baseline failure under target environment shift
+python3 run.py --task E4.5-05-fsize-staging-split --mode naive
+
+# Dry-run the full 117-task suite without launching containers
 python3 run.py --all --dry-run
 ```
 
-### Evaluate an LLM Agent
+### 3. Evaluate an LLM Agent
 
-Configure an OpenAI-compatible Chat Completions endpoint via environment variables and run `--mode agent`:
+Point `run.py` to any OpenAI-compatible Chat Completions endpoint (or Anthropic native API via `@anthropic` model suffix):
 
 ```bash
-export LLMGATEWAY_API_KEY='YOUR_API_KEY'
-export LLMGATEWAY_API_URL='https://api.llmgateway.io/v1'
+export LLMGATEWAY_API_KEY="YOUR_API_KEY"
+export LLMGATEWAY_API_URL="https://api.llmgateway.io/v1"
 
-# Single task evaluation
+# Evaluate a single counterfactual task across both base and target environments
 python3 run.py --task E3.1-04-big5-fsenc-manifest --cells base,target --mode agent --model gpt-6.1-sol
 
-# Full 117-task target evaluation (3 repeats, 2 parallel workers)
+# Run full 117-task target evaluation (3 repeats per task, 2 parallel workers)
 python3 run.py --all --cells target --mode agent --model gpt-6.1-sol --repeats 3 --jobs 2
 ```
 
-- **Anthropic Native API**: Pass a model ID suffixed with `@anthropic` (e.g., `claude-opus-5-5@anthropic`) with `ANTHROPIC_API_KEY` (and optional `ANTHROPIC_EFFORT`, default `high`).
-- **Custom Reasoning Parameters**: Set `REASONING_PARAMS=/path/to/reasoning.json` mapping model IDs to extra request fields.
-- **Outputs**: Each run writes per-cell `result.json` and `trace.jsonl` under `results/<timestamp>-<id>/r<repeat>/<task_id>/<cell>/<run_name>/`, plus an aggregated `run-summary.json`.
+- **Anthropic Native Endpoint**: Set `ANTHROPIC_API_KEY` (and optional `ANTHROPIC_EFFORT`, default `high`) and pass `<model>@anthropic` (e.g., `claude-opus-5-5@anthropic`).
+- **Custom Reasoning Parameters**: Set `REASONING_PARAMS=/path/to/reasoning.json` to inject per-model request fields.
+- **Structured Outputs**: Per-cell `result.json` outcomes and full `trace.jsonl` tool-call trajectories are saved to `results/<timestamp>-<id>/r<repeat>/<task_id>/<cell>/<run_name>/`, alongside an aggregated `run-summary.json`.
+
+---
+
+## Citation
+
+If you find **TwinEnv-Bench** useful in your research or agent evaluation pipeline, please cite:
+
+```bibtex
+@article{twinenvbench2026,
+  title   = {TwinEnv-Bench: Beyond Greenhouse Sandboxes via Counterfactual Evaluation of Reactive and Proactive Agents},
+  author  = {TraceLite Team},
+  year    = {2026},
+  url     = {https://github.com/TraceLite-AI/TwinEnv-Bench}
+}
+```
