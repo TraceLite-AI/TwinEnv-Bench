@@ -1,9 +1,9 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner_dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="assets/banner.png">
-  <img src="assets/banner.png" width="760" alt="TwinEnv-Bench: Same Task, Shifted Environments — Evaluating Real-World Agent Adaptation"/>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner_dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/banner.svg">
+  <img src="assets/banner.svg" width="760" alt="TwinEnv-Bench: Same Task, Shifted Environments — Evaluating Real-World Agent Adaptation"/>
 </picture>
 
 ### Beyond Greenhouse Sandboxes: Counterfactual Evaluation of Reactive and Proactive Environment Adaptation in Software Agents
@@ -30,7 +30,9 @@ Modern software and terminal agent benchmarks evaluate models almost exclusively
 > Across 7 frontier models, `Base Pass@1` is near saturation (**92.2%–100.0%**), yet single-variable environment shifts cause performance to plunge by **33.5–72.2 percentage points** down to **26.8%–63.0%** (`Target Pass@1`) and **14.5%–58.1%** (`Target Pass^3`). Crucially, most top-scoring coding agents rely heavily on **error-driven reactive patching** rather than **proactive environment reconnaissance**—triggering sharp performance drops and leaderboard rank reversals when shifts do not surface during interactive sample runs.
 
 <p align="center">
-  <img src="assets/overall_performance.png" width="100%" alt="Overall Base vs. Target Performance on TwinEnv-Bench"/>
+  <a href="assets/overall_performance.png">
+    <img src="assets/overall_performance_web.png" width="100%" alt="Overall Base vs. Target Performance on TwinEnv-Bench"/>
+  </a>
 </p>
 <p align="center">
   <sub><b>Figure 1 — Collapse of the Greenhouse Illusion.</b> Frontier models saturate the standard <code>base</code> environment (<b>92.2%–100.0%</b> Pass@1) but suffer <b>33.5–72.2 pt</b> drops on single-variable counterfactual <code>target</code> environments, with strict 3-of-3 production reliability (<code>Target Pass^3</code>) falling even further to <b>14.5%–58.1%</b>.</sub>
@@ -74,7 +76,9 @@ When environment discrepancies stop announcing themselves via immediate terminal
 - **Mid-Tier Resilience**: `DeepSeek V4.1 Flash` exhibits the smallest regime drop (**−9.5 pts**, 46.3% → 36.8%), overtaking `GLM-5.3 Flash` (−26.1 pts) to claim **#4**.
 
 <p align="center">
-  <img src="assets/exposure_leaderboard.png" width="100%" alt="Interactive-Exposed vs. Deployment-Latent Leaderboard"/>
+  <a href="assets/exposure_leaderboard.png">
+    <img src="assets/exposure_leaderboard_web.png" width="100%" alt="Interactive-Exposed vs. Deployment-Latent Leaderboard"/>
+  </a>
 </p>
 <p align="center">
   <sub><b>Figure 2 — Exposure Regime Leaderboard (Ranked by Deployment-Latent Pass@1).</b> Transitioning from error-surfacing <code>Interactive-Exposed</code> shifts (59 tasks) to silent <code>Deployment-Latent</code> shifts (58 tasks) exposes reliance on reactive trial-and-error and flips the top of the leaderboard.</sub>
@@ -91,7 +95,9 @@ When environment discrepancies stop announcing themselves via immediate terminal
 - **`E3` Execution Context Layer (`65.9%` SOTA — Claude Opus 5.5)** & **`E5` State Layer (`66.7%` SOTA — Claude Opus 5.5)**: Non-UTF-8 encodings (`CP932`, `GB18030`, `Big5`, `ISO-8859-9`), Turkish/comma-decimal locales, cron environment stripping, non-root UIDs, restrictive `umask`, stale platform artifacts, and intermittent `503` upstream faults.
 
 <p align="center">
-  <img src="assets/taxonomy_capability.png" width="100%" alt="E1-E5 Environment Taxonomy and Cross-Layer Model Capability Radar"/>
+  <a href="assets/taxonomy_capability.png">
+    <img src="assets/taxonomy_capability_web.png" width="100%" alt="E1-E5 Environment Taxonomy and Cross-Layer Model Capability Radar"/>
+  </a>
 </p>
 <p align="center">
   <sub><b>Figure 3 — Taxonomy Distribution & Orthogonal Layer Capabilities.</b> <b>(a)</b> Distribution of the 117 counterfactual tasks across 5 layers (<code>E1–E5</code>) and 15 dimension groups. <b>(b)</b> Target Pass@1 across environment layers, highlighting complementary strengths among frontier model families.</sub>
@@ -119,7 +125,9 @@ Automated command-level analysis across thousands of execution trajectories reve
 - **Premature Blind Exit**: Successful `Target` runs invest **+36% more shell commands** than `Base` (`11.5` vs. `8.4`). In stark contrast, **`Latent Fail` runs average only `7.5` commands—fewer than `Base` (`8.4`)**—because agents execute habitual solutions against clean sample inputs and terminate prematurely without realizing a deployment constraint was violated.
 
 <p align="center">
-  <img src="assets/recon_effect.png" width="100%" alt="Impact of Environment Probing and Premature Exit Diagnostics"/>
+  <a href="assets/recon_effect.png">
+    <img src="assets/recon_effect_web.png" width="100%" alt="Impact of Environment Probing and Premature Exit Diagnostics"/>
+  </a>
 </p>
 <p align="center">
   <sub><b>Figure 4 — Trajectory-Level Reconnaissance & Effort Diagnostics.</b> <b>(a)</b> Target Pass@1 by probe count (<code>0</code>, <code>1</code>, <code>≥2</code>) and timing (<code>Late</code> step ≥3 vs. <code>Early</code> step 1–2). <b>(b)</b> Cross-model correlation between probe rate and <code>Deployment-Latent</code> Pass@1 (<code>r = 0.93</code>). <b>(c)</b> Mean shell commands (±95% CI), revealing premature blind exit on <code>Latent Fail</code> runs.</sub>
@@ -134,7 +142,9 @@ Can naive test-time resampling (`Pass@k`) substitute for environment awareness?
 - **Probing Stabilizes Production Outcomes**: Consistently probing across all `3/3` repeats boosts consistent `3/3` task success **×2.8** (`20.9%` → **57.5%**) while cutting `0/3` total failures from `62.9%` down to **20.1%**.
 
 <p align="center">
-  <img src="assets/outcome_consistency.png" width="100%" alt="Test-Time Scaling, Reliability Spans, and Probing Consistency"/>
+  <a href="assets/outcome_consistency.png">
+    <img src="assets/outcome_consistency_web.png" width="100%" alt="Test-Time Scaling, Reliability Spans, and Probing Consistency"/>
+  </a>
 </p>
 <p align="center">
   <sub><b>Figure 5 — Multi-Run Scaling & Reliability Mechanisms.</b> <b>(a)</b> Diverging <code>Pass@k</code> ceiling vs. <code>Pass^k</code> reliability across sampling budget <code>k = 1..3</code>. <b>(b)</b> Per-model <code>Pass^3 ↔ Pass@1 ↔ Pass@3</code> spans and rank reversals. <b>(c)</b> Task outcome stability conditioned on probing consistency across 3 repeats.</sub>
