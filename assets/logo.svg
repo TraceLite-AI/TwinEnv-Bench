@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg2a" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#192B6E"/>
+      <stop offset="50%" stop-color="#152257"/>
+      <stop offset="100%" stop-color="#141332"/>
+    </linearGradient>
+    <linearGradient id="baseAtm2a" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5C85F6" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#364FC7" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="tgtAtm2a" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#121636" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#351336" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="sweep2a" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF5C7C" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#E03E5C" stop-opacity="0.08"/>
+    </linearGradient>
+    <clipPath id="sq2a">
+      <rect x="24" y="24" width="464" height="464" rx="108"/>
+    </clipPath>
+    <clipPath id="clipBase2a">
+      <path d="M 0 426 C 204 398, 308 114, 512 86 L 512 0 L 0 0 Z"/>
+    </clipPath>
+    <clipPath id="clipTgt2a">
+      <path d="M 0 426 C 204 398, 308 114, 512 86 L 512 512 L 0 512 Z"/>
+    </clipPath>
+    <clipPath id="tgtSphereClip">
+      <circle cx="262" cy="262" r="188"/>
+    </clipPath>
+  </defs>
+
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#bg2a)"/>
+
+  <g clip-path="url(#sq2a)">
+    <!-- === UPPER-LEFT: BASE ENVIRONMENT (Structured Cool Blue OS Grid + Intact Orbital Shell) === -->
+    <g clip-path="url(#clipBase2a)">
+      <rect x="24" y="24" width="464" height="464" fill="url(#baseAtm2a)"/>
+      <g stroke="#B2CAFB" stroke-opacity="0.16" stroke-width="1.8">
+        <line x1="64" y1="24" x2="64" y2="488"/>
+        <line x1="24" y1="64" x2="488" y2="64"/>
+        <line x1="108" y1="24" x2="108" y2="488"/>
+        <line x1="24" y1="108" x2="488" y2="108"/>
+        <line x1="152" y1="24" x2="152" y2="488"/>
+        <line x1="24" y1="152" x2="488" y2="152"/>
+        <line x1="196" y1="24" x2="196" y2="488"/>
+        <line x1="24" y1="196" x2="488" y2="196"/>
+        <line x1="240" y1="24" x2="240" y2="488"/>
+        <line x1="24" y1="240" x2="488" y2="240"/>
+        <line x1="284" y1="24" x2="284" y2="488"/>
+        <line x1="24" y1="284" x2="488" y2="284"/>
+        <line x1="328" y1="24" x2="328" y2="488"/>
+        <line x1="24" y1="328" x2="488" y2="328"/>
+        <line x1="372" y1="24" x2="372" y2="488"/>
+        <line x1="24" y1="372" x2="488" y2="372"/>
+        <line x1="416" y1="24" x2="416" y2="488"/>
+        <line x1="24" y1="416" x2="488" y2="416"/>
+      </g>
+      <!-- Base Environment World Sphere (R=176 centered at 248,248) -->
+      <circle cx="248" cy="248" r="176" fill="#4C6EF5" fill-opacity="0.18" stroke="#9BB8F8" stroke-width="11.5"/>
+      <!-- Clean Orbital Meridian / Latitude Arcs -->
+      <ellipse cx="248" cy="248" rx="176" ry="94" transform="rotate(-30 248 248)" fill="none" stroke="#DCE7FE" stroke-opacity="0.34" stroke-width="2.5"/>
+      <ellipse cx="248" cy="248" rx="94" ry="176" transform="rotate(-30 248 248)" fill="none" stroke="#DCE7FE" stroke-opacity="0.28" stroke-width="2.5"/>
+    </g>
+
+    <!-- === LOWER-RIGHT: TARGET ENVIRONMENT (Shifted Dark-Plum Substrate + Displaced Rose Env Shell + Radar) === -->
+    <g clip-path="url(#clipTgt2a)">
+      <rect x="24" y="24" width="464" height="464" fill="url(#tgtAtm2a)"/>
+
+      <!-- Radar & Range Rings Cleanly Contained Inside Shifted Target Sphere -->
+      <g clip-path="url(#tgtSphereClip)">
+        <circle cx="256" cy="256" r="76" fill="none" stroke="#FF8FA3" stroke-opacity="0.24" stroke-width="2.2" stroke-dasharray="7 7"/>
+        <circle cx="256" cy="256" r="136" fill="none" stroke="#FF8FA3" stroke-opacity="0.24" stroke-width="2.2" stroke-dasharray="9 8"/>
+        <ellipse cx="262" cy="262" rx="190" ry="100" transform="rotate(-12 262 262)" fill="none" stroke="#FF8FA3" stroke-opacity="0.24" stroke-width="2.4" stroke-dasharray="10 8"/>
+        <path d="M 256 256 L 450.97 192.65 A 205.0 205.0 0 0 1 382.21 417.54 Z" fill="url(#sweep2a)"/>
+        <line x1="256" y1="256" x2="450.97" y2="192.65" stroke="#FF758F" stroke-width="5" stroke-linecap="round"/>
+      </g>
+
+      <!-- TECTONICALLY SHIFTED Target Environment Shell (R=190 at 262,262 — visibly stepped outward vs Base R=176!) -->
+      <circle cx="262" cy="262" r="190" fill="none" stroke="#FF5C7C" stroke-width="12" stroke-dasharray="290 26 56 24" stroke-linecap="round"/>
+    </g>
+
+    <!-- Crisp Luminous Twin Boundary S-Wave Passing Directly Through (256, 256) -->
+    <path d="M 0 426 C 204 398, 308 114, 512 86" fill="none" stroke="#DCE7FE" stroke-opacity="0.86" stroke-width="4.5"/>
+  </g>
+
+  <!-- Outer Squircle Inner Rim -->
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="none" stroke="#6888FA" stroke-opacity="0.50" stroke-width="4.5"/>
+
+  <!-- Bold Terminal `>_` Comfortably Inside Base Environment Sphere -->
+  <polyline points="128,156 184,206 128,256" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="192" y1="256" x2="234" y2="256" stroke="#B2CAFB" stroke-width="20" stroke-linecap="round"/>
+
+  <!-- Center Recon Origin Hub Right on S-Wave -->
+  <circle cx="256" cy="256" r="9.5" fill="#FFFFFF" stroke="#364FC7" stroke-width="3.2"/>
+
+  <!-- Discovered Latent Environment Shift Beacon -->
+  <circle cx="364" cy="306" r="34" fill="#E03E5C" fill-opacity="0.32"/>
+  <circle cx="364" cy="306" r="20" fill="#FF5A79" stroke="#FFFFFF" stroke-width="6"/>
+</svg>

@@ -1,6 +1,10 @@
 <div align="center">
 
-# TwinEnv-Bench
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner_dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/banner.png">
+  <img src="assets/banner.png" width="760" alt="TwinEnv-Bench: Same Task, Shifted Environments — Evaluating Real-World Agent Adaptation"/>
+</picture>
 
 ### Beyond Greenhouse Sandboxes: Counterfactual Evaluation of Reactive and Proactive Environment Adaptation in Software Agents
 
