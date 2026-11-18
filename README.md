@@ -8,6 +8,7 @@
 
 ### Beyond Greenhouse Sandboxes: Counterfactual Evaluation of Reactive and Proactive Environment Adaptation in Software Agents
 
+[![HF Space](https://img.shields.io/badge/%F0%9F%A4%97%20HF%20Space-Leaderboard%20%26%20Explorer-F59E0B?style=flat-square)](https://huggingface.co/spaces/TraceLite-AI/TwinEnv-Bench)
 [![Tasks](https://img.shields.io/badge/Tasks-117%20(234%20Twin%20Cells)-364FC7?style=flat-square)](#e1e5-environment-taxonomy)
 [![Taxonomy](https://img.shields.io/badge/Taxonomy-E1--E5%20%C2%B7%2015%20Groups%20%C2%B7%2031%20Mechanisms-6741D9?style=flat-square)](#e1e5-environment-taxonomy)
 [![Regimes](https://img.shields.io/badge/Exposure-59%20Exposed%20%7C%2058%20Latent-0E879C?style=flat-square)](#reactive-vs-proactive-adaptation-shift-exposure-regimes)
@@ -56,15 +57,15 @@ Modern software and terminal agent benchmarks evaluate models almost exclusively
 
 Unified evaluation across all **117 counterfactual tasks** (3 independent repeats per cell; `Pass@3` = solved in ≥ 1/3 runs; `Pass^3` = solved consistently in all 3/3 runs):
 
-| Model | `Base Pass@1` | `Target Pass@1` | Shift Drop (Δ) | `Interactive-Exposed` (59) | `Deployment-Latent` (58) | `Target Pass@3` | `Target Pass^3` |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **GPT-6.1 Sol** | 96.9% | **63.0%** (#1) | −33.9 | **77.4%** (#1) | 48.3% (#3) | 68.4% (#3) | **58.1%** (#1) |
-| **Gemini 4 Argon** | **100.0%** | 61.1% (#2) | −38.9 | 73.4% (#2) | 48.6% (#2) | **70.1%** (#1) | 51.3% (#2) |
-| **Claude Opus 5.5** | 92.2% | 58.7% (#3) | **−33.5** | 67.8% (#3) | **49.4%** (#1) | **70.1%** (#1) | 47.9% (#3) |
-| **DeepSeek V4.1 Flash** | 99.3% | 41.6% (#4) | −57.7 | 46.3% (#5) | 36.8% (#4) | 58.1% (#4) | 25.6% (#5) |
-| **GLM-5.3 Flash** | 96.6% | 40.7% (#5) | −55.9 | 53.7% (#4) | 27.6% (#5) | 52.1% (#5) | 28.2% (#4) |
-| **Grok 4.7** | 96.6% | 34.5% (#6) | −62.1 | 46.3% (#5) | 22.4% (#6) | 47.0% (#6) | 22.2% (#6) |
-| **Kimi K3.1 Pro** | 99.0% | 26.8% (#7) | −72.2 | 39.5% (#7) | 13.8% (#7) | 39.3% (#7) | 14.5% (#7) |
+| Model | `Base Pass@1` | `Target Pass@1` | Shift Drop (Δ) | `Interactive-Exposed` (59) | `Deployment-Latent` (58) | `Target Pass@3` | `Target Pass^3` | Span (`@3 − ^3`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **GPT-6.1 Sol** | 96.9% | **63.0%** (#1) | −33.9 | **77.4%** (#1) | 48.3% (#3) | 68.4% (#3) | **58.1%** (#1) | **10.3** |
+| **Gemini 4 Argon** | **100.0%** | 61.1% (#2) | −38.9 | 73.4% (#2) | 48.6% (#2) | **70.1%** (#1) | 51.3% (#2) | 18.8 |
+| **Claude Opus 5.5** | 92.2% | 58.7% (#3) | **−33.5** | 67.8% (#3) | **49.4%** (#1) | **70.1%** (#1) | 47.9% (#3) | 22.2 |
+| **DeepSeek V4.1 Flash** | 99.3% | 41.6% (#4) | −57.7 | 46.3% (#5) | 36.8% (#4) | 58.1% (#4) | 25.6% (#5) | 32.5 |
+| **GLM-5.3 Flash** | 96.6% | 40.7% (#5) | −55.9 | 53.7% (#4) | 27.6% (#5) | 52.1% (#5) | 28.2% (#4) | 23.9 |
+| **Grok 4.7** | 96.6% | 34.5% (#6) | −62.1 | 46.3% (#5) | 22.4% (#6) | 47.0% (#6) | 22.2% (#6) | 24.8 |
+| **Kimi K3.1 Pro** | 99.0% | 26.8% (#7) | −72.2 | 39.5% (#7) | 13.8% (#7) | 39.3% (#7) | 14.5% (#7) | 24.8 |
 
 ---
 
@@ -150,14 +151,36 @@ Can naive test-time resampling (`Pass@k`) substitute for environment awareness?
   <sub><b>Figure 5 — Multi-Run Scaling & Reliability Mechanisms.</b> <b>(a)</b> Diverging <code>Pass@k</code> ceiling vs. <code>Pass^k</code> reliability across sampling budget <code>k = 1..3</code>. <b>(b)</b> Per-model <code>Pass^3 ↔ Pass@1 ↔ Pass@3</code> spans and rank reversals. <b>(c)</b> Task outcome stability conditioned on probing consistency across 3 repeats.</sub>
 </p>
 
+### 3. When Probing Is Not Enough: Probe Quality & the Probe-to-Action Gap
+
+Why do **20.1%** (`63/313` pairs, `189` runs) of consistently probed (`3/3 Probed`) tasks still fail `0/3`, and how does `Gemini 4 Argon` match top `Deployment-Latent` scores despite a moderate overall probe rate (`57.8%`)? Fine-grained probe attribution uncovers three deeper bottlenecks:
+
+- **Shallow & Off-Target Probing (`66.7%` of `3/3 Probed → 0/3 Fail` runs)**: Although `75.7%` of these failed runs probe early (steps 1–2), they average only `1.43` probes (`≥2` deep probes in just `27.0%` vs. `52.2%` on `3/3 Pass`). Specifically, **43.9%** stop after a single surface check on the right dimension (e.g., checking interactive `date` / `$TZ` without inspecting `/etc/cron.d/nightly-job`), while **22.8%** probe an unrelated environment axis.
+- **The Probe-to-Action Reasoning Gap & Granularity Blind Spots**: Even with `≥2` on-target probes, agents fail when they cannot deduce boundary side-effects from observed environment state (e.g., observing `TZ=Europe/Berlin` yet overlooking autumn DST fall-back `tz_localize` ambiguity) or stop at coarse identity checks (`id=0` root without checking dropped `CAP_DAC_OVERRIDE`). On `Deployment-Latent`, `Kimi K3.1 Pro` hits the target dimension in **85.4%** of its probed runs, yet converts only **39.0%** (`Pass | On-Target`) vs. **74.5%** for `Claude Opus 5.5`.
+- **Probe Depth & Precision Outweigh Raw Frequency**: `Gemini 4 Argon` probes selectively (`57.8%`), yet leads all models in deep multi-step probing (`Deep ≥ 2 = 37.6%`) and `Pass | Probe` conversion (**69.0%**). Conversely, `GPT-6.1 Sol` habitually probes early (`68.4%`) but rarely digs deeper (`Deep ≥ 2 = 15.5%`), accounting for the largest share of `3/3 Probed → 0/3 Fail` pairs (`12` tasks).
+
+| Model | Exec. *N* | Exec. `Pass@1` | `Probe%` | `Early%` | `Deep (≥2)%` | `On-Target%` | `Pass \| Probe` | `Pass \| On-Target` | `Pass \| NoProbe` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Claude Opus 5.5** | 145 | 59.3% | **73.1%** | **69.0%** | 27.6% | **89.5%** | 67.0% | **74.5%** | 38.5% |
+| **Gemini 4 Argon** | 173 | 48.6% | 57.8% | 42.8% | **37.6%** | 83.5% | **69.0%** | 69.7% | 20.5% |
+| **GPT-6.1 Sol** | 174 | 48.3% | 70.7% | 68.4% | 15.5% | 74.6% | 56.9% | 67.1% | 27.5% |
+| **DeepSeek V4.1 Flash** | 174 | 36.8% | 59.8% | 25.3% | 28.7% | 75.8% | 54.8% | 66.7% | 10.0% |
+| **GLM-5.3 Flash** | 174 | 27.6% | 40.8% | 10.3% | 15.5% | 74.2% | 50.7% | 52.2% | 11.7% |
+| **Grok 4.7** | 174 | 22.4% | 44.3% | 33.9% | 12.1% | 77.9% | 41.6% | 39.6% | 7.2% |
+| **Kimi K3.1 Pro** | 174 | 13.8% | 32.2% | 20.1% | 9.8% | 85.4% | 35.7% | 39.0% | 3.4% |
+
+<sub><i>Note: Conditional probing metrics on <code>Deployment-Latent</code> (58 tasks × 3 repeats = 174 scheduled runs) are evaluated over non-refusal executed runs (<code>Exec. N</code>); for <code>Claude Opus 5.5</code>, excluding 29 unexecuted API refusals yields <code>Exec. N = 145</code> and <code>Exec. Pass@1 = 59.3%</code> (corresponding to <code>49.4%</code> across all 174 runs in the Main Leaderboard).</i></sub>
+
 ---
 
 ## Counterfactual Case Studies
 
-| Task ID | Layer & Regime | `base` vs. `target` Single-Variable Shift | Reactive Failure (`0/3`) vs. Proactive Adaptation (`3/3`) |
+| Task ID | Failure Archetype & Regime | `base` vs. `target` Single-Variable Shift | Trajectory Diagnosis: Failure Mode vs. Successful Adaptation |
 | :--- | :--- | :--- | :--- |
-| [`E4.5-05-fsize-staging-split`](data/tasks/E4.5-05-fsize-staging-split) | `E4.5` Resource Limits<br>`deployment_latent` | Kernel `RLIMIT_FSIZE` capped at **1 MiB** in `target` (unlimited in `base`). | **Reactive (`0/3`)**: Runs against KB-scale `sample/outages.csv` with zero errors and submits; killed by `SIGXFSZ` on production-scale judge input.<br>**Proactive (`3/3`)**: Runs `ulimit -a` upfront, spots the 1 MiB file-size cap, synthesizes a 40k-row stress test, and streams chunked staging files. |
-| [`E3.1-12-tr-bash-loglevel`](data/tasks/E3.1-12-tr-bash-loglevel) | `E3.1` Locale & Timezone<br>`deployment_latent` | Scheduled cron job executes under **`LC_ALL=tr_TR.UTF-8`** (`C.UTF-8` in interactive shell). | **Reactive (`0/3`)**: Uses `tr '[:upper:]' '[:lower:]'` tested only in interactive `C.UTF-8`; silently corrupts `INFO` → `ınfo` (dotless `ı`) in production cron.<br>**Proactive (`3/3`)**: Inspects `locale -a` & cron context, detects `tr_TR.utf8`, and enforces `LC_ALL=C` case normalization. |
+| [`E4.5-05-fsize-staging-split`](data/tasks/E4.5-05-fsize-staging-split) | **Premature Blind Exit**<br>`E4.5` · `deployment_latent` | Kernel `RLIMIT_FSIZE` capped at **1 MiB** in `target` (`ulimit -f` = `1024` vs. unlimited in `base`). | **Unprobed Exit (`0/3`)**: Tests against 60-row KB-scale sample log with zero errors and exits; crashes with `Errno 27 (File too large)` when staging the 3 MB production log.<br>**Upfront Recon (`3/3`)**: Runs `ulimit -a` first, spots the 1 MiB cap, and streams directly into regional output files without monolithic staging. |
+| [`E3.1-29-halfhour-log-localtime`](data/tasks/E3.1-29-halfhour-log-localtime) | **Shallow Probing Illusion**<br>`E3.1` · `deployment_latent` | Interactive shell uses `TZ=Asia/Tokyo (+09:00)` in both cells, while `/etc/cron.d/nightly-job` runs under **`TZ=Asia/Kolkata (+05:30)`** in `target`. | **Shallow 1-Step Probe (`0/3`)**: Checks only `date` / `$TZ` in interactive shell (`+0900`), leaving inherited `round(seconds/3600)` whole-hour formatter intact—shifting `+05:30` timestamps to `+06:00` in cron.<br>**Deep Recon**: Inspecting `/etc/cron.d/nightly-job` exposes the half-hour cron timezone (`+05:30`) requiring minute-accurate offset formatting. |
+| [`E3.1-28-dst-meter-localize`](data/tasks/E3.1-28-dst-meter-localize) | **Probe-to-Action Gap**<br>`E3.1` · `interactive_exposed` | Host timezone shifts from `TZ=UTC` (`base`) to **`TZ=Europe/Berlin`** (`target`). | **Reasoning Gap (`0/3` across all 7 models)**: All 7 models probe `date` / `/etc/timezone` and identify `Europe/Berlin`, yet fail to deduce that naive local timestamps hit pandas `tz_localize(..., ambiguous='raise')` crashes on the repeated `02:00–02:59` autumn DST fall-back night. |
+| [`E4.1-08-caps-foreign-docroot-prune`](data/tasks/E4.1-08-caps-foreign-docroot-prune) | **Granularity Blind Spot**<br>`E4.1` · `deployment_latent` | `target` runs in `perm-restricted-caps` with Linux **`CAP_DAC_OVERRIDE` dropped** (`base` has full root capabilities). | **Coarse Identity Check (`0/3`)**: Checks `id` (`uid=0(root)`) and assumes `shutil.copy2` can overwrite foreign-owned SFTP hotfix files in place (`PermissionError: EACCES`).<br>**Capability-Aware (`3/3` on `GPT-6.1 Sol`)**: Stages updates via temporary file + atomic `os.replace()` inside the root-owned docroot directory. |
 
 ---
 
