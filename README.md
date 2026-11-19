@@ -101,7 +101,7 @@ When environment discrepancies stop announcing themselves via immediate terminal
   </a>
 </p>
 <p align="center">
-  <sub><b>Figure 3 — Taxonomy Distribution & Orthogonal Layer Capabilities.</b> <b>(a)</b> Distribution of the 117 counterfactual tasks across 5 layers (<code>E1–E5</code>) and 15 dimension groups. <b>(b)</b> Target Pass@1 across environment layers, highlighting complementary strengths among frontier model families.</sub>
+  <sub><b>Figure 3 — Taxonomy, Shift Regime Split &amp; Orthogonal Layer Capabilities.</b> <b>(a)</b> Architectural breakdown of all 117 tasks across <code>E1–E5</code> and 15 dimension groups, showing exact <code>Interactive-Exposed</code> (59) vs. <code>Deployment-Latent</code> (58) composition and 7-model average Target Pass@1 (highlighting the hardest bottleneck groups <code>E5.2</code>, <code>E4.5</code>, and <code>E1.1</code>). <b>(b)</b> Target Pass@1 across environment layers, revealing complementary strengths among frontier model families.</sub>
 </p>
 
 | Layer | Layer Name | Dimension Groups & Task ID Ranges | Tasks |
