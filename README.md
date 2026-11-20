@@ -15,7 +15,7 @@
 [![Sandboxes](https://img.shields.io/badge/Sandboxes-55%20Verified%20Configs-D97706?style=flat-square)](#benchmark-guarantees-and-architecture)
 [![Python](https://img.shields.io/badge/Python-3.8%2B%20(Stdlib%20Core)-1E293B?style=flat-square)](#quick-start)
 
-[**Overview**](#overview) · [**Main Leaderboard**](#main-leaderboard) · [**Reactive vs. Proactive Shift**](#reactive-vs-proactive-adaptation-shift-exposure-regimes) · [**Taxonomy & Profiles**](#e1e5-environment-taxonomy) · [**Cost & Overhead**](#costreliability-pareto-and-adaptation-overhead) · [**Behavioral Diagnostics**](#why-do-agents-fail-trajectory-and-reliability-diagnostics) · [**Case Studies**](#counterfactual-case-studies) · [**Quick Start**](#quick-start) · [**Task Catalog**](TASKS.md) · [**Citation**](#citation)
+[**Overview**](#overview) · [**Main Leaderboard**](#main-leaderboard) · [**Reactive vs. Proactive Shift**](#reactive-vs-proactive-adaptation-shift-exposure-regimes) · [**Taxonomy & Profiles**](#e1e5-environment-taxonomy) · [**Cost & Overhead**](#costreliability-pareto-and-adaptation-overhead) · [**Behavioral Diagnostics**](#why-do-agents-fail-trajectory-and-reliability-diagnostics) · [**Causal Ablation**](#4-causal-intervention-explicit-reconnaissance-prompting) · [**Case Studies**](#counterfactual-case-studies) · [**Quick Start**](#quick-start) · [**Task Catalog**](TASKS.md) · [**Citation**](#citation)
 
 </div>
 
@@ -31,12 +31,12 @@ Modern software and terminal agent benchmarks evaluate models almost exclusively
 > Across 7 frontier models, `Base Pass@1` is near saturation (**96.6%–100.0%**), yet single-variable environment shifts cause performance to plunge by **32.9–72.2 percentage points** down to **26.8%–67.1%** (`Target Pass@1`) and **14.5%–59.5%** (`Target Pass^3`). Crucially, most high-scoring coding agents rely heavily on **error-driven reactive patching** rather than **proactive environment reconnaissance**—triggering sharp performance drops and leaderboard rank reversals when shifts do not surface during interactive sample runs.
 
 <p align="center">
-  <a href="assets/overall_performance.png">
-    <img src="assets/overall_performance_web.png" width="100%" alt="Overall Base vs. Target Performance on TwinEnv-Bench"/>
+  <a href="assets/teaser_overview.png">
+    <img src="assets/teaser_overview_web.png" width="100%" alt="TwinEnv-Bench Overview: Counterfactual Twin-Cell Paradigm, Shift Regimes, and E1-E5 Stack"/>
   </a>
 </p>
 <p align="center">
-  <sub><b>Figure 1 — Collapse of the Greenhouse Illusion.</b> Frontier models saturate the standard <code>base</code> environment (<b>96.6%–100.0%</b> Pass@1) but suffer <b>32.9–72.2 pt</b> drops on single-variable counterfactual <code>target</code> environments, with strict production reliability (<code>Target Pass^3</code>) falling to <b>14.5%–59.5%</b>.</sub>
+  <sub><b>Overview — Beyond Greenhouse Sandboxes.</b> <b>(Left)</b> Single-variable counterfactual twin-cell isolation (<code>base</code> vs. <code>target</code>). <b>(Center)</b> Error-driven reactive patching on <code>Interactive-Exposed</code> shifts (59 tasks) vs. blind exit and upfront reconnaissance on <code>Deployment-Latent</code> shifts (58 tasks). <b>(Right)</b> Five-layer <code>E1–E5</code> system environment stack (15 dimension groups, 31 mechanisms).</sub>
 </p>
 
 ### Core Design Pillars
@@ -51,17 +51,35 @@ Modern software and terminal agent benchmarks evaluate models almost exclusively
 3. **Grounded `E1–E5` Five-Layer Environment Taxonomy**: Covers **5 architectural layers, 15 dimension groups (`E1.1–E5.2`), and 31 fine-grained mechanisms** distilled from real-world open-source agent failure issues and POSIX/runtime specifications, backed by **55 probe-verified sandbox configurations**.
 4. **Leak-Proof Host-Isolated Runner**: Keeps model API credentials, reference solutions, and held-out `judge/` inputs strictly on the host machine—enforcing kernel `setrlimit`/`umask`/user-identity isolation and injecting `judge/` + `verify.sh` only after the agent finishes.
 
+<p align="center">
+  <a href="assets/system_architecture.png">
+    <img src="assets/system_architecture_web.png" width="100%" alt="TwinEnv-Bench System Architecture and Leak-Proof Host-Isolated Pipeline"/>
+  </a>
+</p>
+<p align="center">
+  <sub><b>System Architecture — Counterfactual Synthesis, Dual Mechanical Contracts &amp; Leak-Proof Execution.</b> End-to-end pipeline enforcing probe-verified single-variable isolation across 55 sandboxes, the 6-run 3-state solvability contract, balanced <code>Interactive-Exposed</code> / <code>Deployment-Latent</code> observability, and host-isolated post-termination grading.</sub>
+</p>
+
 ---
 
 ## Main Leaderboard
 
 Unified evaluation across all **117 counterfactual tasks** (3 independent repeats per cell; unexecuted API safety refusals are skipped so metrics strictly measure environment adaptation; `Pass@3` = solved in ≥ 1 executed run; `Pass^3` = solved consistently across all executed runs):
 
+<p align="center">
+  <a href="assets/overall_performance.png">
+    <img src="assets/overall_performance_web.png" width="100%" alt="Overall Base vs. Target Performance on TwinEnv-Bench"/>
+  </a>
+</p>
+<p align="center">
+  <sub><b>Figure 1 — Collapse of the Greenhouse Illusion.</b> Frontier models saturate the standard <code>base</code> environment (<b>96.6%–100.0%</b> Pass@1) but suffer <b>32.9–72.2 pt</b> drops on single-variable counterfactual <code>target</code> environments, with strict production reliability (<code>Target Pass^3</code>) falling to <b>14.5%–59.5%</b>.</sub>
+</p>
+
 | Model | `Base Pass@1` | `Target Pass@1` | Shift Drop (Δ) | `Interactive-Exposed` (59) | `Deployment-Latent` (58) | `Target Pass@3` | `Target Pass^3` | Span (`@3 − ^3`) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Claude Opus 5.5** | **100.0%** | **67.1%** (#1) | **−32.9** | 74.1% (#2) | **59.3%** (#1) | **73.9%** (#1) | **59.5%** (#1) | 14.4 |
-| **GPT-6.1 Sol** | 96.9% | 63.0% (#2) | −33.9 | **77.4%** (#1) | 48.3% (#3) | 68.4% (#3) | 58.1% (#2) | **10.3** |
-| **Gemini 4 Argon** | **100.0%** | 61.1% (#3) | −38.9 | 73.4% (#3) | 48.6% (#2) | 70.1% (#2) | 51.3% (#3) | 18.8 |
+| **GPT-6.1 Sol** | 96.9% | 63.0% (#2) | −33.9 | **77.4%** (#1) | 48.3% (T-#2) | 68.4% (#3) | 58.1% (#2) | **10.3** |
+| **Gemini 4 Argon** | **100.0%** | 61.0% (#3) | −39.0 | 73.4% (#3) | 48.3% (T-#2) | 70.1% (#2) | 51.3% (#3) | 18.8 |
 | **DeepSeek V4.1 Flash** | 99.3% | 41.6% (#4) | −57.7 | 46.3% (#5) | 36.8% (#4) | 58.1% (#4) | 25.6% (#5) | 32.5 |
 | **GLM-5.3 Flash** | 96.6% | 40.7% (#5) | −55.9 | 53.7% (#4) | 27.6% (#5) | 52.1% (#5) | 28.2% (#4) | 23.9 |
 | **Grok 4.7** | 96.6% | 34.5% (#6) | −62.1 | 46.3% (#5) | 22.4% (#6) | 47.0% (#6) | 22.2% (#6) | 24.8 |
@@ -73,7 +91,7 @@ Unified evaluation across all **117 counterfactual tasks** (3 independent repeat
 
 When environment discrepancies stop announcing themselves via immediate terminal tracebacks—shifting from **Interactive-Exposed (59 tasks)** to **Deployment-Latent (58 tasks)**—every model drops by **9.5 to 29.1 percentage points**, triggering major leaderboard inversions:
 
-- **Top-1 Reversal**: `GPT-6.1 Sol` leads `Interactive-Exposed` shifts (**77.4%, #1**) via strong error-driven debugging, but plunges **−29.1 pts** to **48.3% (#3)** on `Deployment-Latent` tasks. Conversely, `Claude Opus 5.5`—which habits upfront host inspection—drops far less (**−14.8 pts**, 74.1% → **59.3%**) and **climbs to #1 by a +10.7 pt margin** over `#2 Gemini 4 Argon` (`48.6%`).
+- **Top-1 Reversal**: `GPT-6.1 Sol` leads `Interactive-Exposed` shifts (**77.4%, #1**) via strong error-driven debugging, but plunges **−29.1 pts** to **48.3% (T-#2)** on `Deployment-Latent` tasks. Conversely, `Claude Opus 5.5`—which habits upfront host inspection—drops far less (**−14.8 pts**, 74.1% → **59.3%**) and **climbs to #1 by a +11.0 pt margin** over tied `#2 GPT-6.1 Sol` and `Gemini 4 Argon` (`48.3%`).
 - **Mid-Tier Resilience**: `DeepSeek V4.1 Flash` exhibits the smallest regime drop (**−9.5 pts**, 46.3% → 36.8%), overtaking `GLM-5.3 Flash` (−26.1 pts) to claim **#4**.
 
 <p align="center">
@@ -139,8 +157,8 @@ Evaluating paired `(base, target)` runs alongside audited provider billing expos
 
 Automated command-level analysis across thousands of execution trajectories reveals the behavioral mechanism behind `Deployment-Latent` failures:
 
-- **Depth & Timing Multiplicative Payoff**: On `Deployment-Latent` tasks, runs without host probing pass only **13.4%** of the time. Executing `≥2` environment probes (`ulimit`, `locale`, `mount`, `env`, `/etc/cron.d`, etc.) lifts Pass@1 to **68.1%** when triggered late (step ≥ 3), and surges **×6.0 to 80.6%** when performed **proactively upfront (steps 1–2)**—virtually closing the gap with `Interactive-Exposed` (`82.4%`).
-- **Cross-Model Probing Scaling (`r = 0.94`)**: Across models, environment probe rate strongly predicts `Deployment-Latent` survival (`Pearson r = 0.94`).
+- **Depth & Timing Multiplicative Payoff**: On `Deployment-Latent` tasks, runs without host probing pass only **13.4%** of the time. Executing `≥2` environment probes (`ulimit`, `locale`, `mount`, `env`, `/etc/cron.d`, etc.) lifts Pass@1 to **67.6%** when triggered late (step ≥ 3), and surges **×6.0 to 80.6%** when performed **proactively upfront (steps 1–2)**—virtually closing the gap with `Interactive-Exposed` (`82.4%`).
+- **Cross-Model Probing Scaling (`r = 0.95`)**: Across models, environment probe rate strongly predicts `Deployment-Latent` survival (`Pearson r = 0.95`).
 - **Premature Blind Exit**: Successful `Target` runs invest **+36% more shell commands** than `Base` (`11.5` vs. `8.4`). In stark contrast, **`Latent Fail` runs average only `7.5` commands—fewer than `Base` (`8.4`)**—because agents execute habitual solutions against clean sample inputs and terminate prematurely without realizing a deployment constraint was violated.
 
 <p align="center">
@@ -149,7 +167,7 @@ Automated command-level analysis across thousands of execution trajectories reve
   </a>
 </p>
 <p align="center">
-  <sub><b>Figure 4 — Trajectory-Level Reconnaissance & Effort Diagnostics.</b> <b>(a)</b> Target Pass@1 by probe count (<code>0</code>, <code>1</code>, <code>≥2</code>) and timing (<code>Late</code> step ≥3 vs. <code>Early</code> step 1–2). <b>(b)</b> Cross-model correlation between probe rate and <code>Deployment-Latent</code> Pass@1 (<code>r = 0.94</code>). <b>(c)</b> Mean shell commands (±95% CI), revealing premature blind exit on <code>Latent Fail</code> runs.</sub>
+  <sub><b>Figure 4 — Trajectory-Level Reconnaissance & Effort Diagnostics.</b> <b>(a)</b> Target Pass@1 by probe count (<code>0</code>, <code>1</code>, <code>≥2</code>) and timing (<code>Late</code> step ≥3 vs. <code>Early</code> step 1–2). <b>(b)</b> Cross-model correlation between probe rate and <code>Deployment-Latent</code> Pass@1 (<code>r = 0.95</code>). <b>(c)</b> Mean shell commands (±95% CI), revealing premature blind exit on <code>Latent Fail</code> runs.</sub>
 </p>
 
 ### 2. Test-Time Retry Ceiling (`Pass@k` vs. `Pass^k`) & Probing Stability
@@ -171,23 +189,48 @@ Can naive test-time resampling (`Pass@k`) substitute for environment awareness?
 
 ### 3. When Probing Is Not Enough: Probe Quality & the Probe-to-Action Gap
 
-Why do **20.1%** (`63/313` pairs, `189` runs) of consistently probed (`3/3 Probed`) tasks still fail `0/3`, and how does `Gemini 4 Argon` match top `Deployment-Latent` scores despite a moderate overall probe rate (`57.8%`)? Fine-grained probe attribution uncovers three deeper bottlenecks:
+Why do **20.1%** (`63/313` pairs, `189` runs) of consistently probed (`3/3 Probed`) tasks still fail `0/3`, and how does `Gemini 4 Argon` tie for `#2` on `Deployment-Latent` despite a moderate overall probe rate (`58.0%`)? Fine-grained probe attribution uncovers three deeper bottlenecks:
 
 - **Shallow & Off-Target Probing (`66.7%` of `3/3 Probed → 0/3 Fail` runs)**: Although `75.7%` of these failed runs probe early (steps 1–2), they average only `1.43` probes (`≥2` deep probes in just `27.0%` vs. `52.2%` on `3/3 Pass`). Specifically, **43.9%** stop after a single surface check on the right dimension (e.g., checking interactive `date` / `$TZ` without inspecting `/etc/cron.d/nightly-job`), while **22.8%** probe an unrelated environment axis.
 - **The Probe-to-Action Reasoning Gap & Granularity Blind Spots**: Even with `≥2` on-target probes, agents fail when they cannot deduce boundary side-effects from observed environment state (e.g., observing `TZ=Europe/Berlin` yet overlooking autumn DST fall-back `tz_localize` ambiguity) or stop at coarse identity checks (`id=0` root without checking dropped `CAP_DAC_OVERRIDE`). On `Deployment-Latent`, `Kimi K3.1 Pro` hits the target dimension in **85.4%** of its probed runs, yet converts only **39.0%** (`Pass | On-Target`) vs. **74.5%** for `Claude Opus 5.5`.
-- **Probe Depth & Precision Outweigh Raw Frequency**: `Gemini 4 Argon` probes selectively (`57.8%`), yet leads all models in deep multi-step probing (`Deep ≥ 2 = 37.6%`) and `Pass | Probe` conversion (**69.0%**). Conversely, `GPT-6.1 Sol` habitually probes early (`68.4%`) but rarely digs deeper (`Deep ≥ 2 = 15.5%`), accounting for the largest share of `3/3 Probed → 0/3 Fail` pairs (`12` tasks).
+- **Probe Depth & Precision Outweigh Raw Frequency**: `Gemini 4 Argon` probes selectively (`58.0%`), yet leads all models in deep multi-step probing (`Deep ≥ 2 = 37.9%`) and `Pass | Probe` conversion (**68.3%**). Conversely, `GPT-6.1 Sol` habitually probes early (`68.4%`) but rarely digs deeper (`Deep ≥ 2 = 15.5%`), accounting for the largest share of `3/3 Probed → 0/3 Fail` pairs (`12` tasks).
 
 | Model | Exec. *N* | Exec. `Pass@1` | `Probe%` | `Early%` | `Deep (≥2)%` | `On-Target%` | `Pass \| Probe` | `Pass \| On-Target` | `Pass \| NoProbe` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Claude Opus 5.5** | 145 | 59.3% | **73.1%** | **69.0%** | 27.6% | **89.5%** | 67.0% | **74.5%** | 38.5% |
-| **Gemini 4 Argon** | 173 | 48.6% | 57.8% | 42.8% | **37.6%** | 83.5% | **69.0%** | 69.7% | 20.5% |
 | **GPT-6.1 Sol** | 174 | 48.3% | 70.7% | 68.4% | 15.5% | 74.6% | 56.9% | 67.1% | 27.5% |
+| **Gemini 4 Argon** | 174 | 48.3% | 58.0% | 42.5% | **37.9%** | 83.5% | **68.3%** | 69.7% | 20.5% |
 | **DeepSeek V4.1 Flash** | 174 | 36.8% | 59.8% | 25.3% | 28.7% | 75.8% | 54.8% | 66.7% | 10.0% |
 | **GLM-5.3 Flash** | 174 | 27.6% | 40.8% | 10.3% | 15.5% | 74.2% | 50.7% | 52.2% | 11.7% |
 | **Grok 4.7** | 174 | 22.4% | 44.3% | 33.9% | 12.1% | 77.9% | 41.6% | 39.6% | 7.2% |
 | **Kimi K3.1 Pro** | 174 | 13.8% | 32.2% | 20.1% | 9.8% | 85.4% | 35.7% | 39.0% | 3.4% |
 
-<sub><i>Note: Consistent with the Main Leaderboard, conditional probing metrics on <code>Deployment-Latent</code> (58 tasks × 3 repeats = 174 scheduled runs) are evaluated over non-refusal executed runs (<code>Exec. N</code>); for <code>Claude Opus 5.5</code>, excluding 29 unexecuted API refusals yields <code>Exec. N = 145</code> and <code>Exec. Pass@1 = 59.3%</code>.</i></sub>
+<sub><i>Note: Consistent with the Main Leaderboard, conditional probing metrics on <code>Deployment-Latent</code> (58 tasks × 3 repeats = 174 scheduled runs) are evaluated over non-refusal executed runs (<code>Exec. N</code>); for <code>Claude Opus 5.5</code>, excluding 29 unexecuted API refusals yields <code>Exec. N = 145</code> and <code>Exec. Pass@1 = 59.3%</code>, while all other 6 models have full <code>Exec. N = 174</code>.</i></sub>
+
+### 4. Causal Intervention: Explicit Reconnaissance Prompting
+
+Is upfront probing merely correlated with stronger coding ability, or does reconnaissance itself exert direct causal leverage? We conduct a zero-spoiler **system-prompt causal intervention** across all **58 `Deployment-Latent` tasks** on four representative models (`DeepSeek V4.1 Flash`, `GPT-6.1 Sol`, `GLM-5.3 Flash`, and `Kimi K3.1 Pro`; 3 independent repeats per arm, yielding **688 strictly paired slots** across `P0: Default` → `P1: Generic Recon` → `P2: SRE Checklist`):
+
+- **Direct Causal Leverage (`+29.9 pp` Lift)**: Across the 4-model paired cohort, `P0 → P1 → P2` drives probe prevalence from **50.9%** to **89.5% → 99.7%** and deep multi-step probing (`Deep ≥ 2`) up **×5.4** (`17.4% → 57.9% → 94.5%`), lifting mean `Deployment-Latent Pass@1` by **+29.9 pp** (`32.0% → 48.7% → 61.9%`; `P2 − P1 = +13.2 pp`, 95% task-bootstrap CI `[+6.7, +20.1]` pp) and more than doubling `Pass^3` production reliability (`23.5% → 38.1% → 51.3%`, **×2.19**).
+- **Unlocking Shallow-Probing Flagships**: Breaking `GPT-6.1 Sol`'s single-probe habit (`Deep ≥ 2`: `15.5% → 100.0%`) lifts it **+28.2 pp** to **76.4%** (`Pass^3 = 70.7%` in just `5.8` mean shell commands), while `DeepSeek V4.1 Flash` surges **+43.9 pp** (`37.0% → 80.9%`)—both decisively surpassing unprompted `#1 Claude Opus 5.5` (`59.3%`).
+- **The Rigid `Probe-to-Action` Ceiling**: Generic `P1` raises `Kimi K3.1 Pro`'s probe rate from `32.2%` to `86.8%` yet yields only **+3.5 pp** (`13.8% → 17.2%`); even when `P2` saturates probing at **100%**, a **43.6 pp vertical conversion gap** remains between `Kimi K3.1 Pro` (`37.4%`) and `DeepSeek V4.1 Flash` (`80.9%`)—demonstrating that prompt engineering eliminates *reconnaissance blindness* but cannot replace post-trained environment-to-action reasoning.
+
+<p align="center">
+  <a href="assets/recon_ablation.png">
+    <img src="assets/recon_ablation_web.png" width="100%" alt="Causal Reconnaissance Prompting Ablation across Deployment-Latent Tasks"/>
+  </a>
+</p>
+<p align="center">
+  <sub><b>Figure 7 — Causal Intervention via Explicit Reconnaissance Prompting (<code>P0 → P1 → P2</code>, <code>n = 688</code> Strictly Paired Runs).</b> <b>(a)</b> Causal trajectory shift on the <code>(Probe Rate, Latent Pass@1)</code> plane against the <code>P0</code> 7-model baseline band, exposing both above-trend unlocks and the <b>43.6 pp</b> vertical <code>Probe-to-Action Gap</code> at 100% probing. <b>(b)</b> <b>×5.4</b> surge in deep multi-step probing (<code>Deep ≥ 2</code>). <b>(c)</b> Paired <code>Pass@1</code> and <code>Pass^3</code> gains across models.</sub>
+</p>
+
+| Model (Strictly Paired) | Paired *N* (Tasks) | `Pass@1` (`P0 → P1 → P2`) | Δ (`P2 − P0`) | `Pass^3` (`P0 → P1 → P2`) | `Probe%` (`P0 → P1 → P2`) | `Deep (≥2)%` (`P0 → P1 → P2`) | `Pass \| Probe` (`P0 → P1 → P2`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **DeepSeek V4.1 Flash** | 173 (57) | 37.0% → 65.9% → **80.9%** | **+43.9 pp** | 24.6% → 47.4% → 70.2% | 59.5% → 97.1% → **100.0%** | 28.9% → 73.4% → **100.0%** | 55.3% → 67.9% → **80.9%** |
+| **GPT-6.1 Sol** | 174 (58) | 48.3% → **68.4%** → 76.4% | +28.2 pp | 43.1% → **62.1%** → **70.7%** | 70.7% → **100.0%** → **100.0%** | 15.5% → **87.9%** → **100.0%** | 56.9% → **68.4%** → 76.4% |
+| **GLM-5.3 Flash** | 167 (53) | 28.7% → 43.1% → 52.7% | +24.0 pp | 20.8% → 34.0% → 41.5% | 40.7% → 73.7% → 98.8% | 15.6% → 43.7% → 87.4% | 52.9% → 56.9% → 53.3% |
+| **Kimi K3.1 Pro** | 174 (58) | 13.8% → 17.2% → 37.4% | +23.6 pp | 5.2% → 8.6% → 22.4% | 32.2% → 86.8% → **100.0%** | 9.8% → 25.9% → 90.2% | 35.7% → 18.5% → 37.4% |
+| **4-Model Paired Macro** | **688 (226)** | **32.0% → 48.7% → 61.9%** | **+29.9 pp** | **23.5% → 38.1% → 51.3%** | **50.9% → 89.5% → 99.7%** | **17.4% → 57.9% → 94.5%** | **52.3% → 53.7% → 62.1%** |
 
 ---
 
