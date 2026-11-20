@@ -31,12 +31,12 @@ Modern software and terminal agent benchmarks evaluate models almost exclusively
 > Across 8 frontier models, `Base Pass@1` is near saturation (**95.9%–100.0%**), yet single-variable environment shifts cause performance to plunge by **32.1–72.2 percentage points** down to **26.8%–67.1%** (`Target Pass@1`) and **14.5%–59.5%** (`Target Pass^3`). Crucially, most high-scoring coding agents rely heavily on **error-driven reactive patching** rather than **proactive environment reconnaissance**—triggering sharp performance drops and leaderboard rank reversals when shifts do not surface during interactive sample runs.
 
 <p align="center">
-  <a href="assets/teaser_overview.png">
-    <img src="assets/teaser_overview_web.png" width="100%" alt="TwinEnv-Bench Overview: Counterfactual Twin-Cell Paradigm, Shift Regimes, and E1-E5 Stack"/>
+  <a href="assets/overall_performance.png">
+    <img src="assets/overall_performance_web.png" width="100%" alt="Overall Base vs. Target Performance on TwinEnv-Bench"/>
   </a>
 </p>
 <p align="center">
-  <sub><b>Overview — Beyond Greenhouse Sandboxes.</b> <b>(Left)</b> Single-variable counterfactual twin-cell isolation (<code>base</code> vs. <code>target</code>). <b>(Center)</b> Error-driven reactive patching on <code>Interactive-Exposed</code> shifts (59 tasks) vs. blind exit and upfront reconnaissance on <code>Deployment-Latent</code> shifts (58 tasks). <b>(Right)</b> Five-layer <code>E1–E5</code> system environment stack (15 dimension groups, 31 mechanisms).</sub>
+  <sub><b>Figure 1 — Collapse of the Greenhouse Illusion.</b> Frontier models saturate the standard <code>base</code> environment (<b>95.9%–100.0%</b> Pass@1) but suffer <b>32.1–72.2 pt</b> drops on single-variable counterfactual <code>target</code> environments, with strict production reliability (<code>Target Pass^3</code>) falling to <b>14.5%–59.5%</b>.</sub>
 </p>
 
 ### Core Design Pillars
@@ -51,29 +51,11 @@ Modern software and terminal agent benchmarks evaluate models almost exclusively
 3. **Grounded `E1–E5` Five-Layer Environment Taxonomy**: Covers **5 architectural layers, 15 dimension groups (`E1.1–E5.2`), and 31 fine-grained mechanisms** distilled from real-world open-source agent failure issues and POSIX/runtime specifications, backed by **55 probe-verified sandbox configurations**.
 4. **Leak-Proof Host-Isolated Runner**: Keeps model API credentials, reference solutions, and held-out `judge/` inputs strictly on the host machine—enforcing kernel `setrlimit`/`umask`/user-identity isolation and injecting `judge/` + `verify.sh` only after the agent finishes.
 
-<p align="center">
-  <a href="assets/system_architecture.png">
-    <img src="assets/system_architecture_web.png" width="100%" alt="TwinEnv-Bench System Architecture and Leak-Proof Host-Isolated Pipeline"/>
-  </a>
-</p>
-<p align="center">
-  <sub><b>System Architecture — Counterfactual Synthesis, Dual Mechanical Contracts &amp; Leak-Proof Execution.</b> End-to-end pipeline enforcing probe-verified single-variable isolation across 55 sandboxes, the 6-run 3-state solvability contract, balanced <code>Interactive-Exposed</code> / <code>Deployment-Latent</code> observability, and host-isolated post-termination grading.</sub>
-</p>
-
 ---
 
 ## Main Leaderboard
 
 Unified evaluation across all **117 counterfactual tasks** (3 independent repeats per cell; unexecuted API safety refusals are skipped so metrics strictly measure environment adaptation; `Pass@3` = solved in ≥ 1 executed run; `Pass^3` = solved consistently across all executed runs):
-
-<p align="center">
-  <a href="assets/overall_performance.png">
-    <img src="assets/overall_performance_web.png" width="100%" alt="Overall Base vs. Target Performance on TwinEnv-Bench"/>
-  </a>
-</p>
-<p align="center">
-  <sub><b>Figure 1 — Collapse of the Greenhouse Illusion.</b> Frontier models saturate the standard <code>base</code> environment (<b>95.9%–100.0%</b> Pass@1) but suffer <b>32.1–72.2 pt</b> drops on single-variable counterfactual <code>target</code> environments, with strict production reliability (<code>Target Pass^3</code>) falling to <b>14.5%–59.5%</b>.</sub>
-</p>
 
 | Model | `Base Pass@1` | `Target Pass@1` | Shift Drop (Δ) | `Interactive-Exposed` (59) | `Deployment-Latent` (58) | `Target Pass@3` | `Target Pass^3` | Span (`@3 − ^3`) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
