@@ -335,3 +335,27 @@ If you find **TwinEnv-Bench** useful in your research or agent evaluation pipeli
   url     = {https://github.com/TraceLite-AI/TwinEnv-Bench}
 }
 ```
+
+---
+
+## For Foundation-Model & Post-Training Teams
+
+Want to include **TwinEnv-Bench** in your model card, technical report, or RLVR environment diagnostics?
+- **Zero-Contamination Evaluation**: We support private/held-out evaluation runs and API-based blind scoring for upcoming frontier models.
+- **Failure-Mode Diagnostics**: Per-layer (`E1–E5`) and regime (`Interactive-Exposed` vs. `Deployment-Latent`) breakdowns to pinpoint reactive-patching vs. proactive-reconnaissance gaps.
+- **Contact**: [contact@tracelite.ai](mailto:contact@tracelite.ai) · **Harbor Hub**: [`tracelite-ai/twinenv-bench`](https://hub.harborframework.com/datasets/tracelite-ai/twinenv-bench)
+
+---
+
+## Related TraceLite AI Projects
+
+| Project | Focus |
+| :--- | :--- |
+| **[TraceTrial-Bench](https://github.com/TraceLite-AI/TraceTrial-Bench)** | 95 mechanism-focused tasks across 7 dimensions (`C`, `E`, `G`, `L`, `O`, `T`, `V`) separating **model capability** from **agent harness reliability** ([arXiv:2610.32285](https://arxiv.org/abs/2610.32285)) |
+| **[Awesome-Agentic-Environments](https://github.com/TraceLite-AI/Awesome-Agentic-Environments)** | Curated survey of papers, benchmarks, and frameworks on how agent environments are built, varied, and scaled for evaluation and RL post-training |
+
+<div align="center">
+
+Built by **[TraceLite AI](https://tracelite.ai)** · [Contact](mailto:contact@tracelite.ai)
+
+</div>
