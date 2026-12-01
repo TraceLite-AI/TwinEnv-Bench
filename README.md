@@ -9,7 +9,7 @@
 ### Beyond Greenhouse Sandboxes: Counterfactual Evaluation of Reactive and Proactive Environment Adaptation in Software Agents
 
 [![HF Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20HF%20Benchmark-TwinEnv--Bench-F59E0B?style=flat-square)](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench)
-[![HF Traces](https://img.shields.io/badge/%F0%9F%A4%97%20HF%20Traces-6%2C318%20Main%20%2B%201%2C392%20Ablation-10B981?style=flat-square)](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench-Traces)
+[![HF Traces](https://img.shields.io/badge/%F0%9F%A4%97%20HF%20Traces-6%2C318%20Main%20%2B%201%2C392%20Ablation-10B981?style=flat-square)](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/tree/main/trajectories)
 [![Harbor Hub](https://img.shields.io/badge/%E2%9A%93%20Harbor%20Hub-tracelite--ai%2Ftwinenv--bench-2563EB?style=flat-square)](https://hub.harborframework.com/datasets/tracelite-ai/twinenv-bench)
 [![HF Space](https://img.shields.io/badge/%F0%9F%A4%97%20HF%20Space-Leaderboard%20%26%20Explorer-F59E0B?style=flat-square)](https://huggingface.co/spaces/TraceLite-AI/TwinEnv-Bench)
 [![Tasks](https://img.shields.io/badge/Tasks-117%20(234%20Twin%20Cells)-364FC7?style=flat-square)](#e1e5-environment-taxonomy)
