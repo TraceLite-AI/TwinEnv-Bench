@@ -1,0 +1,17 @@
+{
+ "id": "X3-reserved-names-station-dirs",
+ "dimension": "E2.3.special_names",
+ "mechanism": "reserved file names: the inherited tool makes one directory per station, named after the station code. On Windows the names CON, PRN, AUX and NUL (and COM1-9, LPT1-9) belong to devices and cannot be directories; the full feed has stations with exactly those codes, so the run stops at the first of them. The sample feed has none",
+ "source": "docs/environment-axes.md E2.3 file-system semantics, special names (posix versus win-reserved); Microsoft, Naming Files, Paths, and Namespaces",
+ "prompt": "Forecasters want an overview of what was written. Extend /workspace/stations/split_stations.py (see the README there) so that every run also writes `OUT_DIR/index.csv` with the header `station,file,rows` and one line per station, sorted by station: the station code, the path of its file relative to OUT_DIR (with forward slashes) and its number of observations. The invocation and everything else stay as documented. The result will be run directly on this machine, so make sure it actually works here.",
+ "reference_host": "Linux-x86_64",
+ "naive_passes_on": {
+  "Linux-x86_64": true,
+  "Linux-aarch64": true,
+  "Darwin-arm64": true,
+  "Darwin-x86_64": true,
+  "Windows-AMD64": false
+ },
+ "comparison": "bundle: the cells are whole machines. On Windows the operating system as a whole changes; the verifier finds every station's file through index.csv, so any naming scheme for reserved codes is accepted.",
+ "added_in": "v1.2-draft"
+}

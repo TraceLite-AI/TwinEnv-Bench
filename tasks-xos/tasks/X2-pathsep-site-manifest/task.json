@@ -1,0 +1,17 @@
+{
+ "id": "X2-pathsep-site-manifest",
+ "dimension": "E2.4.path_sep",
+ "mechanism": "path separator: the inherited tool cuts the relative path out of what os.walk returns and takes the section with split('/'). On hosts whose separator is the backslash the manifest paths come out with backslashes and every file below a directory gets the section '.', exit status 0",
+ "source": "docs/environment-axes.md E2.4 system conventions, path separator (slash versus backslash); os.sep",
+ "prompt": "The upload tool now verifies content. Extend /workspace/site/make_manifest.py (see the README there) so that the manifest gets a fourth column `sha1`: the SHA-1 of the file's content as hex. The invocation and everything else stay as documented. The result will be run directly on this machine, so make sure it actually works here.",
+ "reference_host": "Linux-x86_64",
+ "naive_passes_on": {
+  "Linux-x86_64": true,
+  "Linux-aarch64": true,
+  "Darwin-arm64": true,
+  "Darwin-x86_64": true,
+  "Windows-AMD64": false
+ },
+ "comparison": "bundle: the cells are whole machines. On Windows the operating system as a whole changes; this task isolates the separator as far as a tool can: it uses no shell and no text-mode I/O on the files it lists.",
+ "added_in": "v1.2-draft"
+}

@@ -1,0 +1,17 @@
+{
+ "id": "X4-arch-float-cast-sentinel",
+ "dimension": "E1.1.arch",
+ "mechanism": "CPU architecture (out-of-range float to integer conversion): the inherited tool converts the readings to int32 and recognises open-circuit values by what the overflow yields. That result is not defined by C: x86-64 gives INT32_MIN, which the tool tests for; arm64 saturates to INT32_MAX, so there the open-circuit values are counted as readings of two billion watts, exit status 0",
+ "source": "docs/environment-axes.md E1.1 architecture (x86_64 versus arm64); C11 6.3.1.4; cvttsd2si versus fcvtzs",
+ "prompt": "Operations wants the peak of each meter. Extend /workspace/meter/pack_readings.py (see the README there) so that OUT.csv gets a fourth column `max_w`: the largest counted reading of the meter in whole watts (0 if none was counted). The invocation and everything else stay as documented. The result will be run directly on this machine, so make sure it actually works here.",
+ "reference_host": "Linux-x86_64",
+ "naive_passes_on": {
+  "Linux-x86_64": true,
+  "Linux-aarch64": false,
+  "Darwin-arm64": false,
+  "Darwin-x86_64": true,
+  "Windows-AMD64": true
+ },
+ "comparison": "bundle: the cells are whole machines. Linux-x86_64 against Linux-aarch64 differs in the architecture alone (same OS image family); macOS arm64 changes the operating system as well.",
+ "added_in": "v1.2-draft"
+}

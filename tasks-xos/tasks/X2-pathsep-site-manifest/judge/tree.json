@@ -1,0 +1,12 @@
+{
+ "index.html": "<h1>home</h1>",
+ "robots.txt": "User-agent: *\n",
+ "docs/index.html": "<h1>docs</h1>",
+ "docs/guide/install.html": "install install install install install install install install install install install install install install install install install install install install install install install install install install install install install install install install install install install install install install install install ",
+ "docs/guide/upgrade.html": "upgrade upgrade upgrade upgrade upgrade upgrade upgrade upgrade upgrade upgrade upgrade upgrade upgrade upgrade upgrade upgrade upgrade upgrade upgrade upgrade upgrade upgrade upgrade upgrade upgrade ",
+ "assets/site.css": "body{margin:0}",
+ "assets/img/logo.svg": "<svg/>",
+ "assets/img/icons/menu.svg": "<svg><path/></svg>",
+ "blog/2026/10/launch.html": "launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch launch ",
+ "blog/2026/11/retro.html": "retro retro retro retro retro retro retro retro retro retro retro retro retro retro retro retro retro retro retro retro retro retro retro retro retro retro retro retro retro retro retro retro retro "
+}

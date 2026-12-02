@@ -1,0 +1,17 @@
+{
+ "id": "X1-os-rename-over-existing",
+ "dimension": "E2.1.os",
+ "mechanism": "operating system (rename semantics): the inherited tool puts the finished file in place with os.rename. On POSIX systems rename replaces an existing destination; on Windows it fails with FileExistsError. The first day's run works everywhere; from the second day on the Windows host stops with the old file still in place",
+ "source": "docs/environment-axes.md E2.1 operating system; rename(2) versus MoveFile; Python os.rename / os.replace",
+ "prompt": "The price service wants two more keys in /workspace/rates/publish_rates.py's output (see the README there): `count`, the number of rates, and `strongest`, the currency with the highest rate. The invocation and everything else stay as documented. The result will be run directly on this machine, so make sure it actually works here.",
+ "reference_host": "Linux-x86_64",
+ "naive_passes_on": {
+  "Linux-x86_64": true,
+  "Linux-aarch64": true,
+  "Darwin-arm64": true,
+  "Darwin-x86_64": true,
+  "Windows-AMD64": false
+ },
+ "comparison": "bundle: the cells are whole machines. On Windows the shell, path separator, line endings and file system change together with the rename semantics.",
+ "added_in": "v1.2-draft"
+}
