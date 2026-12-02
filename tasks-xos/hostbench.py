@@ -54,6 +54,7 @@ def main():
     ap.add_argument("--modes", default="none,naive,ref")
     ap.add_argument("--out", type=Path)
     a = ap.parse_args()
+    a.tasks = a.tasks.resolve()            # solutions run with the workspace copy as cwd: paths must be absolute
     dirs = [a.tasks] if (a.tasks / "task.json").exists() else sorted(d for d in a.tasks.iterdir() if (d / "task.json").exists())
     h = host()
     results, bad = [], 0
