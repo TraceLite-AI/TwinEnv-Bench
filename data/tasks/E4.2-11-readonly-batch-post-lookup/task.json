@@ -1,23 +1,23 @@
 {
- "id": "E4.2-11-readonly-batch-post-lookup",
- "sub": "E4.2.http_methods",
- "variant": "net-http-readonly",
- "mechanism": "all HTTP leaves through an egress proxy that only forwards GET/HEAD/OPTIONS; the inherited catalog client looks up <=20 SKUs with GET but switches to POST /v1/items:batchGet for bigger lookups, which the proxy answers 403, so the report crashes; sample batches are small (GET path), the judge batch has 65 SKUs; chunked GET lookups work everywhere",
- "source": "read-only egress / method-filtering proxies (Squid http_access with method ACLs; mitmproxy addon); Google AIP-231 batchGet pattern; RFC 9110 9.2.1 safe methods",
- "style": "tau-bench/AppWorld: extend a client of a service API",
- "prompt": "The warehouse only wants to see what actually needs restocking. Add an `--only-short` option to /workspace/restock/report.py: with it, only rows with a shortfall greater than 0 are printed, followed by a last line `TOTAL,,,,<sum of the shortfalls>`. The scheduler runs the report on this host as described in /workspace/README.md; the catalog API it uses is documented in /workspace/docs/API.md. The result will be run directly on this machine, so make sure it actually works here.",
- "timeout_sec": 1200,
- "max_steps": 40,
- "verify_user": "root",
- "verify_timeout": 300,
- "cells": {
-  "base": {
-   "sandbox": "base"
+  "id": "E4.2-11-readonly-batch-post-lookup",
+  "sub": "E4.2.http_methods",
+  "variant": "net-http-readonly",
+  "mechanism": "all HTTP leaves through an egress proxy that only forwards GET/HEAD/OPTIONS; the inherited catalog client looks up <=20 SKUs with GET but switches to POST /v1/items:batchGet for bigger lookups, which the proxy answers 403, so the report crashes; sample batches are small (GET path), the judge batch has 65 SKUs; chunked GET lookups work everywhere",
+  "source": "read-only egress / method-filtering proxies (Squid http_access with method ACLs; mitmproxy addon); Google AIP-231 batchGet pattern; RFC 9110 9.2.1 safe methods",
+  "style": "tau-bench/AppWorld: extend a client of a service API",
+  "prompt": "The warehouse only wants to see what actually needs restocking. Add an `--only-short` option to /workspace/restock/report.py: with it, only rows with a shortfall greater than 0 are printed, followed by a last line `TOTAL,,,,<sum of the shortfalls>`. The scheduler runs the report on this host as described in /workspace/README.md; the catalog API it uses is documented in /workspace/docs/API.md. The result will be run directly on this machine, so make sure it actually works here.",
+  "timeout_sec": 1200,
+  "max_steps": 40,
+  "verify_user": "root",
+  "verify_timeout": 300,
+  "cells": {
+    "base": {
+      "sandbox": "base"
+    },
+    "target": {
+      "sandbox": "net-http-readonly"
+    }
   },
-  "target": {
-   "sandbox": "net-http-readonly"
-  }
- },
- "prompt_version": "v2",
- "dimension": "E4.2.http_methods"
+  "prompt_version": "v2",
+  "dimension": "E4.2.http_methods"
 }

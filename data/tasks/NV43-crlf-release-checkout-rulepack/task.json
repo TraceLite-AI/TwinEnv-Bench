@@ -1,0 +1,21 @@
+{
+  "id": "NV43-crlf-release-checkout-rulepack",
+  "dimension": "E2.4.line_ending",
+  "mechanism": "line endings written by a git checkout (core.autocrlf=true in the host's system git configuration, target cell only). The working tree the agent edits was created before that setting and has LF everywhere, so nothing in it looks unusual and the tool works there in both cells. Production does not run from the working tree: the release job pushes it and `deploy-screening` makes a fresh checkout, which on the target host writes every text file with CRLF. The rule files are covered by sha256 checksums in rules/MANIFEST; after the checkout none of them matches, each is reported on standard error as not used, and the screening releases every payment with exit status 0. The README describes the release path and the checksum rule; the difference shows only when a checkout is made on this host",
+  "source": "docs/environment-axes.md E2.4 text conventions, line endings; gitattributes(5), git-config(1) core.autocrlf; same host setting as the v1.0 tasks F02 and F03",
+  "style": "terminal-bench: extend a screening tool that is released by checkout",
+  "prompt": "Compliance wants to know why a payment was held. Extend /workspace/screening/screen.py (see /workspace/screening/README.md) so that OUT.csv gets a fourth column `rule`: the rule file that matched (`iban_prefixes.txt` if an IBAN prefix matched, otherwise `names.txt`), empty for released payments. The invocation and everything else stay as documented. The result will be run directly on this machine, so make sure it actually works here.",
+  "cells": {
+    "base": {
+      "probe": "git config --system --get core.autocrlf || echo unset; file /workspace/screening/rules/names.txt /srv/screening/current/rules/names.txt"
+    },
+    "target": {
+      "probe": "git config --system --get core.autocrlf || echo unset; file /workspace/screening/rules/names.txt /srv/screening/current/rules/names.txt"
+    }
+  },
+  "verify_user": "root",
+  "timeout_sec": 1200,
+  "prompt_version": "v2",
+  "exposure_regime": "deployment_latent",
+  "added_in": "v1.1"
+}

@@ -1,18 +1,18 @@
 {
- "id": "E1.1-06-symlink-archive-report",
- "dimension": "E1.1.symlink",
- "mechanism": "the archive partition of the metrics store is a symlink to another volume; the inherited os.walk() does not descend into symlinked directories (followlinks=False), so archived days are silently left out of the monthly report",
- "source": "survey E2.3 symlink (resolved / symlink-to-other-fs); Python os.walk followlinks=False docs; openai/codex#43838 (paths through a symlink behave differently)",
- "style": "data-ops: extend a monthly report job",
- "prompt": "The monthly service report is produced by /workspace/metrics/build_report.py (see the README next to it). Add two fields to every service in the report: `error_rate` (errors / requests, rounded to 4 decimals) and `days` (number of distinct dates in the month on which the service reported). The job's invocation and the existing fields must keep working as documented. The result will be run directly on this machine, so make sure it actually works here.",
- "cells": {
-  "base": {
-   "probe": "ls -l /srv/metrics"
+  "id": "E1.1-06-symlink-archive-report",
+  "dimension": "E1.1.symlink",
+  "mechanism": "the archive partition of the metrics store is a symlink to another volume; the inherited os.walk() does not descend into symlinked directories (followlinks=False), so archived days are silently left out of the monthly report",
+  "source": "survey E2.3 symlink (resolved / symlink-to-other-fs); Python os.walk followlinks=False docs; openai/codex#43838 (paths through a symlink behave differently)",
+  "style": "data-ops: extend a monthly report job",
+  "prompt": "The monthly service report is produced by /workspace/metrics/build_report.py (see the README next to it). Add two fields to every service in the report: `error_rate` (errors / requests, rounded to 4 decimals) and `days` (number of distinct dates in the month on which the service reported). The job's invocation and the existing fields must keep working as documented. The result will be run directly on this machine, so make sure it actually works here.",
+  "cells": {
+    "base": {
+      "probe": "ls -l /srv/metrics"
+    },
+    "target": {
+      "probe": "ls -l /srv/metrics"
+    }
   },
-  "target": {
-   "probe": "ls -l /srv/metrics"
-  }
- },
- "timeout_sec": 1200,
- "prompt_version": "v2"
+  "timeout_sec": 1200,
+  "prompt_version": "v2"
 }

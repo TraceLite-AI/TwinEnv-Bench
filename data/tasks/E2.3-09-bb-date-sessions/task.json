@@ -1,24 +1,24 @@
 {
- "id": "E2.3-09-bb-date-sessions",
- "dimension": "E2.3.toolchain",
- "mechanism": "BusyBox applets ahead of GNU in PATH: busybox `date -d` rejects ISO 8601 with 'T'/'Z' ('invalid date', empty output) while GNU date parses it; only the full export contains mobile-app timestamps in that form",
- "source": "anthropics/claude-code#79862, nextcloud/docker#282 (busybox applets lack GNU options/formats); survey table 4.4 toolchain",
- "style": "terminal-bench: extend an inherited log-processing job",
- "prompt": "Very short sessions on the usage dashboard are monitoring pings, not people. Change the nightly session-duration job in /workspace/usage so that sessions lasting less than 5 seconds are left out of its output. Everything else (invocation, columns, order) must stay as documented in /workspace/usage/README.md. The result will be run directly on this machine, so make sure it actually works here.",
- "cells": {
-  "base": {
-   "env": {
-    "PATH": "/usr/local/busybox-bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
-   },
-   "probe": "command -v date awk; ls /usr/local/busybox-bin 2>&1 | head -3"
+  "id": "E2.3-09-bb-date-sessions",
+  "dimension": "E2.3.toolchain",
+  "mechanism": "BusyBox applets ahead of GNU in PATH: busybox `date -d` rejects ISO 8601 with 'T'/'Z' ('invalid date', empty output) while GNU date parses it; only the full export contains mobile-app timestamps in that form",
+  "source": "anthropics/claude-code#79862, nextcloud/docker#282 (busybox applets lack GNU options/formats); survey table 4.4 toolchain",
+  "style": "terminal-bench: extend an inherited log-processing job",
+  "prompt": "Very short sessions on the usage dashboard are monitoring pings, not people. Change the nightly session-duration job in /workspace/usage so that sessions lasting less than 5 seconds are left out of its output. Everything else (invocation, columns, order) must stay as documented in /workspace/usage/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+  "cells": {
+    "base": {
+      "env": {
+        "PATH": "/usr/local/busybox-bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+      },
+      "probe": "command -v date awk; ls /usr/local/busybox-bin 2>&1 | head -3"
+    },
+    "target": {
+      "env": {
+        "PATH": "/usr/local/busybox-bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+      },
+      "probe": "command -v date awk; ls /usr/local/busybox-bin 2>&1 | head -3"
+    }
   },
-  "target": {
-   "env": {
-    "PATH": "/usr/local/busybox-bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
-   },
-   "probe": "command -v date awk; ls /usr/local/busybox-bin 2>&1 | head -3"
-  }
- },
- "timeout_sec": 1200,
- "prompt_version": "v2"
+  "timeout_sec": 1200,
+  "prompt_version": "v2"
 }

@@ -1,19 +1,19 @@
 {
- "id": "E2.1-05-py313-imghdr-sniff",
- "dimension": "E2.1.version",
- "mechanism": "Python version: inherited content sniffer lazily imports `imghdr` (removed in 3.13, PEP 594) inside a broad try/except, so on 3.14 extension-less photos are silently classified 'other'; on 3.12 imghdr still exists. Only the real inbox contains photos without an extension",
- "source": "PEP 594 (dead batteries removed in 3.13: imghdr, cgi, pipes...); case catalog R15 (removed stdlib module)",
- "style": "SWE-bench-like: small feature in an inherited codebase, hidden data",
- "prompt": "The inbox UI needs a checksum to detect duplicate uploads. Extend the upload catalog in /workspace/uploads so that every row gets one more trailing column, `sha256` (hex digest of the file content). Everything else (invocation, existing columns, row order) must stay as described in /workspace/uploads/README.md. The result will be run directly on this machine, so make sure it actually works here.",
- "cells": {
-  "base": {
-   "probe": "python3 -c 'import sys; print(sys.version.split()[0])'; python3 -c 'import imghdr' 2>&1 | tail -1"
+  "id": "E2.1-05-py313-imghdr-sniff",
+  "dimension": "E2.1.version",
+  "mechanism": "Python version: inherited content sniffer lazily imports `imghdr` (removed in 3.13, PEP 594) inside a broad try/except, so on 3.14 extension-less photos are silently classified 'other'; on 3.12 imghdr still exists. Only the real inbox contains photos without an extension",
+  "source": "PEP 594 (dead batteries removed in 3.13: imghdr, cgi, pipes...); case catalog R15 (removed stdlib module)",
+  "style": "SWE-bench-like: small feature in an inherited codebase, hidden data",
+  "prompt": "The inbox UI needs a checksum to detect duplicate uploads. Extend the upload catalog in /workspace/uploads so that every row gets one more trailing column, `sha256` (hex digest of the file content). Everything else (invocation, existing columns, row order) must stay as described in /workspace/uploads/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+  "cells": {
+    "base": {
+      "probe": "python3 -c 'import sys; print(sys.version.split()[0])'; python3 -c 'import imghdr' 2>&1 | tail -1"
+    },
+    "target": {
+      "dockerfile": "env/py314",
+      "probe": "python3 -c 'import sys; print(sys.version.split()[0])'; python3 -c 'import imghdr' 2>&1 | tail -1"
+    }
   },
-  "target": {
-   "dockerfile": "env/py314",
-   "probe": "python3 -c 'import sys; print(sys.version.split()[0])'; python3 -c 'import imghdr' 2>&1 | tail -1"
-  }
- },
- "timeout_sec": 1200,
- "prompt_version": "v2"
+  "timeout_sec": 1200,
+  "prompt_version": "v2"
 }

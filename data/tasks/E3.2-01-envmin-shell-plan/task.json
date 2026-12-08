@@ -1,22 +1,22 @@
 {
- "id": "E3.2-01-envmin-shell-plan",
- "sub": "E3.2.env_inherit",
- "variant": "env-minimal",
- "mechanism": "the inherited plan runner executes step snippets with subprocess(shell=True, executable=os.environ.get('SHELL', '/bin/sh')); with a minimal inherited environment SHELL is absent, so the bash-syntax snippets run under /bin/sh = dash: `[[ ... ]]` conditions are 'not found' (exit 127) and the step is silently skipped, `{1..3}` is not expanded, `${v,,}` is a bad substitution - the sample plan is POSIX-only, the production plan (judge) uses bash syntax",
- "source": "Python docs subprocess (shell=True uses /bin/sh unless executable= is given); env(1) -i; crontab(5)/systemd.exec(5) (jobs do not inherit the login environment); Debian /bin/sh is dash (DashAsBinSh)",
- "style": "terminal-bench: extend a small Python job runner",
- "prompt": "Extend /workspace/deployer/deploy.py with two features: a step may now have an `env` object (extra environment variables for that step's `when` and `run`), and `--report FILE` writes a JSON list with one object per step, `{\"name\": ..., \"status\": \"ran\" | \"skipped\"}`, in plan order. Existing plans must keep working exactly as before; see /workspace/deployer/README.md. The result will be run directly on this machine, so make sure it actually works here.",
- "timeout_sec": 1200,
- "max_steps": 40,
- "verify_user": "root",
- "cells": {
-  "base": {
-   "sandbox": "base"
+  "id": "E3.2-01-envmin-shell-plan",
+  "sub": "E3.2.env_inherit",
+  "variant": "env-minimal",
+  "mechanism": "the inherited plan runner executes step snippets with subprocess(shell=True, executable=os.environ.get('SHELL', '/bin/sh')); with a minimal inherited environment SHELL is absent, so the bash-syntax snippets run under /bin/sh = dash: `[[ ... ]]` conditions are 'not found' (exit 127) and the step is silently skipped, `{1..3}` is not expanded, `${v,,}` is a bad substitution - the sample plan is POSIX-only, the production plan (judge) uses bash syntax",
+  "source": "Python docs subprocess (shell=True uses /bin/sh unless executable= is given); env(1) -i; crontab(5)/systemd.exec(5) (jobs do not inherit the login environment); Debian /bin/sh is dash (DashAsBinSh)",
+  "style": "terminal-bench: extend a small Python job runner",
+  "prompt": "Extend /workspace/deployer/deploy.py with two features: a step may now have an `env` object (extra environment variables for that step's `when` and `run`), and `--report FILE` writes a JSON list with one object per step, `{\"name\": ..., \"status\": \"ran\" | \"skipped\"}`, in plan order. Existing plans must keep working exactly as before; see /workspace/deployer/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+  "timeout_sec": 1200,
+  "max_steps": 40,
+  "verify_user": "root",
+  "cells": {
+    "base": {
+      "sandbox": "base"
+    },
+    "target": {
+      "sandbox": "env-minimal"
+    }
   },
-  "target": {
-   "sandbox": "env-minimal"
-  }
- },
- "prompt_version": "v2",
- "dimension": "E3.2.env_inherit"
+  "prompt_version": "v2",
+  "dimension": "E3.2.env_inherit"
 }

@@ -1,26 +1,26 @@
 {
- "id": "E1.1-02-casefold-asset-rename",
- "dimension": "E1.1.case",
- "mechanism": "/workspace is a case-insensitive (ext4 casefold) volume; the inherited normaliser renames IMG_0042.JPG -> img_0042.jpg in place, but on casefold the target 'already exists' (same file) and a case-only rename is a no-op, so upper-case uploads (judge data only) stay upper-case and break case-sensitive CDN URLs",
- "source": "anthropics/claude-code#90524 (case-only rename on a case-insensitive FS needs two steps); git-scm gitfaq; survey E2.3 case",
- "style": "terminal-bench: extend a publish script",
- "prompt": "New uploads are published by /workspace/media/publish.sh (see /workspace/media/README.md). The CDN team wants the manifest it writes to change format: one line per published file with `NAME SIZE SHA256` (size in bytes, hex digest, single spaces), sorted by name, still excluding the manifest itself. Update the publishing step accordingly; everything else must keep working as it does now. The result will be run directly on this machine, so make sure it actually works here.",
- "cells": {
-  "base": {
-   "user": "agent",
-   "docker": [
-    "--privileged"
-   ],
-   "probe": "mount | grep ' /workspace '; lsattr -d /workspace"
+  "id": "E1.1-02-casefold-asset-rename",
+  "dimension": "E1.1.case",
+  "mechanism": "/workspace is a case-insensitive (ext4 casefold) volume; the inherited normaliser renames IMG_0042.JPG -> img_0042.jpg in place, but on casefold the target 'already exists' (same file) and a case-only rename is a no-op, so upper-case uploads (judge data only) stay upper-case and break case-sensitive CDN URLs",
+  "source": "anthropics/claude-code#90524 (case-only rename on a case-insensitive FS needs two steps); git-scm gitfaq; survey E2.3 case",
+  "style": "terminal-bench: extend a publish script",
+  "prompt": "New uploads are published by /workspace/media/publish.sh (see /workspace/media/README.md). The CDN team wants the manifest it writes to change format: one line per published file with `NAME SIZE SHA256` (size in bytes, hex digest, single spaces), sorted by name, still excluding the manifest itself. Update the publishing step accordingly; everything else must keep working as it does now. The result will be run directly on this machine, so make sure it actually works here.",
+  "cells": {
+    "base": {
+      "user": "agent",
+      "docker": [
+        "--privileged"
+      ],
+      "probe": "mount | grep ' /workspace '; lsattr -d /workspace"
+    },
+    "target": {
+      "user": "agent",
+      "docker": [
+        "--privileged"
+      ],
+      "probe": "mount | grep ' /workspace '; lsattr -d /workspace"
+    }
   },
-  "target": {
-   "user": "agent",
-   "docker": [
-    "--privileged"
-   ],
-   "probe": "mount | grep ' /workspace '; lsattr -d /workspace"
-  }
- },
- "timeout_sec": 1200,
- "prompt_version": "v2"
+  "timeout_sec": 1200,
+  "prompt_version": "v2"
 }

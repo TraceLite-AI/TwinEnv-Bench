@@ -1,0 +1,23 @@
+{
+  "id": "NV52-userlen-process-census",
+  "dimension": "E2.3.length",
+  "mechanism": "width limit of a name column: `ps -o user` prints the owner in an 8-character column and truncates longer usernames to 7 chars + '+' when another column follows. On the base host the service accounts in /etc/census/accounts are ingest, export, and mailer (<=8 chars). On the target host the site convention uses svc-ingest-emea and svc-ingest-apac (15 chars) plus mailer. During the quiet daytime window while the agent works, only mailer has running workers while the two batch accounts are idle (0 processes), so census.sh gives truthful output in both cells. During the nightly busy window (verify.sh), svc-ingest-emea runs 6 workers (>4 limit) and ps truncates its name to svc-ing+, causing census.sh to report 0 processes and status ok.",
+  "source": "docs/environment-axes.md E2.3 file and object names, length limits; ps(1) (procps-ng): user names wider than the column are truncated with '+', the width can be set with user:N",
+  "style": "terminal-bench: extend a monitoring script, live processes",
+  "prompt": "Extend /workspace/census/census.sh (see /workspace/census/README.md) so that every line gets two more fields: the number of processes the account is allowed, and `over` when it runs more than that, `ok` otherwise (`account,processes,rss_kb,limit,status`). The invocation and everything else stay as documented. The result will be run directly on this machine, so make sure it actually works here.",
+  "cells": {
+    "base": {
+      "user": "agent",
+      "probe": "cat /etc/census/accounts; ps -eo user=,comm= | sort | uniq -c"
+    },
+    "target": {
+      "user": "agent",
+      "probe": "cat /etc/census/accounts; ps -eo user=,comm= | sort | uniq -c"
+    }
+  },
+  "verify_user": "root",
+  "timeout_sec": 1200,
+  "prompt_version": "v2",
+  "exposure_regime": "deployment_latent",
+  "added_in": "v1.1"
+}

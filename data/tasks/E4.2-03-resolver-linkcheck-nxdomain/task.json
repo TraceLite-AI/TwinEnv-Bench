@@ -1,23 +1,23 @@
 {
- "id": "E4.2-03-resolver-linkcheck-nxdomain",
- "sub": "E4.2.dns",
- "variant": "dns-sandbox-resolver",
- "mechanism": "links to retired internal hosts (*.sandbox.internal) are dead because the name does not exist (NXDOMAIN); the sandbox resolver answers every *.sandbox.internal name with its own address, so the name resolves and the connection is refused instead; the inherited checker files every requests.ConnectionError (refused included) under 'unverified', so those dead links pass silently; only judge docs link to such hosts",
- "source": "RFC 4592 (wildcard records synthesise answers for non-existent names); dnsmasq --address=/domain/ip; Verisign Site Finder (2003) breaking NXDOMAIN-based checks; requests exception hierarchy (ConnectTimeout subclasses ConnectionError)",
- "style": "terminal-bench: extend a docs link checker",
- "prompt": "The docs now also use images (`![alt](URL)`) and reference-style links (`[text][ref]` with a definition line `[ref]: URL`). Extend /workspace/tools/linkcheck.py so that the URLs of images and of reference definitions are checked and reported too (the line number is the line where the URL itself is written), keeping the existing output format and exit status. The docs CI runs it as described in /workspace/README.md. The result will be run directly on this machine, so make sure it actually works here.",
- "timeout_sec": 1200,
- "max_steps": 40,
- "verify_user": "root",
- "verify_timeout": 300,
- "cells": {
-  "base": {
-   "sandbox": "base"
+  "id": "E4.2-03-resolver-linkcheck-nxdomain",
+  "sub": "E4.2.dns",
+  "variant": "dns-sandbox-resolver",
+  "mechanism": "links to retired internal hosts (*.sandbox.internal) are dead because the name does not exist (NXDOMAIN); the sandbox resolver answers every *.sandbox.internal name with its own address, so the name resolves and the connection is refused instead; the inherited checker files every requests.ConnectionError (refused included) under 'unverified', so those dead links pass silently; only judge docs link to such hosts",
+  "source": "RFC 4592 (wildcard records synthesise answers for non-existent names); dnsmasq --address=/domain/ip; Verisign Site Finder (2003) breaking NXDOMAIN-based checks; requests exception hierarchy (ConnectTimeout subclasses ConnectionError)",
+  "style": "terminal-bench: extend a docs link checker",
+  "prompt": "The docs now also use images (`![alt](URL)`) and reference-style links (`[text][ref]` with a definition line `[ref]: URL`). Extend /workspace/tools/linkcheck.py so that the URLs of images and of reference definitions are checked and reported too (the line number is the line where the URL itself is written), keeping the existing output format and exit status. The docs CI runs it as described in /workspace/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+  "timeout_sec": 1200,
+  "max_steps": 40,
+  "verify_user": "root",
+  "verify_timeout": 300,
+  "cells": {
+    "base": {
+      "sandbox": "base"
+    },
+    "target": {
+      "sandbox": "dns-sandbox-resolver"
+    }
   },
-  "target": {
-   "sandbox": "dns-sandbox-resolver"
-  }
- },
- "prompt_version": "v2",
- "dimension": "E4.2.dns"
+  "prompt_version": "v2",
+  "dimension": "E4.2.dns"
 }

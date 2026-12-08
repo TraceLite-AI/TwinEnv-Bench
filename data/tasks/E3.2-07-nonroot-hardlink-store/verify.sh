@@ -1,11 +1,11 @@
 #!/bin/bash
-# Tonight's inbox as the scanner station left it, ingested by the job account of this host.
-ACCOUNT=$(cat /etc/job-account)
-OUT=$(mktemp -d /tmp/ingest.XXXXXX); chmod 755 "$OUT"
-cp -r /opt/stage/judge/inbox "$OUT/inbox"; chown -R root:root "$OUT/inbox"; chmod 755 "$OUT/inbox"; chmod 644 "$OUT/inbox"/*
-mkdir "$OUT/store"; chown "$ACCOUNT" "$OUT/store"
-if [ "$ACCOUNT" = root ]; then run=(); else run=(setpriv --reuid="$ACCOUNT" --regid="$ACCOUNT" --init-groups env HOME=/home/"$ACCOUNT"); fi
-( cd /tmp && timeout 300 "${run[@]}" python3 /workspace/store/ingest.py "$OUT/inbox" "$OUT/store" ) > "$OUT/out" 2> "$OUT/err"
+# Tonight on this host: the scanner station moves the day's scans into the inbox, then the job runs as the README says.
+OUT=/srv/scans
+mkdir -p $OUT/store; chown agent $OUT/store
+find $OUT/inbox $OUT/store /var/spool/scanner -mindepth 1 -delete 2>/dev/null; rm -f $OUT/out $OUT/err
+cp /opt/stage/judge/inbox/* /var/spool/scanner/
+/usr/local/sbin/scanner-sync || { echo "FAIL: the scanner station's sync failed"; exit 1; }
+( cd /tmp && timeout 300 setpriv --reuid=agent --regid=agent --init-groups env HOME=/home/agent python3 /workspace/store/ingest.py $OUT/inbox $OUT/store ) > "$OUT/out" 2> "$OUT/err"
 rc=$?
 python3 - "$rc" "$OUT" <<'PY'
 import csv, hashlib, os, sys

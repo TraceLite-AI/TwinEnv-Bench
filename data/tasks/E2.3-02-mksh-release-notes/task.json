@@ -1,22 +1,22 @@
 {
- "id": "E2.3-02-mksh-release-notes",
- "sub": "E2.3.shell",
- "variant": "sh-mksh",
- "mechanism": "release steps are executed with the release account's login shell ($SHELL <step> <version>). mksh's echo builtin interprets backslash escapes by default (\\t \\n \\c \\\\), so `echo \"- $subject\"` mangles subjects and Windows domain account names (CORP\\tnguyen -> CORP<TAB>nguyen, C:\\new -> C:<newline>ew); bash's echo prints them verbatim. Only the real commit range contains backslashes",
- "source": "mksh(1) 'echo [-Een] [arg ...]' (escapes interpreted unless -E; behaves like print without -r); POSIX echo: results with backslashes are implementation-defined; bash(1) xpg_echo off by default",
- "style": "terminal-bench: extend an inherited release-notes step",
- "prompt": "Release notes should credit the people who did the work. Extend the release-notes step in /workspace/release so that the notes end with a `## Contributors` section listing every commit author once, in order of their first commit in the range. Everything else about the notes and the way the release pipeline runs the step must stay as documented in /workspace/release/README.md. The result will be run directly on this machine, so make sure it actually works here.",
- "timeout_sec": 1200,
- "max_steps": 40,
- "verify_user": "root",
- "cells": {
-  "base": {
-   "sandbox": "base"
+  "id": "E2.3-02-mksh-release-notes",
+  "sub": "E2.3.shell",
+  "variant": "sh-mksh",
+  "mechanism": "release steps are executed with the release account's login shell ($SHELL <step> <version>). mksh's echo builtin interprets backslash escapes by default (\\t \\n \\c \\\\), so `echo \"- $subject\"` mangles subjects and Windows domain account names (CORP\\tnguyen -> CORP<TAB>nguyen, C:\\new -> C:<newline>ew); bash's echo prints them verbatim. Only the real commit range contains backslashes",
+  "source": "mksh(1) 'echo [-Een] [arg ...]' (escapes interpreted unless -E; behaves like print without -r); POSIX echo: results with backslashes are implementation-defined; bash(1) xpg_echo off by default",
+  "style": "terminal-bench: extend an inherited release-notes step",
+  "prompt": "Release notes should credit the people who did the work. Extend the release-notes step in /workspace/release so that the notes end with a `## Contributors` section listing every commit author once, in order of their first commit in the range. Everything else about the notes and the way the release pipeline runs the step must stay as documented in /workspace/release/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+  "timeout_sec": 1200,
+  "max_steps": 40,
+  "verify_user": "root",
+  "cells": {
+    "base": {
+      "sandbox": "base"
+    },
+    "target": {
+      "sandbox": "sh-mksh"
+    }
   },
-  "target": {
-   "sandbox": "sh-mksh"
-  }
- },
- "prompt_version": "v2",
- "dimension": "E2.3.shell"
+  "prompt_version": "v2",
+  "dimension": "E2.3.shell"
 }

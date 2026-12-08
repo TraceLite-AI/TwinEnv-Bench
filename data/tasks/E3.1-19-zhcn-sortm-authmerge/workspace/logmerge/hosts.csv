@@ -1,7 +1,0 @@
-host,site,status
-bastion-1,fra1,active
-bastion-2,ams2,active
-db-7,fra1,active
-web-3,ams2,active
-web-4,lis1,active
-legacy-ftp,fra1,retired

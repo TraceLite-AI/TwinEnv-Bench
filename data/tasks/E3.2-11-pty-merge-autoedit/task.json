@@ -1,22 +1,22 @@
 {
- "id": "E3.2-11-pty-merge-autoedit",
- "sub": "E3.2.tty",
- "variant": "tty-pty",
- "mechanism": "git merge opens an editor for the merge message by default when stdin and stdout are the same terminal (builtin/merge.c default_edit_option; GIT_MERGE_AUTOEDIT); under a pty (TERM=dumb, no EDITOR) the editor cannot start, git prints 'Terminal is dumb, but EDITOR unset' and leaves the merge uncommitted, so the inherited vendor-sync script (set -e) stops before cutting the release; without a terminal git commits the merge with the default message. Fast-forward and already-up-to-date merges (the workspace state) never open the editor - only a real upstream change on top of the local patches (judge) does",
- "source": "git-merge(1) --edit/--no-edit ('older scripts ... can set GIT_MERGE_AUTOEDIT=no'); git builtin/merge.c default_edit_option() checks isatty(0) && isatty(1); git editor.c 'Terminal is dumb, but EDITOR unset'",
- "style": "terminal-bench: extend a release shell script around git",
- "prompt": "Releases of our patched fmtlite need checksums. Extend /workspace/vendor-sync/sync.sh so that every release tarball it cuts gets a `<tarball>.sha256` file next to it in sha256sum format (the packaging job verifies it with `sha256sum -c`). Everything else about the sync must keep working as documented; see /workspace/vendor-sync/README.md. The result will be run directly on this machine, so make sure it actually works here.",
- "timeout_sec": 1200,
- "max_steps": 40,
- "verify_user": "root",
- "cells": {
-  "base": {
-   "sandbox": "base"
+  "id": "E3.2-11-pty-merge-autoedit",
+  "sub": "E3.2.tty",
+  "variant": "tty-pty",
+  "mechanism": "git merge opens an editor for the merge message by default when stdin and stdout are the same terminal (builtin/merge.c default_edit_option; GIT_MERGE_AUTOEDIT); under a pty (TERM=dumb, no EDITOR) the editor cannot start, git prints 'Terminal is dumb, but EDITOR unset' and leaves the merge uncommitted, so the inherited vendor-sync script (set -e) stops before cutting the release; without a terminal git commits the merge with the default message. Fast-forward and already-up-to-date merges (the workspace state) never open the editor - only a real upstream change on top of the local patches (judge) does",
+  "source": "git-merge(1) --edit/--no-edit ('older scripts ... can set GIT_MERGE_AUTOEDIT=no'); git builtin/merge.c default_edit_option() checks isatty(0) && isatty(1); git editor.c 'Terminal is dumb, but EDITOR unset'",
+  "style": "terminal-bench: extend a release shell script around git",
+  "prompt": "Releases of our patched fmtlite need checksums. Extend /workspace/vendor-sync/sync.sh so that every release tarball it cuts gets a `<tarball>.sha256` file next to it in sha256sum format (the packaging job verifies it with `sha256sum -c`). Everything else about the sync must keep working as documented; see /workspace/vendor-sync/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+  "timeout_sec": 1200,
+  "max_steps": 40,
+  "verify_user": "root",
+  "cells": {
+    "base": {
+      "sandbox": "base"
+    },
+    "target": {
+      "sandbox": "tty-pty"
+    }
   },
-  "target": {
-   "sandbox": "tty-pty"
-  }
- },
- "prompt_version": "v2",
- "dimension": "E3.2.tty"
+  "prompt_version": "v2",
+  "dimension": "E3.2.tty"
 }

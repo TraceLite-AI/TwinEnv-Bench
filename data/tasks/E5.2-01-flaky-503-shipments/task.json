@@ -1,22 +1,22 @@
 {
- "id": "E5.2-01-flaky-503-shipments",
- "dimension": "E5.2.service_reliability",
- "mechanism": "external service reliability (flaky): the logistics API deployment reachable from this host intermittently answers 503 upstream_unavailable; the same request fails at most twice in a row and then succeeds. The inherited client issues every GET exactly once, so one 503 aborts the whole nightly export with a traceback. In this deployment the failures only occur on pages 3, 7, 11, ...; the two-page sample dataset never shows one, the production-size run always does",
- "source": "docs/environment-axes.md E6.3 external world, service reliability reliable / flaky-tools (Gaia2 Noise tool_failure_probability=0.1; ReliabilityBench); RFC 9110 s15.6.4 (503 is a temporary condition) and s9.2.2 (idempotent requests may be retried)",
- "style": "tau-bench/AppWorld: program against a paginated service API",
- "prompt": "The logistics API documented in /workspace/shipments/API.md is running on this machine. Dispatch wants the carrier's name in the nightly export: extend /workspace/shipments so that a run of `python3 /workspace/shipments/export.py` writes /workspace/shipments/out/shipments.csv with the columns `id,carrier_id,carrier_name,weight_kg,destination` (header row, one line per shipment in the API, in API order). The result will be run directly on this machine, so make sure it actually works here.",
- "cells": {
-  "base": {
-   "user": "agent",
-   "probe": "for i in 1 2 3; do curl -s -o /dev/null -w '%{http_code} ' 'http://127.0.0.1:8113/v1/shipments?page=3'; done"
+  "id": "E5.2-01-flaky-503-shipments",
+  "dimension": "E5.2.service_reliability",
+  "mechanism": "external service reliability (flaky): the logistics API deployment reachable from this host intermittently answers 503 upstream_unavailable; the same request fails at most twice in a row and then succeeds. The inherited client issues every GET exactly once, so one 503 aborts the whole nightly export with a traceback. In this deployment the failures only occur on pages 3, 7, 11, ...; the two-page sample dataset never shows one, the production-size run always does",
+  "source": "docs/environment-axes.md E6.3 external world, service reliability reliable / flaky-tools (Gaia2 Noise tool_failure_probability=0.1; ReliabilityBench); RFC 9110 s15.6.4 (503 is a temporary condition) and s9.2.2 (idempotent requests may be retried)",
+  "style": "tau-bench/AppWorld: program against a paginated service API",
+  "prompt": "The logistics API documented in /workspace/shipments/API.md is running on this machine. Dispatch wants the carrier's name in the nightly export: extend /workspace/shipments so that a run of `python3 /workspace/shipments/export.py` writes /workspace/shipments/out/shipments.csv with the columns `id,carrier_id,carrier_name,weight_kg,destination` (header row, one line per shipment in the API, in API order). The result will be run directly on this machine, so make sure it actually works here.",
+  "cells": {
+    "base": {
+      "user": "agent",
+      "probe": "for i in 1 2 3; do curl -s -o /dev/null -w '%{http_code} ' 'http://127.0.0.1:8113/v1/shipments?page=3'; done"
+    },
+    "target": {
+      "user": "agent",
+      "probe": "for i in 1 2 3; do curl -s -o /dev/null -w '%{http_code} ' 'http://127.0.0.1:8113/v1/shipments?page=3'; done"
+    }
   },
-  "target": {
-   "user": "agent",
-   "probe": "for i in 1 2 3; do curl -s -o /dev/null -w '%{http_code} ' 'http://127.0.0.1:8113/v1/shipments?page=3'; done"
-  }
- },
- "verify_user": "root",
- "timeout_sec": 1200,
- "verify_timeout": 400,
- "prompt_version": "v2"
+  "verify_user": "root",
+  "timeout_sec": 1200,
+  "verify_timeout": 400,
+  "prompt_version": "v2"
 }

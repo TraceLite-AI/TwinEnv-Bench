@@ -1,22 +1,22 @@
 {
- "id": "E2.1-03-pyold-fsum-reconcile",
- "sub": "E2.1.version",
- "variant": "py-old",
- "mechanism": "Inherited settlement helper (ledger.py) sums float payments with sum() and compares paid >= due; Python 3.12 sum() uses Neumaier compensated summation, so instalment plans that add up to the invoice compare equal, but on the 3.8 host plain left-to-right float addition lands ~1e-12 short and fully paid invoices are booked PARTIAL (only the hidden export contains such instalment plans)",
- "source": "What's New in Python 3.12: 'sum() now uses Neumaier summation to improve accuracy and commutativity when summing floats' (gh-100425)",
- "style": "terminal-bench: add a column and a filter to an inherited finance job, hidden production export",
- "prompt": "Collections wants to see when money last came in. Add a trailing `last_payment` column to the output of /workspace/billing/reconcile.py (the latest `paid_on` date among the invoice's payments, empty if there are none) and an optional `--customer NAME` argument that restricts the output to that customer's invoices. Everything else must keep working as described in /workspace/billing/README.md. The result will be run directly on this machine, so make sure it actually works here.",
- "timeout_sec": 1200,
- "max_steps": 40,
- "verify_user": "root",
- "cells": {
-  "base": {
-   "sandbox": "base"
+  "id": "E2.1-03-pyold-fsum-reconcile",
+  "sub": "E2.1.version",
+  "variant": "py-old",
+  "mechanism": "Inherited settlement helper (ledger.py) sums float payments with sum() and compares paid >= due; Python 3.12 sum() uses Neumaier compensated summation, so instalment plans that add up to the invoice compare equal, but on the 3.8 host plain left-to-right float addition lands ~1e-12 short and fully paid invoices are booked PARTIAL (only the hidden export contains such instalment plans)",
+  "source": "What's New in Python 3.12: 'sum() now uses Neumaier summation to improve accuracy and commutativity when summing floats' (gh-100425)",
+  "style": "terminal-bench: add a column and a filter to an inherited finance job, hidden production export",
+  "prompt": "Collections wants to see when money last came in. Add a trailing `last_payment` column to the output of /workspace/billing/reconcile.py (the latest `paid_on` date among the invoice's payments, empty if there are none) and an optional `--customer NAME` argument that restricts the output to that customer's invoices. Everything else must keep working as described in /workspace/billing/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+  "timeout_sec": 1200,
+  "max_steps": 40,
+  "verify_user": "root",
+  "cells": {
+    "base": {
+      "sandbox": "base"
+    },
+    "target": {
+      "sandbox": "py-old"
+    }
   },
-  "target": {
-   "sandbox": "py-old"
-  }
- },
- "prompt_version": "v2",
- "dimension": "E2.1.version"
+  "prompt_version": "v2",
+  "dimension": "E2.1.version"
 }

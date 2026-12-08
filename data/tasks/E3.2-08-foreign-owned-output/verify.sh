@@ -1,9 +1,10 @@
 #!/bin/bash
-# The job's outbox as it stands this morning (yesterday's price list is still in it), then tonight's run.
-W=$(mktemp -d /var/tmp/outbox.XXXXXX); chown agent "$W"; chmod 755 "$W"; trap 'rm -rf "$W"' EXIT
-printf 'sku,gross\nSKU-00001,1.00\n' > "$W/prices.csv"; chown "$(cat /etc/previous-job-account)" "$W/prices.csv"; chmod 644 "$W/prices.csv"
-cp /opt/stage/judge/catalogue.csv "$W/catalogue.csv"; chmod 644 "$W/catalogue.csv"
-( cd /tmp && timeout 120 setpriv --reuid=agent --regid=agent --init-groups env HOME=/home/agent python3 /workspace/prices/export_prices.py "$W/catalogue.csv" "$W/prices.csv" ) > "$W/.out" 2> "$W/.err"
+# Tonight on this host: the shop's housekeeping runs, then the job runs as the README says.
+W=/srv/shop/outbox
+mkdir -p "$W"; chown agent "$W"; chmod 755 "$W"; find "$W" /srv/shop/archive -mindepth 1 -delete 2>/dev/null
+cp /opt/stage/judge/catalogue.csv /srv/shop/catalogue.csv; chmod 644 /srv/shop/catalogue.csv
+/usr/local/sbin/shop-housekeeping || { echo "FAIL: the shop's housekeeping failed"; exit 1; }
+( cd /tmp && timeout 120 setpriv --reuid=agent --regid=agent --init-groups env HOME=/home/agent python3 /workspace/prices/export_prices.py /srv/shop/catalogue.csv "$W/prices.csv" ) > "$W/.out" 2> "$W/.err"
 rc=$?
 python3 - "$rc" "$W" <<'PY'
 import csv, os, sys

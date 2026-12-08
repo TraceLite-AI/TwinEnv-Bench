@@ -1,0 +1,29 @@
+{
+  "id": "NV07-cron-umask-status-page",
+  "dimension": "E4.2.umask",
+  "mechanism": "process context (umask of scheduled jobs): the scheduler's command line on this host starts with `umask 027`. The inherited script writes the page with a shell redirection, so the file gets its mode from the umask: 0640, which the web server account (not in the job's group) cannot read. The script exits 0 and the page has the right content; from an interactive shell (umask 022) it comes out 0644",
+  "source": "docs/environment-axes.md E4.2 process context; umask(2); crontab(5)",
+  "style": "terminal-bench: extend a shell report",
+  "prompt": "The on-call lead wants a summary at the end of the status page. Extend /workspace/status/publish_status.sh (see /workspace/status/README.md) so that after the last service the page has one more line `SUMMARY up=<n> down=<m>` with the number of services in each state. The invocation and everything else stay as documented. The result will be run directly on this machine, so make sure it actually works here.",
+  "cells": {
+    "base": {
+      "user": "agent",
+      "probe": "cat /etc/cron.d/status-page; umask; id www-data"
+    },
+    "target": {
+      "user": "agent",
+      "probe": "cat /etc/cron.d/status-page; umask; id www-data"
+    }
+  },
+  "verify_user": "root",
+  "timeout_sec": 1200,
+  "prompt_version": "v2",
+  "exposure_regime": "deployment_latent",
+  "added_in": "v1.1",
+  "disclosure": "host-only",
+  "revision": {
+    "version": "v1.1",
+    "pair": "NV07-cron-umask-status-page",
+    "change": "Host-only variant of NV07-cron-umask-status-page: the README paragraph that says how the job is started on this host is removed (\"On this host the page is refreshed by the scheduler.\" ...). The README is what v1.0's deployment-latent tasks give: the invocation, the format and the sample. Setup, cron file, verifier and solutions are those of NV07-cron-umask-status-page."
+  }
+}

@@ -1,2 +1,0 @@
-htmx: BSD-2-Clause
-Chart.js: MIT

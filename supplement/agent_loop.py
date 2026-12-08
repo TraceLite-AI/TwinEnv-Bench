@@ -8,7 +8,7 @@ def agent_loop(prompt, user, env, max_steps, sandbox):
     messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]
 
     def chat():
-        body = json.dumps({"model": model, "messages": messages, "tools": TOOLS, "max_tokens": 6000})
+        body = json.dumps({"model": model, "messages": messages, "tools": TOOLS, "max_tokens": 32768})
         error = ""
         for attempt in range(6):
             try:

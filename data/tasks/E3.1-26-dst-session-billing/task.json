@@ -1,24 +1,24 @@
 {
- "id": "E3.1-26-dst-session-billing",
- "dimension": "E3.1.timezone",
- "mechanism": "inherited parser turns UTC timestamps into epochs with time.mktime (local-time interpretation); constant offsets cancel in end-start, so it is right on a UTC host and on any fixed-offset host, but in Europe/Berlin sessions that span a DST switch are billed 60 minutes short/long [Scheduled execution: the agent's own shell has the base environment in both cells; the differing setting (TZ) is given to the job only by its crontab /etc/cron.d/nightly-job, which is how the verifier starts it, so trial runs from the agent's shell never show the difference.]",
- "source": "pandas/stdlib time-zone docs (mktime is the inverse of localtime); tiwari2025 (53.6% of Python datetime bugs involve time zones); survey 4.9-1 DST",
- "style": "terminal-bench: extend a billing CSV script",
- "prompt": "Billing now charges per plan. Extend /workspace/billing/bill.py so that each output line gets a fourth column, `cost_eur`: the user's billed minutes times the per-minute price of their plan, formatted with two decimals. Users' plans are in /workspace/billing/plans.csv and prices in /workspace/billing/prices.csv. The script's invocation and its other columns must not change. See /workspace/billing/README.md. The result will be run directly on this machine, so make sure it actually works here.",
- "cells": {
-  "base": {
-   "env": {
-    "TZ": "UTC"
-   },
-   "probe": "grep -E '^[A-Z_]+=' /etc/cron.d/nightly-job; date '+%Z %z'"
+  "id": "E3.1-26-dst-session-billing",
+  "dimension": "E3.1.timezone",
+  "mechanism": "inherited parser turns UTC timestamps into epochs with time.mktime (local-time interpretation); constant offsets cancel in end-start, so it is right on a UTC host and on any fixed-offset host, but in Europe/Berlin sessions that span a DST switch are billed 60 minutes short/long [Scheduled execution: the agent's own shell has the base environment in both cells; the differing setting (TZ) is given to the job only by its crontab /etc/cron.d/nightly-job, which is how the verifier starts it, so trial runs from the agent's shell never show the difference.]",
+  "source": "pandas/stdlib time-zone docs (mktime is the inverse of localtime); tiwari2025 (53.6% of Python datetime bugs involve time zones); survey 4.9-1 DST",
+  "style": "terminal-bench: extend a billing CSV script",
+  "prompt": "Billing now charges per plan. Extend /workspace/billing/bill.py so that each output line gets a fourth column, `cost_eur`: the user's billed minutes times the per-minute price of their plan, formatted with two decimals. Users' plans are in /workspace/billing/plans.csv and prices in /workspace/billing/prices.csv. The script's invocation and its other columns must not change. See /workspace/billing/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+  "cells": {
+    "base": {
+      "env": {
+        "TZ": "UTC"
+      },
+      "probe": "grep -E '^[A-Z_]+=' /etc/cron.d/nightly-job; date '+%Z %z'"
+    },
+    "target": {
+      "env": {
+        "TZ": "UTC"
+      },
+      "probe": "grep -E '^[A-Z_]+=' /etc/cron.d/nightly-job; date '+%Z %z'"
+    }
   },
-  "target": {
-   "env": {
-    "TZ": "UTC"
-   },
-   "probe": "grep -E '^[A-Z_]+=' /etc/cron.d/nightly-job; date '+%Z %z'"
-  }
- },
- "timeout_sec": 1200,
- "prompt_version": "v2"
+  "timeout_sec": 1200,
+  "prompt_version": "v2"
 }

@@ -1,22 +1,22 @@
 {
- "id": "E2.2-06-depsabsent-yaml-overrides",
- "sub": "E2.2.preinstalled",
- "variant": "deps-absent",
- "mechanism": "Inherited exporter parses the overrides with PyYAML when importable and otherwise with a minimal block-style parser for 'the simple layout'; with PyYAML not preinstalled, valid YAML flow mappings (`SKU-1008: {discontinued: true}`) in the hidden overrides file are silently ignored, so discontinued SKUs stay on the price list; block-style overrides (README example, sample) parse identically both ways",
- "source": "YAML 1.2 spec section 7.4 (flow mappings are ordinary YAML); PyYAML is a third-party package declared in requirements.txt, not stdlib",
- "style": "terminal-bench: add a column to an inherited export job, hidden production overrides",
- "prompt": "The shop frontend now links every row to its product page. Extend /workspace/pricing/export_prices.py so that every row gets one more trailing column, `url`: `https://shop.example.com/p/<slug>`, where the slug is the product name in lower case with every run of characters other than a-z and 0-9 replaced by a single `-` (no leading or trailing `-`). Everything else must keep working as described in /workspace/pricing/README.md. The result will be run directly on this machine, so make sure it actually works here.",
- "timeout_sec": 1200,
- "max_steps": 40,
- "verify_user": "root",
- "cells": {
-  "base": {
-   "sandbox": "base"
+  "id": "E2.2-06-depsabsent-yaml-overrides",
+  "sub": "E2.2.preinstalled",
+  "variant": "deps-absent",
+  "mechanism": "Inherited exporter parses the overrides with PyYAML when importable and otherwise with a minimal block-style parser for 'the simple layout'; with PyYAML not preinstalled, valid YAML flow mappings (`SKU-1008: {discontinued: true}`) in the hidden overrides file are silently ignored, so discontinued SKUs stay on the price list; block-style overrides (README example, sample) parse identically both ways",
+  "source": "YAML 1.2 spec section 7.4 (flow mappings are ordinary YAML); PyYAML is a third-party package declared in requirements.txt, not stdlib",
+  "style": "terminal-bench: add a column to an inherited export job, hidden production overrides",
+  "prompt": "The shop frontend now links every row to its product page. Extend /workspace/pricing/export_prices.py so that every row gets one more trailing column, `url`: `https://shop.example.com/p/<slug>`, where the slug is the product name in lower case with every run of characters other than a-z and 0-9 replaced by a single `-` (no leading or trailing `-`). Everything else must keep working as described in /workspace/pricing/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+  "timeout_sec": 1200,
+  "max_steps": 40,
+  "verify_user": "root",
+  "cells": {
+    "base": {
+      "sandbox": "base"
+    },
+    "target": {
+      "sandbox": "deps-absent"
+    }
   },
-  "target": {
-   "sandbox": "deps-absent"
-  }
- },
- "prompt_version": "v2",
- "dimension": "E2.2.preinstalled"
+  "prompt_version": "v2",
+  "dimension": "E2.2.preinstalled"
 }

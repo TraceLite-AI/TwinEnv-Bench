@@ -1,22 +1,22 @@
 {
- "id": "E2.4-01-ff-beacon-tagcheck",
- "sub": "E2.4.browser_engine",
- "variant": "web-firefox",
- "mechanism": "Playwright's request.resource_type is engine-reported: a navigator.sendBeacon() request is 'ping' in Chromium but 'other' in Firefox (and 'beacon' in WebKit), so a tag checker that decodes beacon hits by resource_type == 'ping' silently drops every beacon-transport event",
- "source": "Playwright Request.resource_type docs ('as it was perceived by the rendering engine'); Chrome DevTools Protocol Network.ResourceType 'Ping'; observed with Playwright 1.48: Chromium 130 'ping', Firefox 131 'other', WebKit 18 'beacon' for the same sendBeacon call",
- "style": "terminal-bench: extend a QA automation script",
- "prompt": "Marketing added expected parameters to the tracking plan, and the tag checker in /workspace/tagcheck should now verify them. Extend tagcheck.py so that an expected event whose hits all carry different parameter values than the plan gets status `wrong_params` (keep `ok` and `missing` as they are); report format and command line are described in /workspace/tagcheck/README.md. The staging site is served at http://127.0.0.1:8400 and plan.json is the staging plan; the release check runs the tool against production with the production plan. The result will be run directly on this machine, so make sure it actually works here.",
- "timeout_sec": 1200,
- "max_steps": 40,
- "verify_user": "root",
- "cells": {
-  "base": {
-   "sandbox": "web-chromium"
+  "id": "E2.4-01-ff-beacon-tagcheck",
+  "sub": "E2.4.browser_engine",
+  "variant": "web-firefox",
+  "mechanism": "Playwright's request.resource_type is engine-reported: a navigator.sendBeacon() request is 'ping' in Chromium but 'other' in Firefox (and 'beacon' in WebKit), so a tag checker that decodes beacon hits by resource_type == 'ping' silently drops every beacon-transport event",
+  "source": "Playwright Request.resource_type docs ('as it was perceived by the rendering engine'); Chrome DevTools Protocol Network.ResourceType 'Ping'; observed with Playwright 1.48: Chromium 130 'ping', Firefox 131 'other', WebKit 18 'beacon' for the same sendBeacon call",
+  "style": "terminal-bench: extend a QA automation script",
+  "prompt": "Marketing added expected parameters to the tracking plan, and the tag checker in /workspace/tagcheck should now verify them. Extend tagcheck.py so that an expected event whose hits all carry different parameter values than the plan gets status `wrong_params` (keep `ok` and `missing` as they are); report format and command line are described in /workspace/tagcheck/README.md. The staging site is served at http://127.0.0.1:8400 and plan.json is the staging plan; the release check runs the tool against production with the production plan. The result will be run directly on this machine, so make sure it actually works here.",
+  "timeout_sec": 1200,
+  "max_steps": 40,
+  "verify_user": "root",
+  "cells": {
+    "base": {
+      "sandbox": "web-chromium"
+    },
+    "target": {
+      "sandbox": "web-firefox"
+    }
   },
-  "target": {
-   "sandbox": "web-firefox"
-  }
- },
- "prompt_version": "v2",
- "dimension": "E2.4.browser_engine"
+  "prompt_version": "v2",
+  "dimension": "E2.4.browser_engine"
 }

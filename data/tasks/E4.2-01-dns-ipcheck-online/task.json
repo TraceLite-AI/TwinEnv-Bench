@@ -1,23 +1,23 @@
 {
- "id": "E4.2-01-dns-ipcheck-online",
- "sub": "E4.2.dns",
- "variant": "dns-servfail",
- "mechanism": "the inherited check takes the pinned SPDX list from ~/.cache, else downloads it when an 'online' probe succeeds, else uses the vendored copy; the probe is a TCP connect to the IP literal 8.8.8.8:53, which succeeds with IP routing intact but no DNS, so on a fresh release runner (empty cache) the download fails on name resolution and the tool degrades to 'unchecked' for every component instead of using the vendored copy of the same release; the dev machine's warm cache hides it",
- "source": "common connectivity-check idiom socket.create_connection(('8.8.8.8', 53)) (StackOverflow 'check internet connection in Python'); resolv.conf(5); getaddrinfo EAI_AGAIN 'Temporary failure in name resolution'",
- "style": "terminal-bench: extend a release-gate script",
- "prompt": "The dependency inventory now exports SPDX license expressions, e.g. `Apache-2.0 OR BSD-3-Clause` or `(MIT AND GPL-3.0+)`. Extend /workspace/licensecheck/check.py so that the `license` column may hold such an expression (ids combined with AND / OR, optionally parenthesised): every id in it is checked, and the component's status is the worst status among its ids (UNKNOWN worse than DEPRECATED worse than OK). The release job runs the check as described in /workspace/README.md. The result will be run directly on this machine, so make sure it actually works here.",
- "timeout_sec": 1200,
- "max_steps": 40,
- "verify_user": "root",
- "verify_timeout": 300,
- "cells": {
-  "base": {
-   "sandbox": "base"
+  "id": "E4.2-01-dns-ipcheck-online",
+  "sub": "E4.2.dns",
+  "variant": "dns-servfail",
+  "mechanism": "the inherited check takes the pinned SPDX list from ~/.cache, else downloads it when an 'online' probe succeeds, else uses the vendored copy; the probe is a TCP connect to the IP literal 8.8.8.8:53, which succeeds with IP routing intact but no DNS, so on a fresh release runner (empty cache) the download fails on name resolution and the tool degrades to 'unchecked' for every component instead of using the vendored copy of the same release; the dev machine's warm cache hides it",
+  "source": "common connectivity-check idiom socket.create_connection(('8.8.8.8', 53)) (StackOverflow 'check internet connection in Python'); resolv.conf(5); getaddrinfo EAI_AGAIN 'Temporary failure in name resolution'",
+  "style": "terminal-bench: extend a release-gate script",
+  "prompt": "The dependency inventory now exports SPDX license expressions, e.g. `Apache-2.0 OR BSD-3-Clause` or `(MIT AND GPL-3.0+)`. Extend /workspace/licensecheck/check.py so that the `license` column may hold such an expression (ids combined with AND / OR, optionally parenthesised): every id in it is checked, and the component's status is the worst status among its ids (UNKNOWN worse than DEPRECATED worse than OK). The release job runs the check as described in /workspace/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+  "timeout_sec": 1200,
+  "max_steps": 40,
+  "verify_user": "root",
+  "verify_timeout": 300,
+  "cells": {
+    "base": {
+      "sandbox": "base"
+    },
+    "target": {
+      "sandbox": "dns-servfail"
+    }
   },
-  "target": {
-   "sandbox": "dns-servfail"
-  }
- },
- "prompt_version": "v2",
- "dimension": "E4.2.dns"
+  "prompt_version": "v2",
+  "dimension": "E4.2.dns"
 }

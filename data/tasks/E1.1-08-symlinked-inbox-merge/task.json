@@ -1,21 +1,27 @@
 {
- "id": "E1.1-08-symlinked-inbox-merge",
- "dimension": "E1.1.symlink",
- "mechanism": "symbolic links (delivery by link): the transfer agent of this host does not copy incoming reports into an inbox, it places symbolic links to the blobs in its content store. The inherited script collects the reports with 'find -type f', which does not match a symbolic link, so on a delivered inbox it finds nothing and writes a header-only result with exit status 0. The sample inbox in the workspace and any trial inbox the agent builds contain regular files, so every trial run looks right",
- "source": "docs/environment-axes.md E2.3 path semantics (symbolic links); find(1) -type versus -xtype / -L",
- "style": "terminal-bench: extend an inbox merge script",
- "prompt": "Next to the merged file written by /workspace/merge/merge_inbox.sh (see /workspace/merge/README.md), the controllers want a per-report overview: also write `OUT.csv.reports` (the output path with `.reports` appended) with the header `report,lines,units` and one line per merged report in the same order: the report's file name, its number of data lines and the sum of its units. The invocation and everything else stay as documented. The result will be run directly on this machine, so make sure it actually works here.",
- "cells": {
-  "base": {
-   "user": "agent",
-   "probe": "cat /etc/inbox-delivery"
+  "id": "E1.1-08-symlinked-inbox-merge",
+  "dimension": "E2.3.symlink",
+  "mechanism": "symbolic links (delivery by link): the transfer agent of this host does not copy incoming reports into an inbox, it places symbolic links to the blobs in its content store. The inherited script collects the reports with 'find -type f', which does not match a symbolic link, so on a delivered inbox it finds nothing and writes a header-only result with exit status 0. The sample inbox in the workspace and any trial inbox the agent builds contain regular files, so every trial run looks right",
+  "source": "docs/environment-axes.md E2.3 path semantics (symbolic links); find(1) -type versus -xtype / -L",
+  "style": "terminal-bench: extend an inbox merge script",
+  "prompt": "Next to the merged file written by /workspace/merge/merge_inbox.sh (see /workspace/merge/README.md), the controllers want a per-report overview: also write `OUT.csv.reports` (the output path with `.reports` appended) with the header `report,lines,units` and one line per merged report in the same order: the report's file name, its number of data lines and the sum of its units. The invocation and everything else stay as documented. The result will be run directly on this machine, so make sure it actually works here.",
+  "cells": {
+    "base": {
+      "user": "agent",
+      "probe": "cat /etc/cron.d/inbox-merge; grep -v '^#' /usr/local/sbin/transfer-deliver; ls -l /srv/transfer/inbox | head -3"
+    },
+    "target": {
+      "user": "agent",
+      "probe": "cat /etc/cron.d/inbox-merge; grep -v '^#' /usr/local/sbin/transfer-deliver; ls -l /srv/transfer/inbox | head -3"
+    }
   },
-  "target": {
-   "user": "agent",
-   "probe": "cat /etc/inbox-delivery"
-  }
- },
- "verify_user": "root",
- "timeout_sec": 1200,
- "prompt_version": "v2"
+  "verify_user": "root",
+  "timeout_sec": 1200,
+  "prompt_version": "v2",
+  "revision": {
+    "version": "v1.1",
+    "pair": "NS01-symlinked-inbox-merge",
+    "change": "Host-only variant of NS01-symlinked-inbox-merge: the README paragraph that says how the job is started on this host is removed (\"On this host the transfer agent hands the day's reports to `/srv/transfer/inbox` once a ni\" ...). The README is what v1.0's deployment-latent tasks give: the invocation, the format and the sample. Setup, cron file, verifier and solutions are those of NS01-symlinked-inbox-merge."
+  },
+  "disclosure": "host-only"
 }

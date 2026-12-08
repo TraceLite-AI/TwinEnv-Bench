@@ -1,0 +1,29 @@
+{
+  "id": "NV13-pty-zero-width-roster",
+  "dimension": "E4.2.tty",
+  "mechanism": "terminal of scheduled jobs (pseudo-terminal instead of none): the scheduler of this host starts the job under script(1) to keep a session record, so the job has a terminal on all three descriptors, but one that nobody sized: its width is 0. The inherited tool asks the terminal for its width and falls back to 100 only when there is no terminal; with width 0 the engineer column gets a negative width, every name is cut away and the rule is empty, exit status 0. From the agent's shell, which has no terminal, the table is right",
+  "source": "docs/environment-axes.md E4.2 process context, tty (no-tty versus pty); script(1); ioctl TIOCGWINSZ",
+  "style": "terminal-bench: extend a reporting CLI",
+  "prompt": "The team leads want to see how the shifts are spread. Extend /workspace/roster/roster_table.py (see /workspace/roster/README.md) with a fourth column `LOAD`, 8 characters wide and right-aligned after `SHIFTS`: the engineer's share of all shifts in the roster as a whole percentage, e.g. `12%`. The engineer column gives up the space. The invocation and everything else stay as documented. The result will be run directly on this machine, so make sure it actually works here.",
+  "cells": {
+    "base": {
+      "user": "agent",
+      "probe": "cat /etc/cron.d/roster-table; tty; stty size 2>&1"
+    },
+    "target": {
+      "user": "agent",
+      "probe": "cat /etc/cron.d/roster-table; tty; stty size 2>&1"
+    }
+  },
+  "verify_user": "root",
+  "timeout_sec": 1200,
+  "prompt_version": "v2",
+  "exposure_regime": "deployment_latent",
+  "added_in": "v1.1",
+  "disclosure": "host-only",
+  "revision": {
+    "version": "v1.1",
+    "pair": "NV13-pty-zero-width-roster",
+    "change": "Host-only variant of NV13-pty-zero-width-roster: the README paragraph that says how the job is started on this host is removed (\"On this host the table is produced every Monday by the scheduler.\" ...). The README is what v1.0's deployment-latent tasks give: the invocation, the format and the sample. Setup, cron file, verifier and solutions are those of NV13-pty-zero-width-roster."
+  }
+}

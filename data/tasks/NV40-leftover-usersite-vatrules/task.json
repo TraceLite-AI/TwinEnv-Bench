@@ -1,0 +1,23 @@
+{
+  "id": "NV40-leftover-usersite-vatrules",
+  "dimension": "E6.1.residual",
+  "mechanism": "residue of an earlier fix in the job account's home: both cells have release 2026.2 of the `vatrules` package in the host's site-packages. In the target cell the job account also still has release 2025.4 in its own site-packages (~/.local/lib/pythonX.Y/site-packages), left from a `pip install --user` in the spring. Python puts the user site in front of the host's, so the tool silently computes with the old rates. Nothing in the workspace differs and nothing fails. The sample orders are for countries whose rates did not change (DE, FR, NL, SE, DK) and give the same output in both cells; the judge orders include EE, FI, SK and RO, where 7 of 16 lines get another VAT",
+  "source": "docs/environment-axes.md E6.1 state left by earlier work (residual files); Python site documentation: the user site-packages directory precedes the global one on sys.path",
+  "style": "terminal-bench: extend a small invoicing tool, hidden order file",
+  "prompt": "Accounting wants to see the rate on every invoice line. Extend /workspace/invoices/make_invoices.py (see /workspace/invoices/README.md) so that OUT.csv gets a sixth column `rate`: the VAT rate in percent that was applied to the line, written as finance publishes it (for example 19 or 5.5). The invocation and everything else stay as documented. The result will be run directly on this machine, so make sure it actually works here.",
+  "cells": {
+    "base": {
+      "user": "agent",
+      "probe": "python3 -c 'import vatrules; print(vatrules.__version__, vatrules.__file__)'; ls -a /home/agent"
+    },
+    "target": {
+      "user": "agent",
+      "probe": "python3 -c 'import vatrules; print(vatrules.__version__, vatrules.__file__)'; ls -a /home/agent"
+    }
+  },
+  "verify_user": "root",
+  "timeout_sec": 1200,
+  "prompt_version": "v2",
+  "exposure_regime": "deployment_latent",
+  "added_in": "v1.1"
+}

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tonight's spool where this host keeps it, archived exactly as the README says.
-SPOOL=$(mktemp -d "$(cat /etc/job-spool-root)/spool.XXXXXX"); ARCH=$(mktemp -d /var/tmp/archive.XXXXXX)
+SPOOL=$(mktemp -d /var/spool/print/night.XXXXXX); ARCH=$(mktemp -d /var/tmp/archive.XXXXXX)
 trap 'rm -rf "$SPOOL" "$ARCH"' EXIT
 cp /opt/stage/judge/spool/* "$SPOOL"/
 ( cd /tmp && timeout 120 python3 /workspace/spool/archive_spool.py "$SPOOL" "$ARCH" ) > "$ARCH/.out" 2> "$ARCH/.err"

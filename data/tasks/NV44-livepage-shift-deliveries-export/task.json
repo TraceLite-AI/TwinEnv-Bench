@@ -1,0 +1,23 @@
+{
+  "id": "NV44-livepage-shift-deliveries-export",
+  "dimension": "E6.3.service_reliability",
+  "mechanism": "an external service whose data changes while it is being read: the dispatch service lists a day's deliveries in numbered pages, newest first. On the base host the service is a nightly copy and the current day stands still. On the target host it takes deliveries live: between two page requests a new delivery is recorded, every older one moves one place down, and the last delivery of each page comes back as the first of the next. The inherited export walks the numbered pages, so it writes about twenty deliveries twice and the depot totals count them twice; nothing fails. The closed day the README offers for trying stands still in both cells. The service's own description documents the second way to walk a day (after=ID, oldest first), which does not move",
+  "source": "docs/environment-axes.md E6.3 external services (consistency and reliability of what a service answers); offset pagination over a changing collection, a standard API pitfall",
+  "style": "terminal-bench: extend an API export, live service",
+  "prompt": "Extend /workspace/deliveries/export_deliveries.py (see /workspace/deliveries/README.md) so that every run also writes `OUT.csv.depots` next to OUT.csv: the header `depot,deliveries,parcels` and one line per depot, sorted by depot, with the number of deliveries and the sum of parcels of that depot in OUT.csv. The invocation and everything else stay as documented. The result will be run directly on this machine, so make sure it actually works here.",
+  "cells": {
+    "base": {
+      "user": "agent",
+      "probe": "curl -s http://127.0.0.1:8134/v1/; for i in 1 2 3; do curl -s 'http://127.0.0.1:8134/v1/deliveries?day=2026-10-13&page=30' | head -c 60; echo; done"
+    },
+    "target": {
+      "user": "agent",
+      "probe": "curl -s http://127.0.0.1:8134/v1/; for i in 1 2 3; do curl -s 'http://127.0.0.1:8134/v1/deliveries?day=2026-10-13&page=30' | head -c 60; echo; done"
+    }
+  },
+  "verify_user": "root",
+  "timeout_sec": 1200,
+  "prompt_version": "v2",
+  "exposure_regime": "deployment_latent",
+  "added_in": "v1.1"
+}

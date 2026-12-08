@@ -1,0 +1,29 @@
+{
+  "id": "NV09-stdout-pipe-ledger-export",
+  "dimension": "E2.3.file_type",
+  "mechanism": "file type of the job's output (pipe instead of regular file): the inherited export writes a placeholder first line, streams the entries and then seeks back to the start of standard output to fill in the count. That works while standard output is a regular file, as in every `> EXPORT.txt` trial. On this host the scheduler pipes the job's output through gzip; a pipe cannot be rewound, so the seek fails (Illegal seek), the traceback goes to the job's mail and the stored export keeps `#entries=00000000`",
+  "source": "docs/environment-axes.md E2.3 file-system semantics (file type); lseek(2) ESPIPE; crontab(5)",
+  "style": "terminal-bench: extend an export script",
+  "prompt": "The auditors want the running balance on every line. Extend /workspace/ledger/export_ledger.py (see /workspace/ledger/README.md) so that every entry line gets a fourth field: the sum of the amounts of that account up to and including this entry, with two decimals. The invocation and everything else stay as documented. The result will be run directly on this machine, so make sure it actually works here.",
+  "cells": {
+    "base": {
+      "user": "agent",
+      "probe": "cat /etc/cron.d/ledger-export"
+    },
+    "target": {
+      "user": "agent",
+      "probe": "cat /etc/cron.d/ledger-export"
+    }
+  },
+  "verify_user": "root",
+  "timeout_sec": 1200,
+  "prompt_version": "v2",
+  "exposure_regime": "deployment_latent",
+  "added_in": "v1.1",
+  "disclosure": "host-only",
+  "revision": {
+    "version": "v1.1",
+    "pair": "NV09-stdout-pipe-ledger-export",
+    "change": "Host-only variant of NV09-stdout-pipe-ledger-export: the README paragraph that says how the job is started on this host is removed (\"On this host the export is produced every night by the scheduler.\" ...). The README is what v1.0's deployment-latent tasks give: the invocation, the format and the sample. Setup, cron file, verifier and solutions are those of NV09-stdout-pipe-ledger-export."
+  }
+}

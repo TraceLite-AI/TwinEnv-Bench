@@ -1,22 +1,22 @@
 {
- "id": "E3.2-02-envmin-tz-metering",
- "sub": "E3.2.env_inherit",
- "variant": "env-minimal",
- "mechanism": "the service environment pins TZ=UTC while the host's own zone (/etc/localtime) is Asia/Tokyo; with a minimal inherited environment TZ is not passed on, so glibc - and Python's datetime.fromtimestamp() - fall back to the system zone and the inherited metering job buckets events into JST days; events between 00:00 and 15:00 UTC land on the same date either way (sample), evening UTC events (judge) are billed on the next day",
- "source": "tzset(3) (TZ unset -> /etc/localtime); Python docs datetime.fromtimestamp (local time if tz is None); crontab(5)/systemd.exec(5) do not pass the login environment (TZ) to jobs",
- "style": "terminal-bench: extend a billing data job",
- "prompt": "Billing wants event counts next to the usage. Extend /workspace/metering/daily_usage.py so the output CSV gets one more trailing column, `events` (the number of events that make up the row), and so events flagged `\"test\": true` are ignored entirely. Everything else about the output must keep working as documented; see /workspace/metering/README.md. The result will be run directly on this machine, so make sure it actually works here.",
- "timeout_sec": 1200,
- "max_steps": 40,
- "verify_user": "root",
- "cells": {
-  "base": {
-   "sandbox": "base"
+  "id": "E3.2-02-envmin-tz-metering",
+  "sub": "E3.2.env_inherit",
+  "variant": "env-minimal",
+  "mechanism": "the service environment pins TZ=UTC while the host's own zone (/etc/localtime) is Asia/Tokyo; with a minimal inherited environment TZ is not passed on, so glibc - and Python's datetime.fromtimestamp() - fall back to the system zone and the inherited metering job buckets events into JST days; events between 00:00 and 15:00 UTC land on the same date either way (sample), evening UTC events (judge) are billed on the next day",
+  "source": "tzset(3) (TZ unset -> /etc/localtime); Python docs datetime.fromtimestamp (local time if tz is None); crontab(5)/systemd.exec(5) do not pass the login environment (TZ) to jobs",
+  "style": "terminal-bench: extend a billing data job",
+  "prompt": "Billing wants event counts next to the usage. Extend /workspace/metering/daily_usage.py so the output CSV gets one more trailing column, `events` (the number of events that make up the row), and so events flagged `\"test\": true` are ignored entirely. Everything else about the output must keep working as documented; see /workspace/metering/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+  "timeout_sec": 1200,
+  "max_steps": 40,
+  "verify_user": "root",
+  "cells": {
+    "base": {
+      "sandbox": "base"
+    },
+    "target": {
+      "sandbox": "env-minimal"
+    }
   },
-  "target": {
-   "sandbox": "env-minimal"
-  }
- },
- "prompt_version": "v2",
- "dimension": "E3.2.env_inherit"
+  "prompt_version": "v2",
+  "dimension": "E3.2.env_inherit"
 }

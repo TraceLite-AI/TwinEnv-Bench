@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify and prepare the bundled TwinEnv-Bench 117-task dataset under ./data."""
+"""Verify and prepare the bundled TwinEnv-Bench 93-task Balanced-3 dataset under ./data."""
 import argparse
 import hashlib
 import json

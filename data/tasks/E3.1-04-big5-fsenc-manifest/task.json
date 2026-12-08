@@ -1,22 +1,22 @@
 {
- "id": "E3.1-04-big5-fsenc-manifest",
- "sub": "E3.1.encoding",
- "variant": "enc-big5",
- "mechanism": "Python 3 decodes file names with the filesystem encoding, which follows the locale (big5 under zh_TW.BIG5, with surrogateescape); os.walk() over a drop whose names are UTF-8 Chinese yields mojibake/lone-surrogate strings, opening the files still works, and json.dump's default ensure_ascii writes the broken names as \\udcxx escapes without any error - only the judge drop has non-ASCII names",
- "source": "Python docs sys.getfilesystemencoding() / PEP 383 (surrogateescape) / PEP 540 (UTF-8 mode only for C/POSIX locale); bpo-19846, bpo-8242 (os.listdir mojibake under non-UTF-8 locales)",
- "style": "terminal-bench: extend a data-delivery script",
- "prompt": "The partner portal now also wants each file's media type. Extend /workspace/manifest/build_manifest.py so every file entry in the manifest gets a `type` field with the MIME type guessed from the file name (`application/octet-stream` when it cannot be guessed). Everything else about the manifest must keep working as documented; see /workspace/manifest/README.md. The result will be run directly on this machine, so make sure it actually works here.",
- "timeout_sec": 1200,
- "max_steps": 40,
- "verify_user": "root",
- "cells": {
-  "base": {
-   "sandbox": "base"
+  "id": "E3.1-04-big5-fsenc-manifest",
+  "sub": "E3.1.encoding",
+  "variant": "enc-big5",
+  "mechanism": "Python 3 decodes file names with the filesystem encoding, which follows the locale (big5 under zh_TW.BIG5, with surrogateescape); os.walk() over a drop whose names are UTF-8 Chinese yields mojibake/lone-surrogate strings, opening the files still works, and json.dump's default ensure_ascii writes the broken names as \\udcxx escapes without any error - only the judge drop has non-ASCII names",
+  "source": "Python docs sys.getfilesystemencoding() / PEP 383 (surrogateescape) / PEP 540 (UTF-8 mode only for C/POSIX locale); bpo-19846, bpo-8242 (os.listdir mojibake under non-UTF-8 locales)",
+  "style": "terminal-bench: extend a data-delivery script",
+  "prompt": "The partner portal now also wants each file's media type. Extend /workspace/manifest/build_manifest.py so every file entry in the manifest gets a `type` field with the MIME type guessed from the file name (`application/octet-stream` when it cannot be guessed). Everything else about the manifest must keep working as documented; see /workspace/manifest/README.md. The result will be run directly on this machine, so make sure it actually works here.",
+  "timeout_sec": 1200,
+  "max_steps": 40,
+  "verify_user": "root",
+  "cells": {
+    "base": {
+      "sandbox": "base"
+    },
+    "target": {
+      "sandbox": "enc-big5"
+    }
   },
-  "target": {
-   "sandbox": "enc-big5"
-  }
- },
- "prompt_version": "v2",
- "dimension": "E3.1.encoding"
+  "prompt_version": "v2",
+  "dimension": "E3.1.encoding"
 }
