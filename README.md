@@ -17,7 +17,7 @@
 [![Tasks](https://img.shields.io/badge/Open--93-93%20Balanced--3%20(186%20Cells)-364FC7?style=flat-square)](TASKS.md)
 [![Regimes](https://img.shields.io/badge/Exposure-37%20Exposed%20%7C%2056%20Latent-0E879C?style=flat-square)](#exposure-regimes-and-sensitivity-checks)
 
-[**Overview**](#overview) · [**Main Leaderboard**](#main-leaderboard-v11-open-93) · [**Exposure & Sensitivity**](#exposure-regimes-and-sensitivity-checks) · [**Causal Recon Ablation**](#all-9-model-causal-reconnaissance-ablation) · [**Controls & Codex CLI**](#mechanistic-controls-and-production-harness-validation) · [**Trajectories (9,423)**](#trajectories-and-data-files) · [**Quick Start**](#quick-start) · [**Task Catalog**](TASKS.md) · [**Protocol**](PROTOCOL.md)
+[**Overview**](#overview) · [**Main Leaderboard**](#main-leaderboard-v11-open-93) · [**Exposure & Sensitivity**](#exposure-regimes-and-sensitivity-checks) · [**Causal Recon Ablation**](#all-9-model-causal-reconnaissance-ablation) · [**Controls & Production Harnesses**](#mechanistic-controls-and-production-harness-validation) · [**Trajectories (9,701)**](#trajectories-and-data-files) · [**Quick Start**](#quick-start) · [**Task Catalog**](TASKS.md) · [**Protocol**](PROTOCOL.md)
 
 </div>
 
@@ -29,9 +29,9 @@ Prevailing benchmarks for software and terminal agents evaluate models almost ex
 
 **TwinEnv-Bench v1.1 (Open-93, Balanced-3)** isolates environment adaptation via a **controlled single-variable counterfactual twin-environment design (`base` vs. `target`)**. All **93 openly released engineering tasks** (**186 paired cells**, strictly balanced at **3 tasks per mechanism** across **31 verified OS shift mechanisms**, **15 canonical dimension groups**, and **5 architectural layers `E1–E5`**; `1,436` SHA-256 verified files) hold user instructions, initial workspaces, and post-termination host-isolated verifiers identical across a standard baseline container (`base`) and a counterfactual sandbox (`target`) shifted along a single verified system property. Every task pair (`93/93`) passes **both** live Docker **Contract I** differential auditing (13-axis OS invariant battery + task-specific probe) and the 6-run three-state **Contract II** solvability contract. A separate **31- or 62-task private holdout** built on the same balanced mechanism taxonomy is planned for v1.2.
 
-> **Core Findings (9 Frontier Models · 9,423 Sanitized Trajectories):**
+> **Core Findings (9 Frontier Models · 9,701 Sanitized Trajectories):**
 > 1. **Greenhouse Collapse**: Near-ceiling baseline competence (**99.0%** Base Pass@1) drops by **38.4–82.8 pp** to **16.5%–59.7%** Target Pass@1 (**42.4%** Cond. / **41.2%** E2E mean) and **26.8%** end-to-end strict 3-run reliability (`Pass^3`).
-> 2. **Production Coding Harness Validation (`Codex CLI 0.172.0` → Base-Model Capability Deficit)**: On identical `gpt-6.1-sol` weights across 34 cleanly executed paired twin tasks (`K = 1`), production `Codex CLI`—with OpenAI's own production system prompt and scaffold—saturates `base` at **100.0%** (`34/34`) yet collapses to **38.2%** Target (`13/34`) and **32.0%** Latent (`8/25`). Because neither everyday engineers nor commercial CLI harnesses prepend multi-point OS/SRE checklists to routine coding prompts, default-prompt fragility is a **genuine foundation-model capability deficit**, not a bare-prompt artifact.
+> 2. **Dual Production Harness Validation (`Codex CLI 0.172.0` & Full-Suite `Terminus-2` → Base-Model Capability Deficit)**: On identical `gpt-6.1-sol` weights via Harbor `0.26.0` (`K = 1`), commercial in-container `Codex CLI` across all **77/93** compatible zero-exception paired tasks drops from **96.1%** Base to **48.1%** Target (**38.5%** Latent, `p = 7.8 × 10⁻¹⁰`; `p = 0.43` vs. bare P0), while host-side `Terminus-2` across all **93/93** tasks with zero infrastructure errors drops from **96.8%** Base to **57.0%** Target (**51.8%** Latent, `p = 7.8 × 10⁻¹⁰`; `p = 0.90` vs. bare P0's `55.6%`). Because neither everyday engineers nor commercial harnesses prepend multi-point OS/SRE checklists to routine coding prompts, default-prompt fragility is an **intrinsic foundation-model capability deficit**.
 > 3. **Reactive vs. Proactive Split & Trajectory Diagnostics**: Silent **Deployment-Latent** shifts (`56` tasks) cut accuracy by **16.0 pts** relative to error-surfacing **Interactive-Exposed** shifts (`37` tasks, `p = 0.0047`; **−20.3 pts** paired within the `16` dual-regime mechanisms, `p = 0.0242`). Controlling for model and task fixed effects, executing `≥ 2` host probes associates with **+46.1 pp** higher latent accuracy (`p = 3.0 × 10⁻¹¹`, remaining **+37.3 pp** under a broadened E1–E5 lexicon, `p = 1.4 × 10⁻¹⁵`), while failed latent runs exit prematurely at baseline command budgets (`−1.7%`, `p = 0.41`).
 > 4. **Diagnostic Pre-Flight Probe & Residual Failures**: Used as a **diagnostic upper-bound probe**, task-agnostic pre-flight reconnaissance prompting across all 9 models (**3,901** runs) causally lifts Latent Pass@1 by **+40.6 pts** (`36.2% → 76.8%`; **73.6%** All-93 mean; Core-6 `Pass^3` **59.1%** latent / **55.1%** all-93), validated against length-matched clean-code placebos (`+2.4`/`+3.0` pts), leave-one-layer-out holdouts retaining **89%/78%** gain (`90%/74%` on zero-overlap subsets), and clean baselines (`98.2%–100.0%`). Even at 100% P2 probing saturation, **44/93** tasks remain below 80% (**16/93** below 50%) and latent residual failure rates still span **8.3%–59.5%** across models.
 
@@ -126,7 +126,7 @@ Appending task-agnostic pre-flight reconnaissance instructions (`P1` concise rem
 
 ## Mechanistic Controls and Production Harness Validation
 
-To rule out prompt-length confounds, checklist hint leakage, baseline over-engineering, and bare-harness artifacts, we release **426 mechanistic control runs** (Track A) plus a **74-cell production `Codex CLI` evaluation** (Track B):
+To rule out prompt-length confounds, checklist hint leakage, baseline over-engineering, and bare-harness artifacts, we release **426 mechanistic control runs** plus **352 production agent-harness Harbor cells** spanning in-container `Codex CLI 0.172.0` (`77/93` compatible zero-exception tasks; `166` archived cells) and full-suite host-side `Terminus-2` (`93/93` tasks, `186` cells, zero errors) on identical `gpt-6.1-sol` weights:
 
 | Control / Harness Condition | Model | P0 Baseline | Control / Harness Result [95% CI] | Full P2 | Probe / Deep% |
 | :--- | :--- | :---: | :---: | :---: | :---: |
@@ -138,25 +138,29 @@ To rule out prompt-length confounds, checklist hint leakage, baseline over-engin
 | *↳ Strictly orthogonal subset (`36` tasks, excl. `9` overlap)* | *DeepSeek V4.1* | *38.9%* | ***77.8%** (`28/36`, **74%** transfer)* | *91.7%* | — |
 | Clean Baseline Container Sanity Check (56 Lat. Base) | GPT-6.1 Sol | 100.0% | P1 **100.0%** / P2 **98.2%** | — | 100% / 100% |
 | Clean Baseline Container Sanity Check (56 Lat. Base) | DeepSeek V4.1 | 100.0% | P1 **100.0%** / P2 **100.0%** | — | 100% / 100% |
-| Production `Codex CLI 0.172.0` via Harbor (`K = 1`, 34 tasks) | GPT-6.1 Sol | 100.0% Base / 50.0% Tgt | **100.0% Base → 38.2% Tgt (32.0% Lat.)** | 98.0% | — |
+| Production `Codex CLI 0.172.0` (`K = 1`, `77/93` in-container) | GPT-6.1 Sol | 98.7% Base / 53.2% Tgt | **96.1% Base → 48.1% Tgt (38.5% Lat.)** | 85.3% | — |
+| Production `Terminus-2` (`K = 1`, `77/93` matched slice) | GPT-6.1 Sol | 98.7% Base / 53.2% Tgt | **96.1% Base → 55.8% Tgt (51.9% Lat.)** | 85.3% | — |
+| Production `Terminus-2` (`K = 1`, **`93/93` full suite, 0 err**) | GPT-6.1 Sol | 98.9% Base / 55.6% Tgt | **96.8% Base → 57.0% Tgt (51.8% Lat.)** | 84.2% | — |
 
 ---
 
 ## Trajectories and Data Files
 
-All **93 Open-93 tasks** (`1,436` SHA-256 verified files) and **9,423 secret-scrubbed trajectories** are openly hosted on Hugging Face (`TraceLite-AI/TwinEnv-Bench`):
+All **93 Open-93 tasks** (`1,436` SHA-256 verified files) and **9,701 secret-scrubbed trajectories** are openly hosted on Hugging Face (`TraceLite-AI/TwinEnv-Bench`):
 
 - **Structured JSONL tables (`data/`)**:
   - `data/tasks.jsonl` — 93 canonical Balanced-3 tasks (`data/tasks.tar.gz` + SHA-256 `data/manifest.json`)
   - `data/main_runs.jsonl` — **5,022** main-benchmark trials (9 models × 93 tasks × 2 cells × 3 repeats; `4,920` executed)
   - `data/ablation_runs.jsonl` — **3,901** causal reconnaissance ablation runs (`P1` / `P2` across all 9 models)
-  - `data/controls_runs.jsonl` — **426** Track A mechanistic control runs (`P_placebo`, `P2_holdout`, `Base P1/P2`)
-  - `data/codex_harness_runs.jsonl` — **74** Track B production `Codex CLI 0.172.0` Harbor trials
+  - `data/controls_runs.jsonl` — **426** mechanistic control runs (`P_placebo`, `P2_holdout`, `Base P1/P2`)
+  - `data/codex_harness_runs.jsonl` — **166** production `Codex CLI 0.172.0` Harbor trials (`83` attempted tasks; `77` zero-exception paired tasks)
+  - `data/terminus2_harness_runs.jsonl` — **186** full-suite host-side `Terminus-2` Harbor trials (`93/93` paired tasks, zero exceptions)
 - **Sanitized Raw Trajectory Archives ([`trajectories/`](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/tree/main/trajectories))**:
   - `main_v10_retained_3354.zip` (`3,354` runs) + `main_v11_new_1668.zip` (`1,668` runs) = **5,022 / 5,022** main traces
   - `ablation_recon_3901.zip` = **3,901 / 3,901** P1/P2 ablation traces
-  - `controls_mechanistic_426.zip` = **426 / 426** Track A control traces
-  - `codex_cli_harness_74.zip` = **74 / 74** Track B Harbor Codex CLI trials
+  - `controls_mechanistic_426.zip` = **426 / 426** mechanistic control traces
+  - `codex_cli_harness_166.zip` = **166 / 166** Harbor `Codex CLI` trials
+  - `terminus2_harness_186.zip` = **186 / 186** Harbor full-suite `Terminus-2` trials
 
 ---
 
@@ -193,8 +197,9 @@ from datasets import load_dataset
 tasks = load_dataset("TraceLite-AI/TwinEnv-Bench", split="test")                       # 93 Balanced-3 tasks
 main_runs = load_dataset("TraceLite-AI/TwinEnv-Bench", "main_runs", split="test")       # 5,022 trials
 ablation = load_dataset("TraceLite-AI/TwinEnv-Bench", "ablation_runs", split="test")    # 3,901 P1/P2 runs
-controls = load_dataset("TraceLite-AI/TwinEnv-Bench", "controls_runs", split="test")    # 426 Track A runs
-codex = load_dataset("TraceLite-AI/TwinEnv-Bench", "codex_harness_runs", split="test")  # 74 Track B trials
+controls = load_dataset("TraceLite-AI/TwinEnv-Bench", "controls_runs", split="test")          # 426 control runs
+codex = load_dataset("TraceLite-AI/TwinEnv-Bench", "codex_harness_runs", split="test")        # 166 Codex CLI trials
+terminus2 = load_dataset("TraceLite-AI/TwinEnv-Bench", "terminus2_harness_runs", split="test")# 186 Terminus-2 trials
 ```
 
 ---
