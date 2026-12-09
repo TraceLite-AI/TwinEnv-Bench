@@ -149,7 +149,7 @@ All **93 Open-93 tasks** (`1,436` SHA-256 verified files) and **9,423 secret-scr
 - **Structured JSONL tables (`data/`)**:
   - `data/tasks.jsonl` — 93 canonical Balanced-3 tasks (`data/tasks.tar.gz` + SHA-256 `data/manifest.json`)
   - `data/main_runs.jsonl` — **5,022** main-benchmark trials (9 models × 93 tasks × 2 cells × 3 repeats; `4,920` executed)
-  - `data/ablation_runs.jsonl` — **3,901** causal reconnaissance ablation runs (`P1` / `P2` across all 9 models, `99.87%` of `3,906` scheduled)
+  - `data/ablation_runs.jsonl` — **3,901** causal reconnaissance ablation runs (`P1` / `P2` across all 9 models)
   - `data/controls_runs.jsonl` — **426** Track A mechanistic control runs (`P_placebo`, `P2_holdout`, `Base P1/P2`)
   - `data/codex_harness_runs.jsonl` — **74** Track B production `Codex CLI 0.172.0` Harbor trials
 - **Sanitized Raw Trajectory Archives ([`trajectories/`](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/tree/main/trajectories))**:
