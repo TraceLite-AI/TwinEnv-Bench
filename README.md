@@ -9,7 +9,7 @@
 ### Beyond Greenhouse Sandboxes: Counterfactual Evaluation of Reactive and Proactive Environment Adaptation in Software Agents
 
 [![Project Page](https://img.shields.io/badge/Website-tracelite.ai%2Ftwinenv--bench-0F172A?style=flat-square)](https://tracelite.ai/twinenv-bench.html)
-[![Paper PDF](https://img.shields.io/badge/Paper-PDF%20(52%20pp.%20EN%20%7C%2023%20pp.%20ZH)-B91C1C?style=flat-square)](https://tracelite.ai/papers/TwinEnv-Bench.pdf)
+[![Paper PDF](https://img.shields.io/badge/Paper-PDF%20(53%20pp.%20EN%20%7C%2024%20pp.%20ZH)-B91C1C?style=flat-square)](https://tracelite.ai/papers/TwinEnv-Bench.pdf)
 [![HF Dataset & Traces](https://img.shields.io/badge/%F0%9F%A4%97%20HF%20Dataset%20%26%20Traces-10%2C799%20Runs-F59E0B?style=flat-square)](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench)
 [![HF Space](https://img.shields.io/badge/%F0%9F%A4%97%20HF%20Space-Interactive%20Leaderboard-F59E0B?style=flat-square)](https://huggingface.co/spaces/TraceLite-AI/TwinEnv-Bench)
 [![GitHub](https://img.shields.io/badge/GitHub-TraceLite--AI%2FTwinEnv--Bench-181717?style=flat-square&logo=github)](https://github.com/TraceLite-AI/TwinEnv-Bench)
@@ -17,7 +17,7 @@
 [![Tasks](https://img.shields.io/badge/v2.0%20Verified-93%20Balanced--3%20(186%20Cells)-364FC7?style=flat-square)](TASKS.md)
 [![Regimes](https://img.shields.io/badge/Exposure-37%20Exposed%20%7C%2056%20Latent-0E879C?style=flat-square)](#exposure-regimes-and-tier-1a-diagnostics)
 
-[**Overview**](#overview) · [**Main Leaderboard**](#main-leaderboard-v20-open-93-verified) · [**Tier 1A Diagnostics**](#exposure-regimes-and-tier-1a-diagnostics) · [**Causal Recon Ablation**](#all-9-model-causal-reconnaissance-ablation) · [**Blind Controls & 3-Family Harnesses**](#mechanistic-controls-command-free generic-checklist-and-3-family-harnesses) · [**Trajectories (10,799)**](#trajectories-and-data-files) · [**Quick Start**](#quick-start) · [**Task Catalog**](TASKS.md) · [**Protocol**](PROTOCOL.md)
+[**Overview**](#overview) · [**Main Leaderboard**](#main-leaderboard-v20-open-93-verified) · [**Tier 1A Diagnostics**](#exposure-regimes-and-tier-1a-diagnostics) · [**Causal Recon Ablation**](#all-9-model-causal-reconnaissance-ablation) · [**Blind Controls & 3-Family Harnesses**](#mechanistic-controls-command-free-generic-checklist-and-3-family-harnesses) · [**Trajectories (10,799)**](#trajectories-and-data-files) · [**Quick Start**](#quick-start) · [**Task Catalog**](TASKS.md) · [**Protocol**](PROTOCOL.md)
 
 </div>
 
@@ -30,7 +30,7 @@ Prevailing benchmarks for software and terminal agents evaluate models almost ex
 **TwinEnv-Bench v2.0 (Open-93 Verified, Balanced-3)** isolates environment adaptation via a **controlled single-variable counterfactual twin-environment design (`base` vs. `target`)**. All **93 Verified engineering tasks** (**186 paired cells**, strictly balanced at **3 tasks per mechanism** across **31 verified OS shift mechanisms**, **15 canonical dimension groups**, and **5 architectural layers `E1–E5`**; `1,307` SHA-256 verified files) pair an identical **explicit-contract prompt**, initial workspace, and post-termination host-isolated verifier across a standard baseline container (`base`) and a counterfactual sandbox (`target`) shifted along a single verified system property. Every task pair (`93/93`) passes **both** live Docker **Contract I** differential auditing (13-axis OS invariant battery + task-specific probe; `83` in-container + `10` boundary-enforced; `86/93` byte-identical `/workspace`) and the 6-run three-state **Contract II** solvability contract. A separate **31- or 62-task private holdout** emphasizing multi-constraint synthesis traps is planned on the same Balanced-3 taxonomy.
 
 > **Core Findings (9 Frontier Models · 10,799 Sanitized Trajectories):**
-> 1. **Greenhouse Collapse & External Scaffold & CLI Amplification**: Near-ceiling baseline competence (**99.0%** Base Pass@1) drops by **31.9–81.0 pp** to **18.3%–66.2%** Target Pass@1 (**48.2%** Cond. / **47.0%** E2E mean) and **31.9%** end-to-end strict 3-run reliability (`Pass^3`), with **zero reverse inversions** across all `827` paired cells (`98.8%` of target failures occur on baseline-solved tasks). Across **1,116 zero-exception Harbor `Terminus-2` runs** spanning three model families (`K = 3` Target, all 93 tasks), `GPT-6.1 Sol` (`97.8% → 64.9%`), `Hy4 Flash` (`95.7% → 36.9%`, **−19.7 pts** below bare P0), and `DeepSeek V4.1` (`98.9% → 18.3%`, **−24.0 pts** below bare P0) all drop sharply—mirrored by commercial in-container `Codex CLI 0.172.0` (`76` matched pairs: `97.4% → 56.6%`, `51.0%` latent)—confirming a **model-level default behavioral deficit** that structured batching scaffolds can amplify.
+> 1. **Greenhouse Collapse & External Scaffold & CLI Amplification**: Under our canonical primary metric (**End-to-End Target Pass@1**, `P0`, refusals = 0; 1:1 aligned with Harbor), near-ceiling baseline competence (**97.2%** E2E / **99.0%** Cond. Base Pass@1) drops by **29.0–81.0 pp** to **18.3%–64.5%** (**47.0%** E2E mean, led by `Qwen 3.8 Max` `64.5%`; **48.2%** Cond., `Opus` `66.2%`), while highlighted reliability secondary **End-to-End `Pass^3`** falls to **31.9%** (`GPT-6.1 Sol` leading at **53.8%**), with **zero reverse inversions** across all `827` paired cells (`98.8%` of target failures occur on baseline-solved tasks). Across **1,116 zero-exception Harbor `Terminus-2` runs** spanning three model families (`K = 3` Target, all 93 tasks), `GPT-6.1 Sol` (`97.8% → 64.9%`), `Hy4 Flash` (`95.7% → 36.9%`, **−19.7 pts** below bare P0), and `DeepSeek V4.1` (`98.9% → 18.3%`, **−24.0 pts** below bare P0) all drop sharply—mirrored by commercial in-container `Codex CLI 0.172.0` (`76` matched pairs: `97.4% → 56.6%`, `51.0%` latent)—confirming a **model-level default behavioral deficit** that structured batching scaffolds can amplify.
 > 2. **Explicit-Contract Regime Split & Cross-Layer Specialization**: Even with explicit acceptance contracts, `7` of `9` models score lower on the `56` sample-silent **Deployment-Latent** shifts than on the `37` **Interactive-Exposed** shifts (`51.7% → 45.9%` Cond. / `51.0% → 44.3%` E2E), led by sharp drops on `Kimi K3.1 Pro` (`−19.0` pts), `GLM-5.3 Flash` (`−16.2` pts), and Exposed leader `GPT-6.1 Sol` (`−10.4` pts, dropping from `#1` Exposed to `#4` Latent). Four model families post separate layer peaks (`Gemini` E1 `81.5%`, `GPT-6.1` E2 `68.1%`, `Opus` E3 `81.1%`, `Qwen` E4 `68.1%` / E5 `77.8%`), yielding a hindsight Oracle Union of **95.7%** majority / **97.8%** any-trial and leaving only **2** universally unsolved tasks (`E2.2-03` & `V2-11`).
 > 3. **Calibrated Tier 1A Diagnostics & Stdout Action Gaps**: Under our calibrated cross-layer **Tier 1A** classifier (`N = 120` stratified random audit: `60/60` TP, `59/60` TN; `89%–94%` E1–E5 balance), omitting host inspection (`8.0%`, `n = 118`) collapses Latent Pass@1 to **1.7%** (`2/118`), while `≥ 2` probes associate under two-way Model+Task FE with **+48.6 ± 5.2 pp** (`p = 5.0 × 10⁻¹³`). Yet `42.9%` of deeply probed latent runs still fail, failing runs exit prematurely at baseline effort (`−1.5%`, `p = 0.520` vs. `+38.1%` on passing runs), and auditing `277` aligned tool-stdout transcripts shows **57.0%** overall (**49.2%** latent, `73.3%` exposed) fail despite the active constraint appearing verbatim in stdout.
 > 4. **Diagnostic Prompting, 3-Family Command-Free Generic `P2_blind`, & Post-Saturation Capability Deficits**: Across all 9 models (`3,901` runs), pre-flight prompting lifts Latent Pass@1 by **+25.4/+29.6 pts** Cond. (`45.9% → 71.3% → 75.5%`; `44.3% → 70.0% → 74.0%` E2E) and doubles Core-6 strict latent `Pass^3` (`28.3% → 58.0%`, `×2.05`). Critically, our **command- and taxonomy-free generic deployment protocol (`P2_blind`, `1,113` chars, zero commands/paths/taxonomy terms, `168` runs across 3 families)** rules out specific OS command-name leakage—lifting `GPT-6.1 Sol` `+30.4` pts to **87.5%** (matching P2's `88.1%`), `DeepSeek V4.1` `+38.1` pts to **83.9%** (`94%` of P2's gain), and `Hy4 Flash` `+14.9` pts to **69.6%**, while clean-code placebos (`+0.0`/`+9.5` pts) are non-significant. Yet even at `100.0%` probing, All-93 P2 mean reaches only **71.9%** E2E (**48/93** tasks `<80%`, **17/93** `<50%`), and latent residual failure spans **6.1%–65.5%** Cond. (**11.9%–65.5%** E2E).
@@ -45,22 +45,24 @@ Prevailing benchmarks for software and terminal agents evaluate models almost ex
 
 ## Main Leaderboard (v2.0 Open-93 Verified)
 
-Evaluated across all **93 Verified counterfactual tasks** (`186` paired cells, `K = 3` independent repeats per cell, **5,022 scheduled trials** / `4,928` non-refusal executed trajectories). `Target@1` reports task-clustered bootstrap 95% CIs (`B = 5,000`); `Pass@3` and `Pass^3` require all `R = 3` executed repeats (`*`Claude Opus 5.5 conditional reliability covers its `n = 70` zero-refusal tasks [`30` exposed, `40` latent]; 8 of 9 models incur zero target refusals):
+- **Official Canonical Primary Metric**: **End-to-End Target Pass@1** (`P0`, all **93 Verified tasks**, `K = 3` fresh-container repeats per cell, upstream refusals scored as `0` — 1:1 aligned with Harbor `mean reward` and ungameable by refusing hard prompts).
+- **Highlighted Reliability Secondary Metric**: **End-to-End Target `Pass^3`** (strict 3-of-3 task reliability across all 93 tasks, directly governing the two-node Cost–Reliability Pareto frontier).
+- Evaluated across `186` paired cells (**5,022 scheduled trials** / `4,928` executed trajectories). `Target@1` reports task-clustered bootstrap 95% CIs (`B = 5,000`); all main rows use strict E2E accounting (8 of 9 models incur zero target refusals; execution-conditional means and Claude Opus 5.5's conditional row appear in the footer, where `*` covers its `n = 70` zero-refusal tasks):
 
-| Model | `Base@1` | `Target@1` (95% CI) | `Δ_shift` | `Exposed` (37) | `Latent` (56) | `Pass@3` | `Pass^3` (R=3) | `T1A Probe%` | `Cost/run` |
+| Model | `Base@1` (E2E) | **`Target@1` (Primary, E2E)** [95% CI] | `Δ_shift` | `Exposed` (37) | `Latent` (56) | `Pass@3` | **`Pass^3` (E2E)** | `T1A Probe%` | `Cost/run` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Claude Opus 5.5** | 100.0% | **66.2%** [57.1, 75.0] | -33.8 | 67.0% | 65.7% | 80.0%* | **55.7%*** | 100.0% | $0.067 |
-| **Qwen 3.8 Max** | 96.4% | 64.5% [57.0, 72.0] | -31.9 | 66.7% | 63.1% | 83.9% | 41.9% | 100.0% | $0.248 |
-| **Gemini 4 Argon** | 100.0% | 62.4% [54.1, 70.6] | -37.6 | 61.3% | 63.1% | 76.3% | 49.5% | 88.7% | $0.147 |
-| **GPT-6.1 Sol** | 98.9% | 61.3% [52.0, 70.6] | -37.6 | 67.6% | 57.1% | 69.9% | 53.8% | 98.2% | $0.029 |
-| **Hy4 Flash** | 99.6% | 56.6% [48.0, 64.9] | -43.0 | 59.5% | 54.8% | 71.0% | 40.9% | 98.2% | $0.002 |
-| **DeepSeek V4.1 Flash** | 99.3% | 42.3% [34.8, 50.2] | -57.0 | 36.9% | 45.8% | 64.5% | 19.4% | 91.1% | $0.005 |
-| **GLM-5.3 Flash** | 98.9% | 34.4% [26.2, 43.0] | -64.5 | 44.1% | 28.0% | 48.4% | 20.4% | 88.1% | $0.007 |
-| **Grok 4.7** | 98.9% | 28.0% [21.1, 35.1] | -70.9 | 32.4% | 25.0% | 46.2% | 10.8% | 79.2% | $0.096 |
+| **Qwen 3.8 Max** | 96.1% | **64.5%** [57.0, 71.7] | -31.5 | 66.7% | **63.1%** | **83.9%** | 41.9% | **100.0%** | $0.248 |
+| **Gemini 4 Argon** | **100.0%** | 62.4% [53.8, 71.0] | -37.6 | 61.3% | **63.1%** | 76.3% | 49.5% | 88.7% | $0.147 |
+| **GPT-6.1 Sol** | 98.9% | 61.3% [52.0, 70.6] | -37.6 | **67.6%** | 57.1% | 69.9% | **53.8%** | 98.2% | $0.029 |
+| **Hy4 Flash** | 99.6% | 56.6% [48.0, 64.9] | -43.0 | 59.5% | 54.8% | 71.0% | 40.9% | 98.2% | **$0.002** |
+| **Claude Opus 5.5** | 83.9% | 54.8% [45.9, 63.4] | **-29.0** | 60.4% | 51.2% | 67.7% | 41.9% | **100.0%** | $0.067 |
+| **DeepSeek V4.1 Flash** | 99.3% | 42.3% [34.8, 49.8] | -57.0 | 36.9% | 45.8% | 64.5% | 19.4% | 91.1% | $0.005 |
+| **GLM-5.3 Flash** | 98.9% | 34.4% [26.2, 42.6] | -64.5 | 44.1% | 28.0% | 48.4% | 20.4% | 88.1% | $0.007 |
+| **Grok 4.7** | 98.9% | 28.0% [21.1, 35.1] | -71.0 | 32.4% | 25.0% | 46.2% | 10.8% | 79.2% | $0.096 |
 | **Kimi K3.1 Pro** | 99.3% | 18.3% [12.2, 24.7] | -81.0 | 29.7% | 10.7% | 31.2% | 8.6% | 86.3% | $0.094 |
-| **9-Model Mean (Cond.)** | **99.0%** | **48.2%** | **−50.8** | **51.7%** | **45.9%** | **63.5%** | **33.4%** | **92.2%** | **$0.077** |
-| **9-Model Mean (E2E)** | **97.2%** | **47.0%** | **−50.3** | **51.0%** | **44.3%** | **62.1%** | **31.9%** | — | — |
-| *Claude Opus 5.5 (End-to-End)* | *83.9%* | *54.8% [45.9, 63.4]* | *−29.0* | *60.4%* | *51.2%* | *67.7%* | *41.9%* | — | *$0.067* |
+| **9-Model Mean (E2E, Primary)** | **97.2%** | **47.0%** | **−50.3** | **51.0%** | **44.3%** | **62.1%** | **31.9%** | **92.2%** | **$0.077** |
+| **9-Model Mean (Cond.)** | **99.0%** | **48.2%** | **−50.8** | **51.7%** | **45.9%** | **63.5%** | **33.4%** | — | — |
+| *Claude Opus 5.5 (Cond., non-refusal)* | *100.0%* | *66.2% [56.8, 74.9]* | *−33.8* | *67.0%* | *65.7%* | *80.0%\** | *55.7%\** | *100.0%* | *$0.067* |
 
 <p align="center">
   <a href="assets/cost_pareto.png">
@@ -134,16 +136,16 @@ To rule out prompt-length compliance, P2 command/taxonomy syllabus leakage, base
 | :--- | :--- | :---: | :---: | :---: | :---: |
 | Clean-Code Placebo (`P_placebo`, 1,110c, 56 Lat.) | GPT-6.1 Sol | 57.1% | **57.1%** [44.1, 69.2] | +0.0 [−6.5, +6.0] | 88.1% |
 | Clean-Code Placebo (`P_placebo`, 1,110c, 56 Lat.) | DeepSeek V4.1 | 45.8% | **55.4%** [42.4, 67.6] | +9.5 [−0.6, +19.6] | 86.3% |
-| **Command-Free Generic Generic Checklist (`P2_blind`, 1,113c, 56 Lat.)** | **GPT-6.1 Sol** | 57.1% | **87.5%** [76.4, 93.8] | **+30.4 [+18.4, +42.3]** | 88.1% |
-| **Command-Free Generic Generic Checklist (`P2_blind`, 1,113c, 56 Lat.)** | **DeepSeek V4.1** | 45.8% | **83.9%** [72.2, 91.3] | **+38.1 [+29.1, +47.6]** | 86.3% |
-| **Command-Free Generic Generic Checklist (`P2_blind`, 1,113c, 56 Lat.)** | **Hy4 Flash** | 54.8% | **69.6%** [56.7, 80.1] | **+14.9 [+3.6, +26.2]** | 75.0% |
+| **Command-Free Generic Checklist (`P2_blind`, 1,113c, 56 Lat.)** | **GPT-6.1 Sol** | 57.1% | **87.5%** [76.4, 93.8] | **+30.4 [+18.4, +42.3]** | 88.1% |
+| **Command-Free Generic Checklist (`P2_blind`, 1,113c, 56 Lat.)** | **DeepSeek V4.1** | 45.8% | **83.9%** [72.2, 91.3] | **+38.1 [+29.1, +47.6]** | 86.3% |
+| **Command-Free Generic Checklist (`P2_blind`, 1,113c, 56 Lat.)** | **Hy4 Flash** | 54.8% | **69.6%** [56.7, 80.1] | **+14.9 [+3.6, +26.2]** | 75.0% |
 | Leave-One-Layer-Out (all 45 E3+E4 / 36 strictly orth.) | GPT-6.1 Sol | 61.5% | **82.2%** / 83.3% | 93% / 100% transfer | 83.7% |
 | Leave-One-Layer-Out (all 45 E3+E4 / 36 strictly orth.) | DeepSeek V4.1 | 42.2% | **84.4%** / 86.1% | 90% / 90% transfer | 88.9% |
 | Base Non-Regression (56 Lat. Base cells) | GPT / DeepSeek | 100.0% | P1 **100.0%** / **100.0%** | P2 **98.2%** / **100.0%** | — |
 | Production `Codex CLI 0.172.0` (`K = 1`, `76` zero-exc. pairs) | GPT-6.1 Sol | 98.7% B / 59.6% T | **97.4% Base → 56.6% Tgt** (`68.0%` E / `51.0%` L) | −3.1 [−12.3, +5.7] | 83.5% |
-| Production `Terminus-2` (`K = 3` Tgt, `93/93`, **0 exc.**) | GPT-6.1 Sol | 98.9% B / 61.3% T | **97.8% Base → 64.9% Tgt** (`57.0%` Pass^3) | +3.6 [−2.9, +9.7] | 83.5% |
-| Production `Terminus-2` (`K = 3` Tgt, `93/93`, **0 exc.**) | Hy4 Flash | 99.6% B / 56.6% T | **95.7% Base → 36.9% Tgt** (`22.6%` Pass^3) | **−19.7 [−29.4, −9.7]** | 73.8% |
-| Production `Terminus-2` (`K = 3` Tgt, `93/93`, **0 exc.**) | DeepSeek V4.1 | 99.3% B / 42.3% T | **98.9% Base → 18.3% Tgt** (`15.1%` Pass^3) | **−24.0 [−33.3, −14.3]** | 86.4% |
+| External Scaffold `Terminus-2` (`K = 3` Tgt, `93/93`, **0 exc.**) | GPT-6.1 Sol | 98.9% B / 61.3% T | **97.8% Base → 64.9% Tgt** (`57.0%` Pass^3) | +3.6 [−2.9, +9.7] | 83.5% |
+| External Scaffold `Terminus-2` (`K = 3` Tgt, `93/93`, **0 exc.**) | Hy4 Flash | 99.6% B / 56.6% T | **95.7% Base → 36.9% Tgt** (`22.6%` Pass^3) | **−19.7 [−29.4, −9.7]** | 73.8% |
+| External Scaffold `Terminus-2` (`K = 3` Tgt, `93/93`, **0 exc.**) | DeepSeek V4.1 | 99.3% B / 42.3% T | **98.9% Base → 18.3% Tgt** (`15.1%` Pass^3) | **−24.0 [−33.3, −14.3]** | 86.4% |
 
 ---
 
@@ -170,7 +172,15 @@ All **93 Open-93 Verified tasks** (`1,307` SHA-256 verified files) and **10,799 
 
 ## Quick Start
 
-### 1. Standalone TwinEnv-Bench Runner
+### 1. Zero-Build Harbor Run (Recommended — Prebuilt Public GHCR Images)
+All 7 TwinEnv-Bench base and sidecar sandbox images are published publicly on GitHub Container Registry (`ghcr.io/tracelite-ai/twinenv-v2:{base,tlsbx-py3.12,tlsbx-py3.8,tlsbx-py3.14,web-py3.12,mitm,supp}-v2.0`), so `harbor run` works out of the box with **zero local base-image build**:
+```bash
+# Run directly from Harbor Hub (93 Verified tasks × 2 cells = 186 Harbor tasks; no repo clone needed)
+harbor run --dataset tracelite-ai/twinenv-bench@v2.0 --agent oracle -n 8
+harbor run --dataset tracelite-ai/twinenv-bench@v2.0 --agent terminus-2 --model openai/gpt-6.1-sol -n 4
+```
+
+### 2. Standalone TwinEnv-Bench Runner
 ```bash
 git clone https://github.com/TraceLite-AI/TwinEnv-Bench.git
 cd TwinEnv-Bench
@@ -178,20 +188,15 @@ cd TwinEnv-Bench
 # Verify SHA-256 digests and exact octal modes for all 93 Verified tasks (1,307 files)
 python3 fetch_tasks.py
 
-# Build the base sandbox images and verify the mechanical contract (no API key needed)
-bash build_images.sh
+# Pull all 7 prebuilt public GHCR images (fast; or run `bash build_images.sh` to build from source)
+bash pull_images.sh
+
+# Verify the mechanical solvability contract locally (no API key needed)
 python3 run.py --task V2-13-limit-cgroup-pids-pool --mode ref
 python3 run.py --task V2-13-limit-cgroup-pids-pool --mode naive
 
-# Evaluate an agent across paired base & target cells (3 repeats)
+# Evaluate an agent across paired base & target cells (3 repeats; Primary metric = E2E Target Pass@1)
 python3 run.py --all --cells base,target --mode agent --model gpt-6.1-sol --repeats 3 --jobs 4
-```
-
-### 2. Harbor Framework (`harbor run`)
-```bash
-# Run directly from Harbor Hub (93 Verified tasks × 2 cells = 186 Harbor tasks)
-harbor run --dataset tracelite-ai/twinenv-bench@v2.0 --agent oracle -n 8
-harbor run --dataset tracelite-ai/twinenv-bench@v2.0 --agent terminus-2 --model openai/gpt-6.1-sol -n 4
 ```
 
 ### 3. Loading Structured Tables via Hugging Face `datasets`
