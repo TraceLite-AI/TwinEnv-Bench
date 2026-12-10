@@ -16,7 +16,7 @@ permissions:
   packages: write
 
 env:
-  IMAGE_REPO: ghcr.io/tracelite-ai/twinenv-bench
+  IMAGE_REPO: ghcr.io/tracelite-ai/twinenv-v2
   SOURCE_URL: https://github.com/TraceLite-AI/TwinEnv-Bench
   DESC: "Prebuilt base and sidecar sandbox images for TwinEnv-Bench v2.0 (Open-93 Verified)"
 
@@ -36,14 +36,18 @@ jobs:
             TAG="${GITHUB_REF_NAME}"
           fi
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
-          echo "Using release tag: ${TAG}"
+
+      - name: Install crane for clean OCI pushes
+        run: |
+          VERSION=$(curl -fsSL https://api.github.com/repos/google/go-containerregistry/releases/latest | jq -r .tag_name)
+          curl -fsSL "https://github.com/google/go-containerregistry/releases/download/${VERSION}/go-containerregistry_Linux_x86_64.tar.gz" | tar -xz -C /usr/local/bin crane
+          crane version
 
       - name: Log in to GitHub Container Registry
-        uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "${GHCR_TOKEN}" | crane auth login ghcr.io -u "${{ github.actor }}" --password-stdin
 
       - name: Build and push all 7 TwinEnv-Bench base & sidecar images
         run: |
@@ -56,67 +60,45 @@ jobs:
             --label "org.opencontainers.image.licenses=MIT"
           )
 
+          push_img() {
+            local local_ref="$1"
+            local primary_tag="$2"
+            local alias_tag="$3"
+            local tar_path="/tmp/img.tar"
+            rm -f "${tar_path}"
+            docker save "${local_ref}" -o "${tar_path}"
+            crane push "${tar_path}" "${IMAGE_REPO}:${primary_tag}"
+            crane tag "${IMAGE_REPO}:${primary_tag}" "${alias_tag}"
+            rm -f "${tar_path}"
+          }
+
           echo "=== 1/7: envbench-base:1 -> ${IMAGE_REPO}:base-${TAG} ==="
-          docker build "${LABELS[@]}" \
-            -t envbench-base:1 \
-            -t "${IMAGE_REPO}:base-${TAG}" \
-            -t "${IMAGE_REPO}:base" \
-            runtime/old/image
-          docker push "${IMAGE_REPO}:base-${TAG}"
-          docker push "${IMAGE_REPO}:base"
+          docker build "${LABELS[@]}" --provenance=false --sbom=false -t envbench-base:1 runtime/old/image
+          push_img envbench-base:1 "base-${TAG}" "base"
 
           echo "=== 2/7: tlsbx:py3.12 -> ${IMAGE_REPO}:tlsbx-py3.12-${TAG} ==="
-          docker build "${LABELS[@]}" --build-arg PY=3.12 \
-            -t tlsbx:py3.12 \
-            -t "${IMAGE_REPO}:tlsbx-py3.12-${TAG}" \
-            -t "${IMAGE_REPO}:tlsbx-py3.12" \
-            runtime/new/sandbox
-          docker push "${IMAGE_REPO}:tlsbx-py3.12-${TAG}"
-          docker push "${IMAGE_REPO}:tlsbx-py3.12"
+          docker build "${LABELS[@]}" --provenance=false --sbom=false --build-arg PY=3.12 -t tlsbx:py3.12 runtime/new/sandbox
+          push_img tlsbx:py3.12 "tlsbx-py3.12-${TAG}" "tlsbx-py3.12"
 
           echo "=== 3/7: tlsbx:py3.8 -> ${IMAGE_REPO}:tlsbx-py3.8-${TAG} ==="
-          docker build "${LABELS[@]}" --build-arg PY=3.8 \
-            -t tlsbx:py3.8 \
-            -t "${IMAGE_REPO}:tlsbx-py3.8-${TAG}" \
-            -t "${IMAGE_REPO}:tlsbx-py3.8" \
-            runtime/new/sandbox
-          docker push "${IMAGE_REPO}:tlsbx-py3.8-${TAG}"
-          docker push "${IMAGE_REPO}:tlsbx-py3.8"
+          docker build "${LABELS[@]}" --provenance=false --sbom=false --build-arg PY=3.8 -t tlsbx:py3.8 runtime/new/sandbox
+          push_img tlsbx:py3.8 "tlsbx-py3.8-${TAG}" "tlsbx-py3.8"
 
           echo "=== 4/7: tlsbx:py3.14 -> ${IMAGE_REPO}:tlsbx-py3.14-${TAG} ==="
-          docker build "${LABELS[@]}" --build-arg PY=3.14 \
-            -t tlsbx:py3.14 \
-            -t "${IMAGE_REPO}:tlsbx-py3.14-${TAG}" \
-            -t "${IMAGE_REPO}:tlsbx-py3.14" \
-            runtime/new/sandbox
-          docker push "${IMAGE_REPO}:tlsbx-py3.14-${TAG}"
-          docker push "${IMAGE_REPO}:tlsbx-py3.14"
+          docker build "${LABELS[@]}" --provenance=false --sbom=false --build-arg PY=3.14 -t tlsbx:py3.14 runtime/new/sandbox
+          push_img tlsbx:py3.14 "tlsbx-py3.14-${TAG}" "tlsbx-py3.14"
 
           echo "=== 5/7: tlsbx-web:py3.12 -> ${IMAGE_REPO}:web-py3.12-${TAG} ==="
-          docker build "${LABELS[@]}" -f runtime/new/sandbox/Dockerfile.web \
-            -t tlsbx-web:py3.12 \
-            -t "${IMAGE_REPO}:web-py3.12-${TAG}" \
-            -t "${IMAGE_REPO}:web-py3.12" \
-            runtime/new/sandbox
-          docker push "${IMAGE_REPO}:web-py3.12-${TAG}"
-          docker push "${IMAGE_REPO}:web-py3.12"
+          docker build "${LABELS[@]}" --provenance=false --sbom=false -f runtime/new/sandbox/Dockerfile.web -t tlsbx-web:py3.12 runtime/new/sandbox
+          push_img tlsbx-web:py3.12 "web-py3.12-${TAG}" "web-py3.12"
 
           echo "=== 6/7: tlsbx-mitm:1 -> ${IMAGE_REPO}:mitm-${TAG} ==="
-          docker build "${LABELS[@]}" -f runtime/new/sandbox/Dockerfile.mitm \
-            -t tlsbx-mitm:1 \
-            -t "${IMAGE_REPO}:mitm-${TAG}" \
-            -t "${IMAGE_REPO}:mitm" \
-            runtime/new/sandbox
-          docker push "${IMAGE_REPO}:mitm-${TAG}"
-          docker push "${IMAGE_REPO}:mitm"
+          docker build "${LABELS[@]}" --provenance=false --sbom=false -f runtime/new/sandbox/Dockerfile.mitm -t tlsbx-mitm:1 runtime/new/sandbox
+          push_img tlsbx-mitm:1 "mitm-${TAG}" "mitm"
 
           echo "=== 7/7: aea-supp-workspace -> ${IMAGE_REPO}:supp-${TAG} ==="
-          docker build "${LABELS[@]}" \
-            -t aea-supp-workspace:revised-20261112 \
-            -t "${IMAGE_REPO}:supp-${TAG}" \
-            -t "${IMAGE_REPO}:supp" \
-            supplement
-          docker push "${IMAGE_REPO}:supp-${TAG}"
-          docker push "${IMAGE_REPO}:supp"
+          docker build "${LABELS[@]}" --provenance=false --sbom=false -t aea-supp-workspace:revised-20261112 supplement
+          push_img aea-supp-workspace:revised-20261112 "supp-${TAG}" "supp"
 
-          echo "All 7 prebuilt images pushed cleanly to ${IMAGE_REPO}:*!"
+          echo "All 7 prebuilt images pushed cleanly to ${IMAGE_REPO}!"
+          crane ls "${IMAGE_REPO}"
