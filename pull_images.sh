@@ -3,17 +3,17 @@ set -euo pipefail
 
 # Pull all 7 prebuilt TwinEnv-Bench v2.0 base/sidecar images from GitHub Container Registry
 # and tag them to the canonical local image names expected by run.py and Harbor.
-REGISTRY="${TWINENV_REGISTRY:-ghcr.io/tracelite-ai}"
+IMAGE_REPO="${TWINENV_IMAGE_REPO:-ghcr.io/tracelite-ai/twinenv-bench}"
 TAG="${TWINENV_IMAGE_TAG:-v2.0}"
 
 IMAGES=(
-  "${REGISTRY}/twinenv-base:${TAG}|envbench-base:1"
-  "${REGISTRY}/twinenv-tlsbx:py3.12-${TAG}|tlsbx:py3.12"
-  "${REGISTRY}/twinenv-tlsbx:py3.8-${TAG}|tlsbx:py3.8"
-  "${REGISTRY}/twinenv-tlsbx:py3.14-${TAG}|tlsbx:py3.14"
-  "${REGISTRY}/twinenv-web:py3.12-${TAG}|tlsbx-web:py3.12"
-  "${REGISTRY}/twinenv-supp:${TAG}|aea-supp-workspace:revised-20261112"
-  "${REGISTRY}/twinenv-mitm:${TAG}|tlsbx-mitm:1"
+  "${IMAGE_REPO}:base-${TAG}|envbench-base:1"
+  "${IMAGE_REPO}:tlsbx-py3.12-${TAG}|tlsbx:py3.12"
+  "${IMAGE_REPO}:tlsbx-py3.8-${TAG}|tlsbx:py3.8"
+  "${IMAGE_REPO}:tlsbx-py3.14-${TAG}|tlsbx:py3.14"
+  "${IMAGE_REPO}:web-py3.12-${TAG}|tlsbx-web:py3.12"
+  "${IMAGE_REPO}:supp-${TAG}|aea-supp-workspace:revised-20261112"
+  "${IMAGE_REPO}:mitm-${TAG}|tlsbx-mitm:1"
 )
 
 for entry in "${IMAGES[@]}"; do

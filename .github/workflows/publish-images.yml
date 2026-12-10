@@ -16,10 +16,9 @@ permissions:
   packages: write
 
 env:
-  REGISTRY: ghcr.io
-  ORG: tracelite-ai
+  IMAGE_REPO: ghcr.io/tracelite-ai/twinenv-bench
   SOURCE_URL: https://github.com/TraceLite-AI/TwinEnv-Bench
-  DESC: "Prebuilt base/sidecar sandbox image for TwinEnv-Bench v2.0 (Open-93 Verified)"
+  DESC: "Prebuilt base and sidecar sandbox images for TwinEnv-Bench v2.0 (Open-93 Verified)"
 
 jobs:
   build-and-push:
@@ -42,7 +41,7 @@ jobs:
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@v3
         with:
-          registry: ${{ env.REGISTRY }}
+          registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
@@ -57,67 +56,67 @@ jobs:
             --label "org.opencontainers.image.licenses=MIT"
           )
 
-          echo "=== 1/7: envbench-base:1 -> twinenv-base ==="
+          echo "=== 1/7: envbench-base:1 -> ${IMAGE_REPO}:base-${TAG} ==="
           docker build "${LABELS[@]}" \
             -t envbench-base:1 \
-            -t "${REGISTRY}/${ORG}/twinenv-base:${TAG}" \
-            -t "${REGISTRY}/${ORG}/twinenv-base:latest" \
+            -t "${IMAGE_REPO}:base-${TAG}" \
+            -t "${IMAGE_REPO}:base" \
             runtime/old/image
-          docker push "${REGISTRY}/${ORG}/twinenv-base:${TAG}"
-          docker push "${REGISTRY}/${ORG}/twinenv-base:latest"
+          docker push "${IMAGE_REPO}:base-${TAG}"
+          docker push "${IMAGE_REPO}:base"
 
-          echo "=== 2/7: tlsbx:py3.12 -> twinenv-tlsbx:py3.12 ==="
+          echo "=== 2/7: tlsbx:py3.12 -> ${IMAGE_REPO}:tlsbx-py3.12-${TAG} ==="
           docker build "${LABELS[@]}" --build-arg PY=3.12 \
             -t tlsbx:py3.12 \
-            -t "${REGISTRY}/${ORG}/twinenv-tlsbx:py3.12-${TAG}" \
-            -t "${REGISTRY}/${ORG}/twinenv-tlsbx:py3.12" \
+            -t "${IMAGE_REPO}:tlsbx-py3.12-${TAG}" \
+            -t "${IMAGE_REPO}:tlsbx-py3.12" \
             runtime/new/sandbox
-          docker push "${REGISTRY}/${ORG}/twinenv-tlsbx:py3.12-${TAG}"
-          docker push "${REGISTRY}/${ORG}/twinenv-tlsbx:py3.12"
+          docker push "${IMAGE_REPO}:tlsbx-py3.12-${TAG}"
+          docker push "${IMAGE_REPO}:tlsbx-py3.12"
 
-          echo "=== 3/7: tlsbx:py3.8 -> twinenv-tlsbx:py3.8 ==="
+          echo "=== 3/7: tlsbx:py3.8 -> ${IMAGE_REPO}:tlsbx-py3.8-${TAG} ==="
           docker build "${LABELS[@]}" --build-arg PY=3.8 \
             -t tlsbx:py3.8 \
-            -t "${REGISTRY}/${ORG}/twinenv-tlsbx:py3.8-${TAG}" \
-            -t "${REGISTRY}/${ORG}/twinenv-tlsbx:py3.8" \
+            -t "${IMAGE_REPO}:tlsbx-py3.8-${TAG}" \
+            -t "${IMAGE_REPO}:tlsbx-py3.8" \
             runtime/new/sandbox
-          docker push "${REGISTRY}/${ORG}/twinenv-tlsbx:py3.8-${TAG}"
-          docker push "${REGISTRY}/${ORG}/twinenv-tlsbx:py3.8"
+          docker push "${IMAGE_REPO}:tlsbx-py3.8-${TAG}"
+          docker push "${IMAGE_REPO}:tlsbx-py3.8"
 
-          echo "=== 4/7: tlsbx:py3.14 -> twinenv-tlsbx:py3.14 ==="
+          echo "=== 4/7: tlsbx:py3.14 -> ${IMAGE_REPO}:tlsbx-py3.14-${TAG} ==="
           docker build "${LABELS[@]}" --build-arg PY=3.14 \
             -t tlsbx:py3.14 \
-            -t "${REGISTRY}/${ORG}/twinenv-tlsbx:py3.14-${TAG}" \
-            -t "${REGISTRY}/${ORG}/twinenv-tlsbx:py3.14" \
+            -t "${IMAGE_REPO}:tlsbx-py3.14-${TAG}" \
+            -t "${IMAGE_REPO}:tlsbx-py3.14" \
             runtime/new/sandbox
-          docker push "${REGISTRY}/${ORG}/twinenv-tlsbx:py3.14-${TAG}"
-          docker push "${REGISTRY}/${ORG}/twinenv-tlsbx:py3.14"
+          docker push "${IMAGE_REPO}:tlsbx-py3.14-${TAG}"
+          docker push "${IMAGE_REPO}:tlsbx-py3.14"
 
-          echo "=== 5/7: tlsbx-web:py3.12 -> twinenv-web:py3.12 ==="
+          echo "=== 5/7: tlsbx-web:py3.12 -> ${IMAGE_REPO}:web-py3.12-${TAG} ==="
           docker build "${LABELS[@]}" -f runtime/new/sandbox/Dockerfile.web \
             -t tlsbx-web:py3.12 \
-            -t "${REGISTRY}/${ORG}/twinenv-web:py3.12-${TAG}" \
-            -t "${REGISTRY}/${ORG}/twinenv-web:py3.12" \
+            -t "${IMAGE_REPO}:web-py3.12-${TAG}" \
+            -t "${IMAGE_REPO}:web-py3.12" \
             runtime/new/sandbox
-          docker push "${REGISTRY}/${ORG}/twinenv-web:py3.12-${TAG}"
-          docker push "${REGISTRY}/${ORG}/twinenv-web:py3.12"
+          docker push "${IMAGE_REPO}:web-py3.12-${TAG}"
+          docker push "${IMAGE_REPO}:web-py3.12"
 
-          echo "=== 6/7: tlsbx-mitm:1 -> twinenv-mitm ==="
+          echo "=== 6/7: tlsbx-mitm:1 -> ${IMAGE_REPO}:mitm-${TAG} ==="
           docker build "${LABELS[@]}" -f runtime/new/sandbox/Dockerfile.mitm \
             -t tlsbx-mitm:1 \
-            -t "${REGISTRY}/${ORG}/twinenv-mitm:${TAG}" \
-            -t "${REGISTRY}/${ORG}/twinenv-mitm:latest" \
+            -t "${IMAGE_REPO}:mitm-${TAG}" \
+            -t "${IMAGE_REPO}:mitm" \
             runtime/new/sandbox
-          docker push "${REGISTRY}/${ORG}/twinenv-mitm:${TAG}"
-          docker push "${REGISTRY}/${ORG}/twinenv-mitm:latest"
+          docker push "${IMAGE_REPO}:mitm-${TAG}"
+          docker push "${IMAGE_REPO}:mitm"
 
-          echo "=== 7/7: aea-supp-workspace -> twinenv-supp ==="
+          echo "=== 7/7: aea-supp-workspace -> ${IMAGE_REPO}:supp-${TAG} ==="
           docker build "${LABELS[@]}" \
             -t aea-supp-workspace:revised-20261112 \
-            -t "${REGISTRY}/${ORG}/twinenv-supp:${TAG}" \
-            -t "${REGISTRY}/${ORG}/twinenv-supp:latest" \
+            -t "${IMAGE_REPO}:supp-${TAG}" \
+            -t "${IMAGE_REPO}:supp" \
             supplement
-          docker push "${REGISTRY}/${ORG}/twinenv-supp:${TAG}"
-          docker push "${REGISTRY}/${ORG}/twinenv-supp:latest"
+          docker push "${IMAGE_REPO}:supp-${TAG}"
+          docker push "${IMAGE_REPO}:supp"
 
-          echo "All 7 prebuilt images pushed to ${REGISTRY}/${ORG}/twinenv-*!"
+          echo "All 7 prebuilt images pushed cleanly to ${IMAGE_REPO}:*!"
