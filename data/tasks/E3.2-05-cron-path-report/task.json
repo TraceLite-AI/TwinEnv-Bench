@@ -11,14 +11,14 @@
       "env": {
         "PATH": "/opt/reporting/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
       },
-      "probe": "grep ^PATH= /etc/cron.d/nightly-reports; command -v colfmt"
+      "probe": "cat /etc/cron.d/nightly-reports; command -v colfmt"
     },
     "target": {
       "user": "agent",
       "env": {
         "PATH": "/opt/reporting/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
       },
-      "probe": "grep ^PATH= /etc/cron.d/nightly-reports; command -v colfmt"
+      "probe": "cat /etc/cron.d/nightly-reports; command -v colfmt"
     }
   },
   "verify_user": "root",

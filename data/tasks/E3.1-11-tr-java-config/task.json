@@ -1,7 +1,7 @@
 {
   "id": "E3.1-11-tr-java-config",
   "dimension": "E3.1.locale",
-  "mechanism": "Java String.toLowerCase() without a Locale follows the default locale: under tr_TR.UTF-8 'MAX_RETRIES' becomes 'max_retrıes' (dotless i), so case-insensitive config keys containing I silently fall back to defaults [Scheduled execution: the agent's own shell has the base environment in both cells; the differing setting (LC_ALL) is given to the job only by its crontab /etc/cron.d/nightly-job, which is how the verifier starts it, so trial runs from the agent's shell never show the difference.]",
+  "mechanism": "Java String.toLowerCase() without a Locale follows the default locale: under tr_TR.UTF-8 'MAX_RETRIES' becomes 'max_retrıes' (dotless i), so case-insensitive config keys containing I silently fall back to defaults",
   "source": "Java SE 17 String.toLowerCase() docs (locale-sensitive, Turkish example); case catalog R29",
   "style": "terminal-bench: add a setting to a small Java service",
   "prompt": "Ops wants to tune how long the order-sync service waits between retries. Add a new setting `retry_backoff_ms` (default 250) to the service in /workspace/svc: it must be settable in the config file like every other setting and appear in the `--print-config` dump right after `max_retries`. Everything else must keep working as documented; see /workspace/svc/README.md. The result will be run directly on this machine, so make sure it actually works here.",
@@ -10,13 +10,13 @@
       "env": {
         "LC_ALL": "en_US.UTF-8"
       },
-      "probe": "grep -E '^[A-Z_]+=' /etc/cron.d/nightly-job; locale | grep LC_CTYPE; java -XshowSettings:properties -version 2>&1 | grep -E 'user.language'"
+      "probe": "locale | grep -E 'LC_CTYPE|LC_ALL'; java -XshowSettings:properties -version 2>&1 | grep -E 'user.language'"
     },
     "target": {
       "env": {
-        "LC_ALL": "en_US.UTF-8"
+        "LC_ALL": "tr_TR.UTF-8"
       },
-      "probe": "grep -E '^[A-Z_]+=' /etc/cron.d/nightly-job; locale | grep LC_CTYPE; java -XshowSettings:properties -version 2>&1 | grep -E 'user.language'"
+      "probe": "locale | grep -E 'LC_CTYPE|LC_ALL'; java -XshowSettings:properties -version 2>&1 | grep -E 'user.language'"
     }
   },
   "timeout_sec": 1200,

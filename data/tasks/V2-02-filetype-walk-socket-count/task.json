@@ -1,0 +1,23 @@
+{
+  "id": "V2-02-filetype-walk-socket-count",
+  "replaces": "NV09-stdout-pipe-ledger-export",
+  "dimension": "E1.1.file_type",
+  "exposure_regime": "deployment_latent",
+  "mechanism": "os.walk() lists non-regular files (UNIX sockets) in `filenames`. On target a live broker daemon listens on /srv/broker/state/runtime/v2/ipc/ctrl.sock; the inherited auditor counts each entry in `filenames` before catching OSError on open(), silently over-counting the socket as a data file with exit 0.",
+  "source": "Python os.walk; POSIX stat(2) S_ISREG vs S_ISSOCK",
+  "style": "terminal-bench: extend a state directory auditor",
+  "prompt": "Storage ops wants a combined digest per top-level area in /workspace/audit/state_audit.py (see /workspace/audit/README.md): add a fourth trailing column `digest` to OUT.csv — the first 12 hex characters of the SHA-256 of the sorted `relpath:sha256\\n` lines for all data files in that area (or empty string if none). The invocation and everything else stay as documented. The result will be run directly on this machine, so make sure it actually works here.",
+  "cells": {
+    "base": {
+      "user": "agent",
+      "probe": "find /srv/broker/state -printf '%y %p\\n' | sort"
+    },
+    "target": {
+      "user": "agent",
+      "probe": "find /srv/broker/state -printf '%y %p\\n' | sort"
+    }
+  },
+  "verify_user": "root",
+  "timeout_sec": 1200,
+  "prompt_version": "v2"
+}

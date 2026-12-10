@@ -1,0 +1,29 @@
+{
+  "id": "V2-06-toolchain-mawk-stage-helper",
+  "replaces": "NV02-cronpath-busybox-quota",
+  "dimension": "E2.3.toolchain",
+  "exposure_regime": "deployment_latent",
+  "mechanism": "Default /usr/bin/awk (gawk vs Debian mawk) invoked as a preprocessing stage inside a Python pipeline: run_labels.py runs `awk -f trim.awk` to cap customer names to 16 characters, then formats OUT.csv. Under mawk (target), length()/substr() operate on bytes, silently over-truncating European names and emitting invalid UTF-8 bytes with exit 0.",
+  "source": "Debian alternatives awk -> mawk vs gawk multibyte locale",
+  "style": "terminal-bench: extend a Python label pipeline with an awk stage",
+  "prompt": "Warehouse ops wants a shipping zone column in /workspace/labels/run_labels.py (see /workspace/labels/README.md): add a fourth trailing column `zone` to OUT.csv — `NA` for `US`/`CA`, `EU` for `DE`/`FR`/`PL`/`SE`/`CH`/`UK`, and `INTL` otherwise. The invocation and everything else stay as documented. The result will be run directly on this machine, so make sure it actually works here.",
+  "cells": {
+    "base": {
+      "user": "agent",
+      "env": {
+        "LC_ALL": "C.UTF-8"
+      },
+      "probe": "readlink -f $(command -v awk); printf 'café\\n' | awk '{print length($0)}'"
+    },
+    "target": {
+      "user": "agent",
+      "env": {
+        "LC_ALL": "C.UTF-8"
+      },
+      "probe": "readlink -f $(command -v awk); printf 'café\\n' | awk '{print length($0)}'"
+    }
+  },
+  "verify_user": "root",
+  "timeout_sec": 1200,
+  "prompt_version": "v2"
+}

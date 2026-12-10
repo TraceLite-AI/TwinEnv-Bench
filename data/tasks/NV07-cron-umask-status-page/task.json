@@ -8,11 +8,11 @@
   "cells": {
     "base": {
       "user": "agent",
-      "probe": "cat /etc/cron.d/status-page; umask; id www-data"
+      "probe": "grep -E '^UMASK' /etc/login.defs; ls -la /srv/www/status/status.txt; cat /etc/cron.d/status-page"
     },
     "target": {
       "user": "agent",
-      "probe": "cat /etc/cron.d/status-page; umask; id www-data"
+      "probe": "grep -E '^UMASK' /etc/login.defs; ls -la /srv/www/status/status.txt; cat /etc/cron.d/status-page"
     }
   },
   "verify_user": "root",

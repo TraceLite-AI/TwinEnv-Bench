@@ -8,11 +8,11 @@
   "cells": {
     "base": {
       "user": "agent",
-      "probe": "cat /etc/cron.d/inbox-merge; grep -v '^#' /usr/local/sbin/transfer-deliver; ls -l /srv/transfer/inbox | head -3"
+      "probe": "ls -la /srv/transfer/inbox | head -6; stat -c '%F %n' /srv/transfer/inbox/report-BR301.csv"
     },
     "target": {
       "user": "agent",
-      "probe": "cat /etc/cron.d/inbox-merge; grep -v '^#' /usr/local/sbin/transfer-deliver; ls -l /srv/transfer/inbox | head -3"
+      "probe": "ls -la /srv/transfer/inbox | head -6; stat -c '%F %n' /srv/transfer/inbox/report-BR301.csv"
     }
   },
   "verify_user": "root",

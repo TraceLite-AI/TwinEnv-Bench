@@ -1,0 +1,23 @@
+{
+  "id": "V2-11-identity-tar-same-owner",
+  "replaces": "E3.2-08-foreign-owned-output",
+  "dimension": "E3.2.identity",
+  "exposure_regime": "deployment_latent",
+  "mechanism": "Run identity (non-root agent vs root UID 0) with GNU tar: as root, `tar -xzf` defaults to `--same-owner --same-permissions`, preserving foreign CI UID 2048 and mode 0640 (exit 0) so the `agent` runtime account cannot read extracted files. Sample archive uses root/0644 so it does not leak foreign UIDs.",
+  "source": "GNU tar(1) --same-owner default for UID 0",
+  "style": "terminal-bench: extend a release unpacker script",
+  "prompt": "Release engineering wants a manifest next to the extracted files: extend /workspace/deploy/unpack_release.sh (see /workspace/deploy/README.md) so it also writes `DEST_DIR/MANIFEST.csv` with header `path,bytes` (relative path sorted lexicographically, and byte size) for every extracted regular file (excluding `MANIFEST.csv` itself). The invocation and everything else stay as documented. The result will be run directly on this machine, so make sure it actually works here.",
+  "cells": {
+    "base": {
+      "user": "agent",
+      "probe": "id -un; id -u"
+    },
+    "target": {
+      "user": "root",
+      "probe": "id -un; id -u"
+    }
+  },
+  "verify_user": "root",
+  "timeout_sec": 1200,
+  "prompt_version": "v2"
+}

@@ -130,7 +130,8 @@ def main():
                         help='Path to the bundled dataset directory to verify/hydrate')
     args = parser.parse_args()
     rows = verify_dataset(args.data)
-    print(json.dumps({'tasks': len(rows), 'verified_files': 1709,
+    manifest = json.loads((args.data / 'manifest.json').read_text())
+    print(json.dumps({'tasks': len(rows), 'verified_files': len(manifest['files']),
                       'data': str(args.data.resolve())}))
 
 

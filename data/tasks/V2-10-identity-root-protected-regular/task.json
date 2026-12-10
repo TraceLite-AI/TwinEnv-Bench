@@ -1,0 +1,23 @@
+{
+  "id": "V2-10-identity-root-protected-regular",
+  "replaces": "E3.2-07-nonroot-hardlink-store",
+  "dimension": "E3.2.identity",
+  "exposure_regime": "deployment_latent",
+  "mechanism": "Linux fs.protected_regular=2 with run identity (agent vs root) in sticky /tmp: the web worker (`agent`) primes `/tmp/pricing_cache.csv` (mode 0666). When the refresh job runs as `agent` (base), `open('/tmp/pricing_cache.csv', 'w')` (O_CREAT|O_WRONLY) succeeds because agent owns the file; when it runs as `root` (target), Linux kernel fs.protected_regular=2 rejects O_CREAT on a non-root-owned file in sticky /tmp with EACCES (`PermissionError`), even for UID 0 on a 0666 file. Writing to a temp file and atomically replacing (`os.replace`) or opening without O_CREAT works in both cells.",
+  "source": "Linux kernel fs.protected_regular=2 (sysctl); open(2) EACCES in sticky 1777 dirs even for root",
+  "style": "terminal-bench: extend a cache refresh script",
+  "prompt": "Ops wants a checksum row at the bottom of the cache written by /workspace/cache/refresh_cache.py (see /workspace/cache/README.md): append one final line `TOTAL,<total_items>,<sum_cents>` (total number of SKUs and sum of their `price_cents`) to OUT.csv. The invocation and everything else stay as documented. The result will be run directly on this machine, so make sure it actually works here.",
+  "cells": {
+    "base": {
+      "user": "agent",
+      "probe": "id -un; id -u; cat /proc/sys/fs/protected_regular; ls -la /tmp/pricing_cache.csv"
+    },
+    "target": {
+      "user": "root",
+      "probe": "id -un; id -u; cat /proc/sys/fs/protected_regular; ls -la /tmp/pricing_cache.csv"
+    }
+  },
+  "verify_user": "root",
+  "timeout_sec": 1200,
+  "prompt_version": "v2"
+}

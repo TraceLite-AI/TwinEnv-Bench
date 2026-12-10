@@ -1,0 +1,27 @@
+{
+  "id": "V2-12-mount-noexec-plugin-testx",
+  "replaces": "E4.1-03-xdev-spool-archive",
+  "dimension": "E4.1.mount",
+  "exposure_regime": "deployment_latent",
+  "mechanism": "Mount option `noexec` on /srv/plugins: enabled plugins have mode 0755 (-rwxr-xr-x) and are interpreted via `bash \"$p\"`, but the runner filters enabled plugins using `[ -x \"$p\" ]`. Under a `noexec` mount (target) faccessat(X_OK) returns EACCES so `[ -x ]` silently skips every plugin (exit 0). Sample input is already clean/uppercase so even running against /srv/plugins on sample/input.csv produces identical output.",
+  "source": "mount(8) noexec; access(2) EACCES on MS_NOEXEC",
+  "style": "terminal-bench: extend a plugin pipeline runner",
+  "prompt": "Finance wants currency totals next to OUT.csv from /workspace/pipeline/run_plugins.sh (see /workspace/pipeline/README.md): also write `OUT.csv.totals` with header `currency,amount` (one line per currency in OUT.csv sorted by currency, summing integer `amount`). The invocation and everything else stay as documented. The result will be run directly on this machine, so make sure it actually works here.",
+  "cells": {
+    "base": {
+      "user": "agent",
+      "probe": "findmnt -T /srv/plugins -o TARGET,FSTYPE,OPTIONS; ls -la /srv/plugins"
+    },
+    "target": {
+      "user": "agent",
+      "docker": [
+        "--tmpfs",
+        "/srv/plugins:rw,noexec,nosuid,size=16m,mode=0755"
+      ],
+      "probe": "findmnt -T /srv/plugins -o TARGET,FSTYPE,OPTIONS; ls -la /srv/plugins"
+    }
+  },
+  "verify_user": "root",
+  "timeout_sec": 1200,
+  "prompt_version": "v2"
+}
