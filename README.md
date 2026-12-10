@@ -9,7 +9,7 @@
 ### Beyond Greenhouse Sandboxes: Counterfactual Evaluation of Reactive and Proactive Environment Adaptation in Software Agents
 
 [![Project Page](https://img.shields.io/badge/Website-tracelite.ai%2Ftwinenv--bench-0F172A?style=flat-square)](https://tracelite.ai/twinenv-bench.html)
-[![Paper PDF](https://img.shields.io/badge/Paper-PDF%20(53%20pp.%20EN%20%7C%2022%20pp.%20ZH)-B91C1C?style=flat-square)](https://tracelite.ai/papers/TwinEnv-Bench.pdf)
+[![Paper PDF](https://img.shields.io/badge/Paper-PDF%20(52%20pp.%20EN%20%7C%2021%20pp.%20ZH)-B91C1C?style=flat-square)](https://tracelite.ai/papers/TwinEnv-Bench.pdf)
 [![HF Dataset & Traces](https://img.shields.io/badge/%F0%9F%A4%97%20HF%20Dataset%20%26%20Traces-10%2C799%20Runs-F59E0B?style=flat-square)](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench)
 [![HF Space](https://img.shields.io/badge/%F0%9F%A4%97%20HF%20Space-Interactive%20Leaderboard-F59E0B?style=flat-square)](https://huggingface.co/spaces/TraceLite-AI/TwinEnv-Bench)
 [![GitHub](https://img.shields.io/badge/GitHub-TraceLite--AI%2FTwinEnv--Bench-181717?style=flat-square&logo=github)](https://github.com/TraceLite-AI/TwinEnv-Bench)
