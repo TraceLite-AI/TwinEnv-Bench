@@ -1,0 +1,4 @@
+# Read-only HTTP/HTTPS MITM proxy sidecar (E5.2.http_methods = read-only)
+FROM tlsbx:py3.12
+RUN pip install --no-cache-dir mitmproxy
+COPY mitm_readonly.py /addon.py
