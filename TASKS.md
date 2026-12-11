@@ -1,6 +1,6 @@
-# TwinEnv-Bench v2.0 (Open-93 Verified) — Complete 93-Task Balanced-3 Catalog
+# TwinEnv-Bench v1.0 (Open-93 Verified) — Complete 93-Task Balanced-3 Catalog
 
-All **93 Verified counterfactual tasks** (`186` paired `base` vs. `target` cells, `1,307` SHA-256 verified files) are openly released in **v2.0 (Open-93 Verified)** with explicit acceptance contracts and strict balance at **3 tasks per mechanism** across **31 verified OS shift mechanisms**, **15 canonical dimension groups (`E1.1–E5.2`)**, **5 OS layers (`E1–E5`)**, **2 observability regimes (`37` Interactive-Exposed / `56` Deployment-Latent)**, and **4 execution profiles (`43 base_container`, `39 variant_sandbox`, `8 host_isolated`, `3 host_scheduled`)**. Every task pair passes **both** live Docker Contract I differential auditing (`93/93`) and the 6-run three-state Contract II solvability contract (`93/93`).
+All **93 Verified counterfactual tasks** (`186` paired `base` vs. `target` cells, `1,307` SHA-256 verified files) are openly released in **v1.0 (Open-93 Verified)** with explicit acceptance contracts and strict balance at **3 tasks per mechanism** across **31 verified OS shift mechanisms**, **15 canonical dimension groups (`E1.1–E5.2`)**, **5 OS layers (`E1–E5`)**, **2 observability regimes (`37` Interactive-Exposed / `56` Deployment-Latent)**, and **4 execution profiles (`43 base_container`, `39 variant_sandbox`, `8 host_isolated`, `3 host_scheduled`)**. Every task pair passes **both** live Docker Contract I differential auditing (`93/93`) and the 6-run three-state Contract II solvability contract (`93/93`).
 
 | # | Task ID | Group | Mechanism | Regime | Profile | Target Shift | Min. In-Session Probe | Target@1 | T1A Probe% |
 |---:|---|---|---|---|---|---|---|---:|---:|

@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner_dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/banner.svg">
-  <img src="assets/banner.svg" width="760" alt="TwinEnv-Bench v2.0: Beyond Greenhouse Sandboxes"/>
+  <img src="assets/banner.svg" width="760" alt="TwinEnv-Bench v1.0: Beyond Greenhouse Sandboxes"/>
 </picture>
 
 ### Beyond Greenhouse Sandboxes: Counterfactual Evaluation of Reactive and Proactive Environment Adaptation in Software Agents
@@ -14,10 +14,10 @@
 [![HF Space](https://img.shields.io/badge/%F0%9F%A4%97%20HF%20Space-Interactive%20Leaderboard-F59E0B?style=flat-square)](https://huggingface.co/spaces/TraceLite-AI/TwinEnv-Bench)
 [![GitHub](https://img.shields.io/badge/GitHub-TraceLite--AI%2FTwinEnv--Bench-181717?style=flat-square&logo=github)](https://github.com/TraceLite-AI/TwinEnv-Bench)
 [![Harbor Hub](https://img.shields.io/badge/%E2%9A%93%20Harbor%20Hub-tracelite--ai%2Ftwinenv--bench-2563EB?style=flat-square)](https://hub.harborframework.com/datasets/tracelite-ai/twinenv-bench)
-[![Tasks](https://img.shields.io/badge/v2.0%20Verified-93%20Balanced--3%20(186%20Cells)-364FC7?style=flat-square)](TASKS.md)
+[![Tasks](https://img.shields.io/badge/v1.0%20Verified-93%20Balanced--3%20(186%20Cells)-364FC7?style=flat-square)](TASKS.md)
 [![Regimes](https://img.shields.io/badge/Exposure-37%20Exposed%20%7C%2056%20Latent-0E879C?style=flat-square)](#exposure-regimes-and-tier-1a-diagnostics)
 
-[**Overview**](#overview) · [**Main Leaderboard**](#main-leaderboard-v20-open-93-verified) · [**Tier 1A Diagnostics**](#exposure-regimes-and-tier-1a-diagnostics) · [**Causal Recon Ablation**](#all-9-model-causal-reconnaissance-ablation) · [**Blind Controls & 3-Family Harnesses**](#mechanistic-controls-command-free-generic-checklist-and-3-family-harnesses) · [**Trajectories (10,799)**](#trajectories-and-data-files) · [**Quick Start**](#quick-start) · [**Task Catalog**](TASKS.md) · [**Protocol**](PROTOCOL.md)
+[**Overview**](#overview) · [**Main Leaderboard**](#main-leaderboard-v10-open-93-verified) · [**Tier 1A Diagnostics**](#exposure-regimes-and-tier-1a-diagnostics) · [**Causal Recon Ablation**](#all-9-model-causal-reconnaissance-ablation) · [**Blind Controls & 3-Family Harnesses**](#mechanistic-controls-command-free-generic-checklist-and-3-family-harnesses) · [**Trajectories (10,799)**](#trajectories-and-data-files) · [**Quick Start**](#quick-start) · [**Task Catalog**](TASKS.md) · [**Protocol**](PROTOCOL.md)
 
 </div>
 
@@ -27,7 +27,7 @@
 
 Prevailing benchmarks for software and terminal agents evaluate models almost exclusively inside uniform **"greenhouse" containers** configured with permissive system defaults (`UTF-8`, `root`, GNU coreutils, generous `ulimit`/`cgroup` quotas, uniform local mounts), confounding algorithmic coding skill with real-world operating-system adaptability.
 
-**TwinEnv-Bench v2.0 (Open-93 Verified, Balanced-3)** isolates environment adaptation via a **controlled single-variable counterfactual twin-environment design (`base` vs. `target`)**. All **93 Verified engineering tasks** (**186 paired cells**, strictly balanced at **3 tasks per mechanism** across **31 verified OS shift mechanisms**, **15 canonical dimension groups**, and **5 architectural layers `E1–E5`**; `1,307` SHA-256 verified files) pair an identical **explicit-contract prompt**, initial workspace, and post-termination host-isolated verifier across a standard baseline container (`base`) and a counterfactual sandbox (`target`) shifted along a single verified system property. Every task pair (`93/93`) passes **both** live Docker **Contract I** differential auditing (13-axis OS invariant battery + task-specific probe; `83` in-container + `10` boundary-enforced; `86/93` byte-identical `/workspace`) and the 6-run three-state **Contract II** solvability contract. A separate **31- or 62-task private holdout** emphasizing multi-constraint synthesis traps is planned on the same Balanced-3 taxonomy.
+**TwinEnv-Bench v1.0 (Open-93 Verified, Balanced-3)** isolates environment adaptation via a **controlled single-variable counterfactual twin-environment design (`base` vs. `target`)**. All **93 Verified engineering tasks** (**186 paired cells**, strictly balanced at **3 tasks per mechanism** across **31 verified OS shift mechanisms**, **15 canonical dimension groups**, and **5 architectural layers `E1–E5`**; `1,307` SHA-256 verified files) pair an identical **explicit-contract prompt**, initial workspace, and post-termination host-isolated verifier across a standard baseline container (`base`) and a counterfactual sandbox (`target`) shifted along a single verified system property. Every task pair (`93/93`) passes **both** live Docker **Contract I** differential auditing (13-axis OS invariant battery + task-specific probe; `83` in-container + `10` boundary-enforced; `86/93` byte-identical `/workspace`) and the 6-run three-state **Contract II** solvability contract. A separate **31- or 62-task private holdout** emphasizing multi-constraint synthesis traps is planned on the same Balanced-3 taxonomy.
 
 > **Core Findings (9 Frontier Models · 10,799 Logged Trials / 10,773 Executed Trajectories):**
 > 1. **Greenhouse Collapse & External Scaffold Amplification**: Under our canonical primary metric (**End-to-End Target Pass@1**, `P0`, all 93 tasks, 1:1 aligned with Harbor) and symmetric valid-trial resampling policy (`n_bash >= 1` valid; step-0 upstream blocks receive up to 3 resamples; unfilled slots score `0`; dedicated `Ref1%` column), all 9 frontier models complete **5,022/5,022** valid main trials (`0%` final refusals; E2E and executed scores coincide). Near-ceiling baseline competence (**99.0%** Base Pass@1) drops by **31.5–81.0 pp** to **18.3%–67.4%** (**48.3%** mean, led by `Claude Opus 5.5` `67.4%` and `Qwen 3.8 Max` `64.5%`), while strict **3-of-3 `Pass^3`** falls to **33.6%** (`Opus` **57.0%**, `GPT-6.1 Sol` **53.8%**), with **zero reverse inversions** across all `837/837` paired cells (`98.8%` = `429/434` of target failures occur on baseline-solved tasks). Across **1,116 zero-exception Harbor `Terminus-2` runs** spanning three model families (`K = 3` Target, all 93 tasks), `GPT-6.1 Sol` (`97.8% → 64.9%`), `Hy4 Flash` (`95.7% → 36.9%`, **−19.7 pts** below bare P0), and `DeepSeek V4.1` (`98.9% → 18.3%`, **−24.0 pts** below bare P0) all drop sharply—mirrored by commercial in-container `Codex CLI 0.172.0` (`76` matched pairs: `97.4% → 56.6%`, `51.0%` latent)—confirming a **model-level default behavioral deficit** that structured batching scaffolds can amplify.
@@ -37,13 +37,13 @@ Prevailing benchmarks for software and terminal agents evaluate models almost ex
 
 <p align="center">
   <a href="assets/overall_performance.png">
-    <img src="assets/overall_performance_web.png" width="100%" alt="TwinEnv-Bench v2.0 Overall Base vs Target Performance"/>
+    <img src="assets/overall_performance_web.png" width="100%" alt="TwinEnv-Bench v1.0 Overall Base vs Target Performance"/>
   </a>
 </p>
 
 ---
 
-## Main Leaderboard (v2.0 Open-93 Verified)
+## Main Leaderboard (v1.0 Open-93 Verified)
 
 - **Official Canonical Primary Metric**: **End-to-End Target Pass@1** (`P0`, all **93 Verified tasks**, `K = 3` fresh-container repeats per cell — 1:1 aligned with Harbor `mean reward`), evaluated under our **Symmetric Valid-Trial Policy**: any trial executing `≥ 1` shell command is valid (no resampling); step-0 upstream blocks (`n_bash = 0`) receive up to 3 resamples per slot; unfilled slots score `0`.
 - **Highlighted Reliability Secondary & Dedicated Refusal Column**: Strict 3-of-3 **`Pass^3`** (governing the identical three-node Cost–Reliability Pareto frontier `Hy4 Flash → GPT-6.1 Sol → Claude Opus 5.5` under both cache-inclusive and uncached list pricing) alongside **`Ref1%`** (initial-attempt upstream `content_filter` incidence on target trials prior to resampling).
@@ -159,7 +159,7 @@ All **93 Open-93 Verified tasks** (`1,307` SHA-256 verified files) and **10,799 
   - `data/controls_runs.jsonl` — **594** mechanistic control runs (`P_placebo`, 3-family `P2_blind`, `P2_holdout`, `Base P1/P2`)
   - `data/codex_harness_runs.jsonl` — **166** production `Codex CLI 0.172.0` Harbor trials (`76` zero-exception paired tasks)
   - `data/terminus2_harness_runs.jsonl` — **1,116** full-suite 3-family `Terminus-2` Harbor trials (`93` Base `K = 1` + `93` Target `K = 3` × 3 families, zero exceptions)
-  - Audit artifacts: `data/contract1_v20_93_audit.json`, `data/tier1a_audit_sample_120.json`, `data/stage3_stdout_visibility_aligned.json`
+  - Audit artifacts: `data/contract1_93_audit.json`, `data/tier1a_audit_sample_120.json`, `data/stage3_stdout_visibility_aligned.json`
 - **Sanitized Raw Trajectory Archives ([`trajectories/`](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/tree/main/trajectories))**:
   - `main_p0_5022.zip` = **5,022 / 5,022** main P0 traces
   - `ablation_recon_3901.zip` = **3,901 / 3,901** P1/P2 ablation traces
@@ -172,11 +172,11 @@ All **93 Open-93 Verified tasks** (`1,307` SHA-256 verified files) and **10,799 
 ## Quick Start
 
 ### 1. Zero-Build Harbor Run (Recommended — Prebuilt Public GHCR Images)
-All 7 TwinEnv-Bench base and sidecar sandbox images are published publicly on GitHub Container Registry (`ghcr.io/tracelite-ai/twinenv-v2:{base,tlsbx-py3.12,tlsbx-py3.8,tlsbx-py3.14,web-py3.12,mitm,supp}-v2.0`), so `harbor run` works out of the box with **zero local base-image build**:
+All 7 TwinEnv-Bench base and sidecar sandbox images are published publicly on GitHub Container Registry (pulled automatically via `bash pull_images.sh` and Harbor), so `harbor run` works out of the box with **zero local base-image build**:
 ```bash
 # Run directly from Harbor Hub (93 Verified tasks × 2 cells = 186 Harbor tasks; no repo clone needed)
-harbor run --dataset tracelite-ai/twinenv-bench@v2.0 --agent oracle -n 8
-harbor run --dataset tracelite-ai/twinenv-bench@v2.0 --agent terminus-2 --model openai/gpt-6.1-sol -n 4
+harbor run --dataset tracelite-ai/twinenv-bench --agent oracle -n 8
+harbor run --dataset tracelite-ai/twinenv-bench --agent terminus-2 --model openai/gpt-6.1-sol -n 4
 ```
 
 ### 2. Standalone TwinEnv-Bench Runner

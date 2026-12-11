@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Pull all 7 prebuilt TwinEnv-Bench v2.0 base/sidecar images from GitHub Container Registry
+# Pull all 7 prebuilt TwinEnv-Bench v1.0 base/sidecar images from GitHub Container Registry
 # and tag them to the canonical local image names expected by run.py and Harbor.
 IMAGE_REPO="${TWINENV_IMAGE_REPO:-ghcr.io/tracelite-ai/twinenv-v2}"
 TAG="${TWINENV_IMAGE_TAG:-v2.0}"
@@ -24,4 +24,4 @@ for entry in "${IMAGES[@]}"; do
   docker tag "${remote}" "${local_tag}"
 done
 
-echo "All 7 prebuilt TwinEnv-Bench v2.0 images pulled and tagged successfully."
+echo "All 7 prebuilt TwinEnv-Bench v1.0 images pulled and tagged successfully."

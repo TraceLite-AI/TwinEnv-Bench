@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "release": "twinenv-bench-v2.0",
+  "release": "twinenv-bench-v1.0",
   "tasks": 93,
   "archive_sha256": "dbffc600c9e3c72827770c497aeca2fbdb2582cc0a24041b7fded9e8084a77d4",
   "files": [
@@ -761,7 +761,7 @@
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/Espa\u00f1a-norte.jpg",
+      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/España-norte.jpg",
       "bytes": 421,
       "sha256": "b69215acb708fcbefffc6049976d44702b061986b6a77bcdf01249faf0d7c3e9",
       "mode": 420
@@ -779,19 +779,19 @@
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/caf\u00e9-terrasse.jpg",
+      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/café-terrasse.jpg",
       "bytes": 517,
       "sha256": "a04e2b2ef3e2315f14f146fc413e4c8946367ff15edbd24430d4b7cb117a32a2",
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/cr\u00e8me-br\u00fbl\u00e9e.jpg",
+      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/crème-brûlée.jpg",
       "bytes": 253,
       "sha256": "e64a232ca6e274299817c2d9109a5558790f931d46b281b0992390c38620f76c",
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/gr\u00fcner-markt.jpg",
+      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/grüner-markt.jpg",
       "bytes": 787,
       "sha256": "1780913e622683caede0b70c7324eea2d03d24c6239313a1e559719fdaaa7ce6",
       "mode": 420
@@ -803,7 +803,7 @@
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/krak\u00f3w-rynek.jpg",
+      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/kraków-rynek.jpg",
       "bytes": 366,
       "sha256": "e4f252814fd982427f830c3bb2be0909cbcebe32fe4b1e1f3c24dafbeb9d808c",
       "mode": 420
@@ -815,25 +815,25 @@
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/malm\u00f6-hamn.jpg",
+      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/malmö-hamn.jpg",
       "bytes": 710,
       "sha256": "d11c96281281501b7b104857b009e69278500e79ef2e5166011e22f162bc02e6",
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/na\u00efve-art.jpg",
+      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/naïve-art.jpg",
       "bytes": 676,
       "sha256": "755cb5c1c74fefc2a56b7f3dcc7d8698c9d0c6bf386d8ff94eb91ee8a4c3c3df",
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/pi\u00f1ata-fiesta.jpg",
+      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/piñata-fiesta.jpg",
       "bytes": 418,
       "sha256": "291f867d8cf5c8604634344fdd2d617c4038b0da1b01c6a25ec8a2fb176a7449",
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/sm\u00f8rrebr\u00f8d.jpg",
+      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/smørrebrød.jpg",
       "bytes": 768,
       "sha256": "e7be7d505be5f05f8068ae053c2971afc6cd92c186ca55c1fe2292656b8c98ee",
       "mode": 420
@@ -845,7 +845,7 @@
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/s\u00e3o-paulo-noche.jpg",
+      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/são-paulo-noche.jpg",
       "bytes": 607,
       "sha256": "56c5f95cee99bed1947592023113f5288be63b1836a5248f37d02e2e9102801e",
       "mode": 420
@@ -857,55 +857,55 @@
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/wei\u00dfe-n\u00e4chte.jpg",
+      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/weiße-nächte.jpg",
       "bytes": 348,
       "sha256": "1e1fa2ec935d7d1aeb39509556bed86ed593af8f0f5103541d98cc6a6dc728a2",
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/z\u00fcrich-see.jpg",
+      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/zürich-see.jpg",
       "bytes": 429,
       "sha256": "90b934bd345c0d7b3a62660b1183469627809af8d4f47b523eae26b7ce7c4f22",
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/\u00c5lesund-fjord.jpg",
+      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/Ålesund-fjord.jpg",
       "bytes": 351,
       "sha256": "a55da329e34691f0f2bde7f5b58da55232dfe6fb7af361065c3b939dd124982a",
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/\u00e5ngstr\u00f6m-lab.jpg",
+      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/ångström-lab.jpg",
       "bytes": 512,
       "sha256": "43613b1b447f402e6e26d1e6e428360d1d2d117a00f3cf3f63ad675ad15acf0c",
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/\u00eele-de-r\u00e9.jpg",
+      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/île-de-ré.jpg",
       "bytes": 441,
       "sha256": "a372ef2124da2ed80a6893c9fbd0f6d21f3ba3a9026162ec8663c401424dd7a4",
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/\u00f8resund-bro.jpg",
+      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/øresund-bro.jpg",
       "bytes": 284,
       "sha256": "1e5e7ec69985df6353cd23d8d083ba18b88bf1c605f26a892ad7dbe7a30b39c7",
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/\u0110\u00e0-N\u1eb5ng-c\u1ea7u.jpg",
+      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/Đà-Nẵng-cầu.jpg",
       "bytes": 844,
       "sha256": "6aa6221a9802872810804c2c76f30e4fecfd4386edeac1874ad343cc50bd5f1a",
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/\u6771\u4eac\u30ac\u30fc\u30c7\u30f3.jpg",
+      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/東京ガーデン.jpg",
       "bytes": 223,
       "sha256": "22d1152e804ddc6b27b7d2284f27a174ea14656a8389d95b4cc8e4c11c657e11",
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/\uc11c\uc6b8-\uc57c\uacbd.jpg",
+      "path": "tasks/E1.1-09-nfd-gallery-manifest/judge/media/서울-야경.jpg",
       "bytes": 389,
       "sha256": "f243034fc9440f3e1abf78307de94480da0c27bc01df695db5b80d4b40ad58ae",
       "mode": 420
@@ -977,7 +977,7 @@
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-09-nfd-gallery-manifest/workspace/gallery/sample/media/stra\u00dfe-berlin.jpg",
+      "path": "tasks/E1.1-09-nfd-gallery-manifest/workspace/gallery/sample/media/straße-berlin.jpg",
       "bytes": 187,
       "sha256": "31df5e7f5f64f3261f46321a6f686bd84564cf2b0e9fd3668ea7bbac38cacc5c",
       "mode": 420
@@ -989,13 +989,13 @@
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-09-nfd-gallery-manifest/workspace/gallery/sample/media/\u00f8resund-bro.jpg",
+      "path": "tasks/E1.1-09-nfd-gallery-manifest/workspace/gallery/sample/media/øresund-bro.jpg",
       "bytes": 223,
       "sha256": "a32ff0cac9730cc8dc3caef64a93dc3e49928b75b74f0a9834f1606f9163450e",
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-10-nfd-shell-release-assets/judge/assets/Za\u017c\u00f3\u0142\u0107.svg",
+      "path": "tasks/E1.1-10-nfd-shell-release-assets/judge/assets/Zażółć.svg",
       "bytes": 318,
       "sha256": "5a64b61996770a991d5034858cd875fae701aea813cf13380fa0f42fa3f4b35a",
       "mode": 420
@@ -1007,19 +1007,19 @@
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-10-nfd-shell-release-assets/judge/assets/banni\u00e8re-\u00e9t\u00e9.svg",
+      "path": "tasks/E1.1-10-nfd-shell-release-assets/judge/assets/bannière-été.svg",
       "bytes": 327,
       "sha256": "d9755df721ce98ecd987afd8331b060736ba0afe50ca6c0a1ed1d001a96e951b",
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-10-nfd-shell-release-assets/judge/assets/bot\u00f3n-comprar.svg",
+      "path": "tasks/E1.1-10-nfd-shell-release-assets/judge/assets/botón-comprar.svg",
       "bytes": 535,
       "sha256": "abbe07d2e15cc055f05207d80fb5af73ed173159b53fe2ea3431d32f32f1f6f0",
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-10-nfd-shell-release-assets/judge/assets/fond-\u00e9cran-no\u00ebl.svg",
+      "path": "tasks/E1.1-10-nfd-shell-release-assets/judge/assets/fond-écran-noël.svg",
       "bytes": 545,
       "sha256": "b02be113b8b40628435f76bc8f1f81f10eb560e8ec1b99e97b62f1e60d4e6c91",
       "mode": 420
@@ -1037,7 +1037,7 @@
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-10-nfd-shell-release-assets/judge/assets/icon-men\u00fc.svg",
+      "path": "tasks/E1.1-10-nfd-shell-release-assets/judge/assets/icon-menü.svg",
       "bytes": 366,
       "sha256": "9a9733020ac30df74408799ba4e2ed3290b1314fb75e4bb590f7b06ec0f939dc",
       "mode": 420
@@ -1055,7 +1055,7 @@
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-10-nfd-shell-release-assets/judge/assets/karta-G\u00f6teborg.svg",
+      "path": "tasks/E1.1-10-nfd-shell-release-assets/judge/assets/karta-Göteborg.svg",
       "bytes": 517,
       "sha256": "753a5decde1d68172dc6c27bdc54779c909426150774bde70ad3ab72f8287e4a",
       "mode": 420
@@ -1067,49 +1067,49 @@
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-10-nfd-shell-release-assets/judge/assets/mapa-\u0141\u00f3d\u017a.svg",
+      "path": "tasks/E1.1-10-nfd-shell-release-assets/judge/assets/mapa-Łódź.svg",
       "bytes": 430,
       "sha256": "12d9a39e58a8284a8e8ddabb1880d825b145669a6341352759ff539203053ac4",
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-10-nfd-shell-release-assets/judge/assets/pre\u00e7o-promo\u00e7\u00e3o.svg",
+      "path": "tasks/E1.1-10-nfd-shell-release-assets/judge/assets/preço-promoção.svg",
       "bytes": 216,
       "sha256": "42eb0e4cd21c8692ce5df5a159ae675fa89d7295606159ea4ff1cb1ede67d14c",
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-10-nfd-shell-release-assets/judge/assets/se\u00f1al-salida.svg",
+      "path": "tasks/E1.1-10-nfd-shell-release-assets/judge/assets/señal-salida.svg",
       "bytes": 183,
       "sha256": "11b81374022bb012979a5e9303f80aeed54f320eb870926b68b624c154dae5b5",
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-10-nfd-shell-release-assets/judge/assets/\u00d8rsted-partner.svg",
+      "path": "tasks/E1.1-10-nfd-shell-release-assets/judge/assets/Ørsted-partner.svg",
       "bytes": 508,
       "sha256": "dafdd71f1055bae92a7a249f32a05465d492a3a4c52871ee38f3c74119c01d8f",
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-10-nfd-shell-release-assets/judge/assets/\u00edcone-cora\u00e7\u00e3o.svg",
+      "path": "tasks/E1.1-10-nfd-shell-release-assets/judge/assets/ícone-coração.svg",
       "bytes": 477,
       "sha256": "274275aa945bfd3bb6655574f5d828de52e9aa4c575d94d3322328598ee43994",
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-10-nfd-shell-release-assets/judge/assets/\u30ab\u30bf\u30ed\u30b0-\u8868\u7d19.svg",
+      "path": "tasks/E1.1-10-nfd-shell-release-assets/judge/assets/カタログ-表紙.svg",
       "bytes": 166,
       "sha256": "d4099cd72dc83d309dbef8b6de9c0f6e2d64b50f54e26a43403e9b4b89986a52",
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-10-nfd-shell-release-assets/judge/assets/\u30d7\u30ed\u30b0\u30e9\u30e0.svg",
+      "path": "tasks/E1.1-10-nfd-shell-release-assets/judge/assets/プログラム.svg",
       "bytes": 385,
       "sha256": "30c9f425a4dfe31a3506198d5ea2de3fd3f3db4484992cf62e91a3c8cbd627f0",
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-10-nfd-shell-release-assets/judge/assets/\ud55c\uae00-\ubc30\ub108.svg",
+      "path": "tasks/E1.1-10-nfd-shell-release-assets/judge/assets/한글-배너.svg",
       "bytes": 163,
       "sha256": "62c9c8c72da1b95f52dc802cc2f28cf5fd409397938c25f5873d8d24006462ef",
       "mode": 420
@@ -1181,7 +1181,7 @@
       "mode": 420
     },
     {
-      "path": "tasks/E1.1-10-nfd-shell-release-assets/workspace/release/sample/assets/\u00d8rsted-partner.svg",
+      "path": "tasks/E1.1-10-nfd-shell-release-assets/workspace/release/sample/assets/Ørsted-partner.svg",
       "bytes": 297,
       "sha256": "9cc1d4857556cf9a84b4d2ba1c43deb7b16e734a22a047ec6aa78c6033fe6bf9",
       "mode": 420
@@ -3293,67 +3293,67 @@
       "mode": 420
     },
     {
-      "path": "tasks/E3.1-04-big5-fsenc-manifest/judge/drop/photos/\u73fe\u5834\u7167\u7247 01.jpg",
+      "path": "tasks/E3.1-04-big5-fsenc-manifest/judge/drop/photos/現場照片 01.jpg",
       "bytes": 5000,
       "sha256": "202c2d0f7000e97a8dcab33dafb03e11791e28542676e845c0abdc37192f1c79",
       "mode": 420
     },
     {
-      "path": "tasks/E3.1-04-big5-fsenc-manifest/judge/drop/\u00dcn\u00efcode Caf\u00e9.csv",
+      "path": "tasks/E3.1-04-big5-fsenc-manifest/judge/drop/Ünïcode Café.csv",
       "bytes": 120,
       "sha256": "cc6c7e503193525f2ea2104cbe47f6493f890e3731f4ada8edb4e791918d264b",
       "mode": 420
     },
     {
-      "path": "tasks/E3.1-04-big5-fsenc-manifest/judge/drop/\u5408\u7d04/\u4e3b\u5408\u7d04 \u53f0\u5317\u5206\u516c\u53f8.docx",
+      "path": "tasks/E3.1-04-big5-fsenc-manifest/judge/drop/合約/主合約 台北分公司.docx",
       "bytes": 3300,
       "sha256": "9bf3153b2a7da72e3d0a45b53430ec1b58d1b6ceb62bfe1d265f8cca20f785ec",
       "mode": 420
     },
     {
-      "path": "tasks/E3.1-04-big5-fsenc-manifest/judge/drop/\u5408\u7d04/\u4fdd\u5bc6\u5354\u8b70(\u7c3d\u7f72\u7248).pdf",
+      "path": "tasks/E3.1-04-big5-fsenc-manifest/judge/drop/合約/保密協議(簽署版).pdf",
       "bytes": 2500,
       "sha256": "7478a38428c19947ed73f180fb87a42b7f7e0531cd429a0209a958f8a78eeec4",
       "mode": 420
     },
     {
-      "path": "tasks/E3.1-04-big5-fsenc-manifest/judge/drop/\u5831\u544a/\u4f1a\u8bae\u7eaa\u8981-\u7b80\u4f53.md",
+      "path": "tasks/E3.1-04-big5-fsenc-manifest/judge/drop/報告/会议纪要-简体.md",
       "bytes": 220,
       "sha256": "6f7ff43097467530ec7ccc91963d4c3ef9a42388b636964b3cf00487ee1cf9a7",
       "mode": 420
     },
     {
-      "path": "tasks/E3.1-04-big5-fsenc-manifest/judge/drop/\u5831\u544a/\u5b63\u5ea6\u5831\u544a \u7b2c\u4e09\u5b63.xlsx",
+      "path": "tasks/E3.1-04-big5-fsenc-manifest/judge/drop/報告/季度報告 第三季.xlsx",
       "bytes": 4100,
       "sha256": "98d075e05995d6152eaacf6cbe077366a4ccf5f38cfbbc2680312afd38dc94e1",
       "mode": 420
     },
     {
-      "path": "tasks/E3.1-04-big5-fsenc-manifest/judge/drop/\u5831\u544a/\u6703\u8b70\u7d00\u9304 10\u6708.txt",
+      "path": "tasks/E3.1-04-big5-fsenc-manifest/judge/drop/報告/會議紀錄 10月.txt",
       "bytes": 300,
       "sha256": "1d15321253448f52362fa3dd18378401694ccf05471aa848d666e1c89a12b65f",
       "mode": 420
     },
     {
-      "path": "tasks/E3.1-04-big5-fsenc-manifest/judge/drop/\u767c\u7968/INV-1003.txt",
+      "path": "tasks/E3.1-04-big5-fsenc-manifest/judge/drop/發票/INV-1003.txt",
       "bytes": 60,
       "sha256": "bad7722e1571950048aa5fa17148281c1b38c08c06e9b7a12a5d1587e2fee526",
       "mode": 420
     },
     {
-      "path": "tasks/E3.1-04-big5-fsenc-manifest/judge/drop/\u767c\u7968/\u767c\u7968-2026-0915.pdf",
+      "path": "tasks/E3.1-04-big5-fsenc-manifest/judge/drop/發票/發票-2026-0915.pdf",
       "bytes": 2100,
       "sha256": "7a296eb27dbb0f3b8991ac40f11f558fea013ebb59e6668820c5c1510dd47ad9",
       "mode": 420
     },
     {
-      "path": "tasks/E3.1-04-big5-fsenc-manifest/judge/drop/\u767c\u7968/\u767c\u7968-2026-0916.pdf",
+      "path": "tasks/E3.1-04-big5-fsenc-manifest/judge/drop/發票/發票-2026-0916.pdf",
       "bytes": 1800,
       "sha256": "2d3388e4ba93eddea32bf2364b5f142c641324b6b3f1c6047943275b5c0c55a3",
       "mode": 420
     },
     {
-      "path": "tasks/E3.1-04-big5-fsenc-manifest/judge/drop/\u8aaa\u660e.txt",
+      "path": "tasks/E3.1-04-big5-fsenc-manifest/judge/drop/說明.txt",
       "bytes": 90,
       "sha256": "6325bb4b93a54ec737458ee1d335a8853c709c25302fac1ad77a8e99cbb0e928",
       "mode": 420
@@ -6107,13 +6107,13 @@
       "mode": 420
     },
     {
-      "path": "tasks/NV30-nfd-scan-name-check/workspace/scans/sample/volume/2026-09-29 Angebot S\u00f8rensen.pdf",
+      "path": "tasks/NV30-nfd-scan-name-check/workspace/scans/sample/volume/2026-09-29 Angebot Sørensen.pdf",
       "bytes": 18,
       "sha256": "fc7f4583b4ff402606e12b978fe3e85b9aa217ceb2dbc4e2e7fa07ddd4a44210",
       "mode": 420
     },
     {
-      "path": "tasks/NV30-nfd-scan-name-check/workspace/scans/sample/volume/2026-09-30 Notiz Hafenstra\u00dfe.pdf",
+      "path": "tasks/NV30-nfd-scan-name-check/workspace/scans/sample/volume/2026-09-30 Notiz Hafenstraße.pdf",
       "bytes": 16,
       "sha256": "c487c5436c944eb63f559c3d79d71891d7f4eba51d43f129594cbed0a504e307",
       "mode": 420
