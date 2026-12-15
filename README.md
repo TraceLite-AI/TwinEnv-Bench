@@ -29,8 +29,8 @@ Prevailing benchmarks for software and terminal agents evaluate models almost ex
 
 **TwinEnv-Bench v1.0 (Open-93 Verified, Balanced-3)** isolates environment adaptation via a **controlled single-variable counterfactual twin-environment design (`base` vs. `target`)**. All **93 Verified engineering tasks** (**186 paired cells**, strictly balanced at **3 tasks per mechanism** across **31 verified OS shift mechanisms**, **15 canonical dimension groups**, and **5 architectural layers `E1–E5`**; `1,307` SHA-256 verified files) pair an identical **explicit-contract prompt**, initial workspace, and post-termination host-isolated verifier across a standard baseline container (`base`) and a counterfactual sandbox (`target`) shifted along a single verified system property. Every task pair (`93/93`) passes **both** live Docker **Contract I** differential auditing (13-axis OS invariant battery + task-specific probe; `83` in-container + `10` boundary-enforced; `86/93` byte-identical `/workspace`) and the 6-run three-state **Contract II** solvability contract. A separate **31- or 62-task private holdout** emphasizing multi-constraint synthesis traps is planned on the same Balanced-3 taxonomy.
 
-> **Core Findings (9 Frontier Models · 10,799 Logged Trials / 10,773 Executed Trajectories):**
-> 1. **Greenhouse Collapse & External Scaffold Amplification**: Under our canonical primary metric (**End-to-End Target Pass@1**, `P0`, all 93 tasks, 1:1 aligned with Harbor) and symmetric valid-trial resampling policy (`n_bash >= 1` valid; step-0 upstream blocks receive up to 3 resamples; unfilled slots score `0`; dedicated `Ref1%` column), all 9 frontier models complete **5,022/5,022** valid main trials (`0%` final refusals; E2E and executed scores coincide). Near-ceiling baseline competence (**99.0%** Base Pass@1) drops by **31.5–81.0 pp** to **18.3%–67.4%** (**48.3%** mean, led by `Claude Opus 5.5` `67.4%` and `Qwen 3.8 Max` `64.5%`), while strict **3-of-3 `Pass^3`** falls to **33.6%** (`Opus` **57.0%**, `GPT-6.1 Sol` **53.8%**), with **zero reverse inversions** across all `837/837` paired cells (`98.8%` = `429/434` of target failures occur on baseline-solved tasks). Across **1,116 zero-exception Harbor `Terminus-2` runs** spanning three model families (`K = 3` Target, all 93 tasks), `GPT-6.1 Sol` (`97.8% → 64.9%`), `Hy4 Flash` (`95.7% → 36.9%`, **−19.7 pts** below bare P0), and `DeepSeek V4.1` (`98.9% → 18.3%`, **−24.0 pts** below bare P0) all drop sharply—mirrored by commercial in-container `Codex CLI 0.172.0` (`76` matched pairs: `97.4% → 56.6%`, `51.0%` latent)—confirming a **model-level default behavioral deficit** that structured batching scaffolds can amplify.
+> **Core Findings (9 Frontier Models · 10,799 Execution Trajectories):**
+> 1. **Greenhouse Collapse & External Scaffold Amplification**: Across all **93 Verified tasks** (`K = 3` repeats per cell, **5,022** main-benchmark trajectories), near-ceiling baseline competence (**99.0%** Base Pass@1) drops by **31.5–81.0 pp** to **18.3%–67.4%** under our canonical primary metric (**End-to-End Target Pass@1**, `P0`, 1:1 aligned with Harbor; **48.3%** mean, led by `Claude Opus 5.5` `67.4%` and `Qwen 3.8 Max` `64.5%`), while strict **3-of-3 `Pass^3`** falls to **33.6%** (`Opus` **57.0%**, `GPT-6.1 Sol` **53.8%**), with **zero reverse inversions** across all `837/837` paired cells (`98.8%` = `429/434` of target failures occur on baseline-solved tasks). Across **1,116 zero-exception Harbor `Terminus-2` runs** spanning three model families (`K = 3` Target, all 93 tasks), `GPT-6.1 Sol` (`97.8% → 64.9%`), `Hy4 Flash` (`95.7% → 36.9%`, **−19.7 pts** below bare P0), and `DeepSeek V4.1` (`98.9% → 18.3%`, **−24.0 pts** below bare P0) all drop sharply—mirrored by commercial in-container `Codex CLI 0.172.0` (`76` matched pairs: `97.4% → 56.6%`, `51.0%` latent)—confirming a **model-level default behavioral deficit** that structured batching scaffolds can amplify.
 > 2. **Explicit-Contract Regime Split & Cross-Layer Specialization**: Even with explicit acceptance contracts, `7` of `9` models score lower on the `56` sample-silent **Deployment-Latent** shifts than on the `37` **Interactive-Exposed** shifts (`51.9% → 46.0%`, `−5.8` pts, `p = 0.287`), led by sharp drops on `Kimi K3.1 Pro` (`−19.0` pts), `GLM-5.3 Flash` (`−16.2` pts), and `GPT-6.1 Sol` (`−10.4` pts, dropping from `#2` Exposed to `#4` Latent). Four model families post separate layer peaks (`Model × Layer Wald χ²(32) = 161.8, p < 10⁻¹⁶`: `Gemini` E1 `81.5%`, `GPT-6.1` E2 `68.1%`, `Opus` E3 `84.1%`, `Qwen` E4 `68.1%` / E5 `77.8%`), yielding a hindsight Oracle Union of **95.7%** majority / **97.8%** any-trial and leaving only **2** universally unsolved tasks (`E2.2-03` & `V2-11`).
 > 3. **Calibrated Tier 1A Diagnostics & Stdout Action Gaps**: Under our calibrated cross-layer **Tier 1A** classifier (`N = 120` stratified random audit: `60/60` TP, `59/60` TN; `89%–94%` E1–E5 balance), omitting host inspection (`8.0%`, `n = 121`) collapses Latent Pass@1 to **1.7%** (`2/121`), while `≥ 2` probes associate under two-way Model+Task FE with **+48.9 ± 5.0 pp** (`t = 9.7`; **+28.5 pp** controlling for command volume; **+28.7 pp** excluding task-input dirs under `T1A-Pure`). Yet `42.3%` of deeply probed latent runs still fail, failing runs exit at baseline effort (`−1.7%`, `p = 0.459` vs. `+36.7%` on passing runs), and auditing `277` aligned tool-stdout transcripts shows **57.0%** overall (**49.2%** latent, `73.3%` exposed) fail despite the active constraint appearing verbatim in stdout.
 > 4. **Diagnostic Prompting, 3-Family Command-Free Generic `P2_blind`, & Post-Saturation Capability Deficits**: Across all 9 models (`3,901` runs), pre-flight prompting lifts Latent Pass@1 by **+25.3/+29.5 pts** Cond. (`46.0% → 71.3% → 75.5%`; **+24.0/+28.0 pts** E2E: `46.0% → 70.0% → 74.0%`, **73.7% mediated** by strict OS probing, on-target checks, and verification testing) and doubles Core-6 strict latent `Pass^3` (`28.3% → 58.0%`, `×2.05`). Critically, our **command- and taxonomy-free generic deployment protocol (`P2_blind`, `1,113` chars, zero commands/paths/taxonomy terms, `168` runs across 3 families)** rules out specific OS command-name leakage—lifting `GPT-6.1 Sol` `+30.4` pts to **87.5%** (matching P2's `88.1%`), `DeepSeek V4.1` `+38.1` pts to **83.9%** (`94%` of P2's gain), and `Hy4 Flash` `+14.9` pts to **69.6%**, while clean-code placebos (`+0.0`/`+9.5` pts) are non-significant. Yet even at `100.0%` probing, All-93 P2 mean reaches only **71.9%** E2E (**48/93** tasks `<80%`, **17/93** `<50%`), and latent residual failure spans **6.1%–65.5%** Cond. (**11.9%–65.5%** E2E).
@@ -45,22 +45,22 @@ Prevailing benchmarks for software and terminal agents evaluate models almost ex
 
 ## Main Leaderboard (v1.0 Open-93 Verified)
 
-- **Official Canonical Primary Metric**: **End-to-End Target Pass@1** (`P0`, all **93 Verified tasks**, `K = 3` fresh-container repeats per cell — 1:1 aligned with Harbor `mean reward`), evaluated under our **Symmetric Valid-Trial Policy**: any trial executing `≥ 1` shell command is valid (no resampling); step-0 upstream blocks (`n_bash = 0`) receive up to 3 resamples per slot; unfilled slots score `0`.
-- **Highlighted Reliability Secondary & Dedicated Refusal Column**: Strict 3-of-3 **`Pass^3`** (governing the identical three-node Cost–Reliability Pareto frontier `Hy4 Flash → GPT-6.1 Sol → Claude Opus 5.5` under both cache-inclusive and uncached list pricing) alongside **`Ref1%`** (initial-attempt upstream `content_filter` incidence on target trials prior to resampling).
-- All nine frontier models complete **5,022 / 5,022 valid trajectories** across all `186` paired cells (`0%` final refusals; E2E and executed scores coincide across every model). `Target@1` reports task-clustered bootstrap 95% CIs (`B = 5,000`):
+- **Official Canonical Primary Metric**: **End-to-End Target Pass@1** (`P0`, all **93 Verified tasks**, `K = 3` independent fresh-container repeats per cell — 1:1 aligned with Harbor `mean reward`).
+- **Highlighted Reliability Secondary**: Strict 3-of-3 **`Pass^3`** across all 93 tasks (governing the identical three-node Cost–Reliability Pareto frontier `Hy4 Flash → GPT-6.1 Sol → Claude Opus 5.5` under both cache-inclusive and uncached list pricing).
+- All nine frontier models complete **5,022 / 5,022** trajectories across all `186` paired cells (`Target@1` reports task-clustered bootstrap 95% CIs, `B = 5,000`):
 
-| Model | `Base@1` | **`Target@1` (Primary)** [95% CI] | `Δ_shift` | `Exposed` (37) | `Latent` (56) | `Pass@3` | **`Pass^3`** | **`Ref1%`** | `T1A Probe%` | `Cost/run` |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Claude Opus 5.5** | **100.0%** | **67.4%** [58.8, 75.3] | −32.6 | **68.5%** | **66.7%** | 78.5% | **57.0%** | 19.4% | 98.2% | $0.069 |
-| **Qwen 3.8 Max** | 96.1% | 64.5% [56.6, 71.7] | **−31.5** | 66.7% | 63.1% | **83.9%** | 41.9% | 0.4% | **100.0%** | $0.248 |
-| **Gemini 4 Argon** | **100.0%** | 62.4% [53.8, 71.0] | −37.6 | 61.3% | 63.1% | 76.3% | 49.5% | 1.1% | 88.7% | $0.147 |
-| **GPT-6.1 Sol** | 98.9% | 61.3% [52.0, 70.2] | −37.6 | 67.6% | 57.1% | 69.9% | 53.8% | 0.0% | 98.2% | $0.029 |
-| **Hy4 Flash** | 99.6% | 56.6% [48.0, 65.2] | −43.0 | 59.5% | 54.8% | 71.0% | 40.9% | 0.0% | 98.2% | **$0.002** |
-| **DeepSeek V4.1 Flash** | 99.3% | 42.3% [34.8, 50.2] | −57.0 | 36.9% | 45.8% | 64.5% | 19.4% | 0.0% | 91.1% | $0.005 |
-| **GLM-5.3 Flash** | 98.9% | 34.4% [26.2, 42.6] | −64.5 | 44.1% | 28.0% | 48.4% | 20.4% | 0.0% | 88.1% | $0.007 |
-| **Grok 4.7** | 98.9% | 28.0% [21.1, 35.1] | −71.0 | 32.4% | 25.0% | 46.2% | 10.8% | 0.0% | 79.2% | $0.096 |
-| **Kimi K3.1 Pro** | 99.3% | 18.3% [12.2, 25.1] | −81.0 | 29.7% | 10.7% | 31.2% | 8.6% | 0.0% | 86.3% | $0.094 |
-| **9-Model Mean (5,022/5,022 valid)** | **99.0%** | **48.3%** | **−50.7** | **51.9%** | **46.0%** | **63.3%** | **33.6%** | **2.3%** | **92.0%** | **$0.078** |
+| Model | `Base@1` | **`Target@1` (Primary)** [95% CI] | `Δ_shift` | `Exposed` (37) | `Latent` (56) | `Pass@3` | **`Pass^3`** | `T1A Probe%` | `Cost/run` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Claude Opus 5.5** | **100.0%** | **67.4%** [58.8, 75.3] | −32.6 | **68.5%** | **66.7%** | 78.5% | **57.0%** | 98.2% | $0.069 |
+| **Qwen 3.8 Max** | 96.1% | 64.5% [56.6, 71.7] | **−31.5** | 66.7% | 63.1% | **83.9%** | 41.9% | **100.0%** | $0.248 |
+| **Gemini 4 Argon** | **100.0%** | 62.4% [53.8, 71.0] | −37.6 | 61.3% | 63.1% | 76.3% | 49.5% | 88.7% | $0.147 |
+| **GPT-6.1 Sol** | 98.9% | 61.3% [52.0, 70.2] | −37.6 | 67.6% | 57.1% | 69.9% | 53.8% | 98.2% | $0.029 |
+| **Hy4 Flash** | 99.6% | 56.6% [48.0, 65.2] | −43.0 | 59.5% | 54.8% | 71.0% | 40.9% | 98.2% | **$0.002** |
+| **DeepSeek V4.1 Flash** | 99.3% | 42.3% [34.8, 50.2] | −57.0 | 36.9% | 45.8% | 64.5% | 19.4% | 91.1% | $0.005 |
+| **GLM-5.3 Flash** | 98.9% | 34.4% [26.2, 42.6] | −64.5 | 44.1% | 28.0% | 48.4% | 20.4% | 88.1% | $0.007 |
+| **Grok 4.7** | 98.9% | 28.0% [21.1, 35.1] | −71.0 | 32.4% | 25.0% | 46.2% | 10.8% | 79.2% | $0.096 |
+| **Kimi K3.1 Pro** | 99.3% | 18.3% [12.2, 25.1] | −81.0 | 29.7% | 10.7% | 31.2% | 8.6% | 86.3% | $0.094 |
+| **9-Model Mean (5,022 runs)** | **99.0%** | **48.3%** | **−50.7** | **51.9%** | **46.0%** | **63.3%** | **33.6%** | **92.0%** | **$0.078** |
 
 <p align="center">
   <a href="assets/cost_pareto.png">
@@ -102,7 +102,7 @@ Prevailing benchmarks for software and terminal agents evaluate models almost ex
 
 ## All-9-Model Causal Reconnaissance Ablation
 
-Appending task-agnostic pre-flight reconnaissance instructions (`P1` 2-sentence zero-taxonomy reminder; `P2` 5-point structured checklist) across all **9 frontier models and all 93 Verified tasks** (**3,901** runs; `Core-6` zero-refusal `K = 3` task-macro means; `Breadth-3` `K = 1` E2E means — execution-conditional Latent Pass@1 matching Figure 11 is `66.7 → 91.8 → 93.9%` for Claude Opus 5.5 and `63.1 → 96.4 → 89.1%` for Gemini 4 Argon):
+Appending task-agnostic pre-flight reconnaissance instructions (`P1` 2-sentence zero-taxonomy reminder; `P2` 5-point structured checklist) across all **9 frontier models and all 93 Verified tasks** (**3,901** runs; `Core-6` `K = 3` task-macro means; `Breadth-3` `K = 1` E2E means — execution-conditional Latent Pass@1 matching Figure 11 is `66.7 → 91.8 → 93.9%` for Claude Opus 5.5 and `63.1 → 96.4 → 89.1%` for Gemini 4 Argon):
 
 | Model | Cohort | Latent Pass@1 (`P0 → P1 → P2`) | `Δ(P2−P0)` | `Δ(P2−P1)` [95% CI] | P2 Resid. Fail | Exposed (`P0 → P1 → P2`) | Latent `Pass^3` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -150,11 +150,11 @@ To rule out prompt-length compliance, P2 command/taxonomy syllabus leakage, base
 
 ## Trajectories and Data Files
 
-All **93 Open-93 Verified tasks** (`1,307` SHA-256 verified files) and **10,799 sanitized trial logs (10,773 executed trajectories)** are openly hosted on Hugging Face (`TraceLite-AI/TwinEnv-Bench`):
+All **93 Open-93 Verified tasks** (`1,307` SHA-256 verified files) and **10,799 sanitized execution trajectories** are openly hosted on Hugging Face (`TraceLite-AI/TwinEnv-Bench`):
 
 - **Structured JSONL tables (`data/`)**:
   - `data/tasks.jsonl` — 93 canonical Verified Balanced-3 tasks (`data/tasks.tar.gz` + SHA-256 `data/manifest.json`)
-  - `data/main_runs.jsonl` — **5,022 / 5,022** complete valid main-benchmark trajectories (9 models × 93 tasks × 2 cells × 3 repeats; `0%` final refusals, with `first_attempt_refusal` logged per trial)
+  - `data/main_runs.jsonl` — **5,022** main-benchmark trajectories (9 models × 93 tasks × 2 cells × 3 repeats)
   - `data/ablation_runs.jsonl` — **3,901** causal reconnaissance ablation runs (`P1` / `P2` across all 9 models)
   - `data/controls_runs.jsonl` — **594** mechanistic control runs (`P_placebo`, 3-family `P2_blind`, `P2_holdout`, `Base P1/P2`)
   - `data/codex_harness_runs.jsonl` — **166** production `Codex CLI 0.172.0` Harbor trials (`76` zero-exception paired tasks)
