@@ -152,11 +152,11 @@ The output revealed the constraint in 73.3% of exposed failures and 49.2% of lat
 
 ### Can a prompt improve the result?
 
-On latent tasks, average Pass@1 rose from **46.0%** with the default prompt to **70.0%** with a short reminder and **74.0%** with a five-point checklist.
+On latent tasks, average Pass@1 rose from **46.0%** with the default prompt to **70.1%** with a short reminder and **74.1%** with a five-point checklist.
 
 #### Prompt results for all nine models
 
-The study adds 3,901 runs across all 93 tasks. The first six models ran three trials per task for each prompt (3,343 runs). The other three ran one trial per task for each added prompt (558 runs).
+The study adds 3,906 runs across all 93 tasks. The first six models ran three trials per task for each prompt (3,348 runs, 100% complete). The other three ran one trial per task for each added prompt (558 runs).
 
 - **P0** uses the default system prompt.
 - **P1** adds a two-sentence reminder to inspect the environment.
@@ -167,49 +167,49 @@ The study adds 3,901 runs across all 93 tasks. The first six models ran three tr
 | Model | P0 | P1 | P2 | Gain |
 | --- | ---: | ---: | ---: | ---: |
 | GPT-6.1 Sol | 57.1 | 88.7 | 88.1 | +30.9 |
-| DeepSeek V4.1 Flash | 45.8 | 76.2 | 86.3 | +40.5 |
+| DeepSeek V4.1 Flash | 45.8 | 76.2 | 86.9 | +41.1 |
 | Hy4 Flash | 54.8 | 70.2 | 75.0 | +20.2 |
 | Qwen 3.8 Max | 63.1 | 74.4 | 72.0 | +8.9 |
-| GLM-5.3 Flash | 28.0 | 53.0 | 58.3 | +30.4 |
+| GLM-5.3 Flash | 28.0 | 53.6 | 58.3 | +30.4 |
 | Kimi K3.1 Pro | 10.7 | 25.0 | 34.5 | +23.8 |
 | Gemini 4 Argon | 63.1 | 96.4 | 87.5 | +24.4 |
 | Claude Opus 5.5 | 66.7 | 80.4 | 82.1 | +15.5 |
 | Grok 4.7 | 25.0 | 66.1 | 82.1 | +57.1 |
-| Core six | 43.3 | 64.6 | 69.0 | +25.8 |
-| All nine | 46.0 | 70.0 | 74.0 | +28.0 |
-| All nine, conditional | 46.0 | 71.3 | 75.5 | +29.5 |
+| Core six | 43.3 | 64.7 | 69.2 | +26.0 |
+| All nine | 46.0 | 70.1 | 74.1 | +28.1 |
+| All nine, conditional | 46.0 | 71.4 | 75.6 | +29.6 |
 
 **Change from reminder to checklist** on latent tasks, with 95% confidence intervals.
 
 | Model | P2 − P1 (pp) [95% CI] | P2 failure rate |
 | --- | ---: | ---: |
 | GPT-6.1 Sol | −0.6 [−6.0, +4.2] | 11.9% |
-| DeepSeek V4.1 Flash | +10.1 [+2.4, +17.9] | 13.7% |
+| DeepSeek V4.1 Flash | +10.7 [+3.6, +18.5] | 13.1% |
 | Hy4 Flash | +4.8 [−3.0, +12.5] | 25.0% |
 | Qwen 3.8 Max | −2.4 [−9.5, +4.8] | 28.0% |
-| GLM-5.3 Flash | +5.4 [−4.2, +14.9] | 41.7% |
+| GLM-5.3 Flash | +4.8 [−4.2, +13.7] | 41.7% |
 | Kimi K3.1 Pro | +9.5 [+1.8, +17.9] | 65.5% |
 | Gemini 4 Argon | −8.9 [−17.9, +0.0] | 12.5% |
 | Claude Opus 5.5 | +1.8 [−7.1, +10.7] | 17.9% |
 | Grok 4.7 | +16.1 [+1.8, +30.4] | 17.9% |
-| Core six | +4.5 | 31.0% |
-| All nine | +4.0 | 26.0% |
-| All nine, conditional | +4.2 | 24.5% |
+| Core six | +4.6 | 30.8% |
+| All nine | +4.0 | 25.9% |
+| All nine, conditional | +4.2 | 24.4% |
 
 **Exposed performance and latent reliability** follow the same P0 → P1 → P2 order. Pass³ requires three trials.
 
 | Model | Exposed Pass@1 | Latent Pass³ |
 | --- | ---: | ---: |
 | GPT-6.1 Sol | 67.6 → 81.1 → 76.6% | 48.2 → 82.1 → 83.9% |
-| DeepSeek V4.1 Flash | 36.9 → 72.1 → 86.5% | 21.4 → 57.1 → 78.2% |
+| DeepSeek V4.1 Flash | 36.9 → 72.1 → 86.5% | 21.4 → 57.1 → 76.8% |
 | Hy4 Flash | 59.5 → 65.8 → 72.1% | 39.3 → 55.4 → 62.5% |
 | Qwen 3.8 Max | 66.7 → 69.4 → 57.7% | 41.1 → 60.7 → 55.4% |
-| GLM-5.3 Flash | 44.1 → 70.3 → 58.6% | 16.1 → 33.3 → 46.3% |
+| GLM-5.3 Flash | 44.1 → 70.3 → 58.6% | 16.1 → 32.1 → 46.4% |
 | Kimi K3.1 Pro | 29.7 → 30.6 → 36.9% | 3.6 → 7.1 → 21.4% |
 | Gemini 4 Argon | 61.3 → 78.4 → 81.1% | — |
 | Claude Opus 5.5 | 68.5 → 83.8 → 86.5% | — |
 | Grok 4.7 | 32.4 → 56.8 → 62.2% | — |
-| Core six | 50.8 → 64.9 → 64.7% | 28.3 → 49.3 → 58.0% |
+| Core six | 50.8 → 64.9 → 64.7% | 28.3 → 49.1 → 57.7% |
 | All nine | 51.9 → 67.6 → 68.7% | — |
 | All nine, conditional | 51.9 → 68.6 → 68.7% | — |
 
@@ -271,12 +271,12 @@ The standalone runner scored 98.7% on base and 59.6% on target. The target diffe
 
 ## Data
 
-The [Hugging Face dataset](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench) includes 93 task definitions and **10,799 sanitized traces**. Each JSONL table has a matching ZIP archive.
+The [Hugging Face dataset](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench) includes 93 task definitions and **10,804 sanitized traces**. Each JSONL table has a matching ZIP archive.
 
 | Experiment | Runs | Table | Traces |
 | --- | ---: | --- | --- |
 | Default prompt | 5,022 | [JSONL](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/blob/main/data/main_runs.jsonl) | [ZIP](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/blob/main/trajectories/main_p0_5022.zip) |
-| Prompt study | 3,901 | [JSONL](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/blob/main/data/ablation_runs.jsonl) | [ZIP](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/blob/main/trajectories/ablation_recon_3901.zip) |
+| Prompt study | 3,906 | [JSONL](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/blob/main/data/ablation_runs.jsonl) | [ZIP](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/blob/main/trajectories/ablation_recon_3906.zip) |
 | Controls | 594 | [JSONL](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/blob/main/data/controls_runs.jsonl) | [ZIP](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/blob/main/trajectories/controls_mechanistic_594.zip) |
 | Codex CLI | 166 | [JSONL](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/blob/main/data/codex_harness_runs.jsonl) | [ZIP](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/blob/main/trajectories/codex_cli_harness_166.zip) |
 | Terminus-2 | 1,116 | [JSONL](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/blob/main/data/terminus2_harness_runs.jsonl) | [ZIP](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/blob/main/trajectories/terminus2_3family_k3_1116.zip) |
