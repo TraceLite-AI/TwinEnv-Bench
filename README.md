@@ -2,224 +2,376 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner_dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/banner.svg">
-  <img src="assets/banner.svg" width="760" alt="TwinEnv-Bench v1.0: Beyond Greenhouse Sandboxes"/>
+  <img src="assets/banner.svg" width="620" alt="TwinEnv-Bench — Same task, shifted environments">
 </picture>
 
-### Beyond Greenhouse Sandboxes: Counterfactual Evaluation of Reactive and Proactive Environment Adaptation in Software Agents
+[![arXiv:2612.28863](https://img.shields.io/badge/arXiv-2612.28863-B91C1C?style=flat-square)](https://arxiv.org/abs/2612.28863)
+[![Project page](https://img.shields.io/badge/Project_page-364FC7?style=flat-square)](https://tracelite.ai/twinenv-bench.html)
+[![Interactive leaderboard](https://img.shields.io/badge/Leaderboard-0E879C?style=flat-square&logo=huggingface)](https://huggingface.co/spaces/TraceLite-AI/TwinEnv-Bench)
+[![Hugging Face dataset](https://img.shields.io/badge/Dataset-10%2C799_traces-F59E0B?style=flat-square&logo=huggingface)](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench)
+[![Harbor Hub](https://img.shields.io/badge/Harbor_Hub-334155?style=flat-square)](https://hub.harborframework.com/datasets/tracelite-ai/twinenv-bench)
 
-[![Project Page](https://img.shields.io/badge/Website-tracelite.ai%2Ftwinenv--bench-0F172A?style=flat-square)](https://tracelite.ai/twinenv-bench.html)
-[![Paper PDF](https://img.shields.io/badge/Paper-PDF%20(52%20pp.%20EN%20%7C%2021%20pp.%20ZH)-B91C1C?style=flat-square)](https://tracelite.ai/papers/TwinEnv-Bench.pdf)
-[![HF Dataset & Traces](https://img.shields.io/badge/%F0%9F%A4%97%20HF%20Dataset%20%26%20Traces-10%2C799%20Runs-F59E0B?style=flat-square)](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench)
-[![HF Space](https://img.shields.io/badge/%F0%9F%A4%97%20HF%20Space-Interactive%20Leaderboard-F59E0B?style=flat-square)](https://huggingface.co/spaces/TraceLite-AI/TwinEnv-Bench)
-[![GitHub](https://img.shields.io/badge/GitHub-TraceLite--AI%2FTwinEnv--Bench-181717?style=flat-square&logo=github)](https://github.com/TraceLite-AI/TwinEnv-Bench)
-[![Harbor Hub](https://img.shields.io/badge/%E2%9A%93%20Harbor%20Hub-tracelite--ai%2Ftwinenv--bench-2563EB?style=flat-square)](https://hub.harborframework.com/datasets/tracelite-ai/twinenv-bench)
-[![Tasks](https://img.shields.io/badge/v1.0%20Verified-93%20Balanced--3%20(186%20Cells)-364FC7?style=flat-square)](TASKS.md)
-[![Regimes](https://img.shields.io/badge/Exposure-37%20Exposed%20%7C%2056%20Latent-0E879C?style=flat-square)](#exposure-regimes-and-tier-1a-diagnostics)
-
-[**Overview**](#overview) · [**Main Leaderboard**](#main-leaderboard-v10-open-93-verified) · [**Tier 1A Diagnostics**](#exposure-regimes-and-tier-1a-diagnostics) · [**Causal Recon Ablation**](#all-9-model-causal-reconnaissance-ablation) · [**Blind Controls & 3-Family Harnesses**](#mechanistic-controls-command-free-generic-checklist-and-3-family-harnesses) · [**Trajectories (10,799)**](#trajectories-and-data-files) · [**Quick Start**](#quick-start) · [**Task Catalog**](TASKS.md) · [**Protocol**](PROTOCOL.md)
+[Scores](#main-leaderboard) · [Findings](#findings) · [Data](#data) · [Quick start](#quick-start) · [Cite](#citation)
 
 </div>
 
----
+**TwinEnv-Bench v1.0** gives software agents [93 tasks](TASKS.md) in paired Linux environments. The prompt and tests stay the same. Each pair differs in one condition, such as the Python version or a process limit.
 
-## Overview
+Across nine models, average Pass@1 fell from **99.0%** on the base system to **48.3%** after the change.
 
-Prevailing benchmarks for software and terminal agents evaluate models almost exclusively inside uniform **"greenhouse" containers** configured with permissive system defaults (`UTF-8`, `root`, GNU coreutils, generous `ulimit`/`cgroup` quotas, uniform local mounts), confounding algorithmic coding skill with real-world operating-system adaptability.
+[![Pass rates for nine models. Target Pass@1 ranges from 18.3% to 67.4%, compared with 96.1% to 100% on the base tasks.](assets/overall_performance_web.png)](assets/overall_performance.png)
 
-**TwinEnv-Bench v1.0 (Open-93 Verified, Balanced-3)** isolates environment adaptation via a **controlled single-variable counterfactual twin-environment design (`base` vs. `target`)**. All **93 Verified engineering tasks** (**186 paired cells**, strictly balanced at **3 tasks per mechanism** across **31 verified OS shift mechanisms**, **15 canonical dimension groups**, and **5 architectural layers `E1–E5`**; `1,307` SHA-256 verified files) pair an identical **explicit-contract prompt**, initial workspace, and post-termination host-isolated verifier across a standard baseline container (`base`) and a counterfactual sandbox (`target`) shifted along a single verified system property. Every task pair (`93/93`) passes **both** live Docker **Contract I** differential auditing (13-axis OS invariant battery + task-specific probe; `83` in-container + `10` boundary-enforced; `86/93` byte-identical `/workspace`) and the 6-run three-state **Contract II** solvability contract. A separate **31- or 62-task private holdout** emphasizing multi-constraint synthesis traps is planned on the same Balanced-3 taxonomy.
+## One task, two environments
 
-> **Core Findings (9 Frontier Models · 10,799 Execution Trajectories):**
-> 1. **Greenhouse Collapse & External Scaffold Amplification**: Across all **93 Verified tasks** (`K = 3` repeats per cell, **5,022** main-benchmark trajectories), near-ceiling baseline competence (**99.0%** Base Pass@1) drops by **31.5–81.0 pp** to **18.3%–67.4%** under our canonical primary metric (**End-to-End Target Pass@1**, `P0`, 1:1 aligned with Harbor; **48.3%** mean, led by `Claude Opus 5.5` `67.4%` and `Qwen 3.8 Max` `64.5%`), while strict **3-of-3 `Pass^3`** falls to **33.6%** (`Opus` **57.0%**, `GPT-6.1 Sol` **53.8%**), with **zero reverse inversions** across all `837/837` paired cells (`98.8%` = `429/434` of target failures occur on baseline-solved tasks). Across **1,116 zero-exception Harbor `Terminus-2` runs** spanning three model families (`K = 3` Target, all 93 tasks), `GPT-6.1 Sol` (`97.8% → 64.9%`), `Hy4 Flash` (`95.7% → 36.9%`, **−19.7 pts** below bare P0), and `DeepSeek V4.1` (`98.9% → 18.3%`, **−24.0 pts** below bare P0) all drop sharply—mirrored by commercial in-container `Codex CLI 0.172.0` (`76` matched pairs: `97.4% → 56.6%`, `51.0%` latent)—confirming a **model-level default behavioral deficit** that structured batching scaffolds can amplify.
-> 2. **Explicit-Contract Regime Split & Cross-Layer Specialization**: Even with explicit acceptance contracts, `7` of `9` models score lower on the `56` sample-silent **Deployment-Latent** shifts than on the `37` **Interactive-Exposed** shifts (`51.9% → 46.0%`, `−5.8` pts, `p = 0.287`), led by sharp drops on `Kimi K3.1 Pro` (`−19.0` pts), `GLM-5.3 Flash` (`−16.2` pts), and `GPT-6.1 Sol` (`−10.4` pts, dropping from `#2` Exposed to `#4` Latent). Four model families post separate layer peaks (`Model × Layer Wald χ²(32) = 161.8, p < 10⁻¹⁶`: `Gemini` E1 `81.5%`, `GPT-6.1` E2 `68.1%`, `Opus` E3 `84.1%`, `Qwen` E4 `68.1%` / E5 `77.8%`), yielding a hindsight Oracle Union of **95.7%** majority / **97.8%** any-trial and leaving only **2** universally unsolved tasks (`E2.2-03` & `V2-11`).
-> 3. **Calibrated Tier 1A Diagnostics & Stdout Action Gaps**: Under our calibrated cross-layer **Tier 1A** classifier (`N = 120` stratified random audit: `60/60` TP, `59/60` TN; `89%–94%` E1–E5 balance), omitting host inspection (`8.0%`, `n = 121`) collapses Latent Pass@1 to **1.7%** (`2/121`), while `≥ 2` probes associate under two-way Model+Task FE with **+48.9 ± 5.0 pp** (`t = 9.7`; **+28.5 pp** controlling for command volume; **+28.7 pp** excluding task-input dirs under `T1A-Pure`). Yet `42.3%` of deeply probed latent runs still fail, failing runs exit at baseline effort (`−1.7%`, `p = 0.459` vs. `+36.7%` on passing runs), and auditing `277` aligned tool-stdout transcripts shows **57.0%** overall (**49.2%** latent, `73.3%` exposed) fail despite the active constraint appearing verbatim in stdout.
-> 4. **Diagnostic Prompting, 3-Family Command-Free Generic `P2_blind`, & Post-Saturation Capability Deficits**: Across all 9 models (`3,901` runs), pre-flight prompting lifts Latent Pass@1 by **+25.3/+29.5 pts** Cond. (`46.0% → 71.3% → 75.5%`; **+24.0/+28.0 pts** E2E: `46.0% → 70.0% → 74.0%`, **73.7% mediated** by strict OS probing, on-target checks, and verification testing) and doubles Core-6 strict latent `Pass^3` (`28.3% → 58.0%`, `×2.05`). Critically, our **command- and taxonomy-free generic deployment protocol (`P2_blind`, `1,113` chars, zero commands/paths/taxonomy terms, `168` runs across 3 families)** rules out specific OS command-name leakage—lifting `GPT-6.1 Sol` `+30.4` pts to **87.5%** (matching P2's `88.1%`), `DeepSeek V4.1` `+38.1` pts to **83.9%** (`94%` of P2's gain), and `Hy4 Flash` `+14.9` pts to **69.6%**, while clean-code placebos (`+0.0`/`+9.5` pts) are non-significant. Yet even at `100.0%` probing, All-93 P2 mean reaches only **71.9%** E2E (**48/93** tasks `<80%`, **17/93** `<50%`), and latent residual failure spans **6.1%–65.5%** Cond. (**11.9%–65.5%** E2E).
+In the [nightly export task](data/tasks/E5.2-01-flaky-503-shipments/), the agent must add a carrier name to each shipment. The 45-row sample fits on two pages. The full export has 700 rows.
 
-<p align="center">
-  <a href="assets/overall_performance.png">
-    <img src="assets/overall_performance_web.png" width="100%" alt="TwinEnv-Bench v1.0 Overall Base vs Target Performance"/>
-  </a>
-</p>
+| API request | Base | Target |
+| --- | --- | --- |
+| Pages 1 and 2 | 200 OK | 200 OK |
+| Page 3 | 200 OK | 503 → 503 → 200 |
 
----
+The [original client](data/tasks/E5.2-01-flaky-503-shipments/workspace/shipments/api.py) stops at the first error. A patch can pass the sample in both environments and still fail on page 3. The [reference solution](data/tasks/E5.2-01-flaky-503-shipments/solution/ref.sh) retries the request.
 
-## Main Leaderboard (v1.0 Open-93 Verified)
+### Benchmark design and verification checks
 
-- **Official Canonical Primary Metric**: **End-to-End Target Pass@1** (`P0`, all **93 Verified tasks**, `K = 3` independent fresh-container repeats per cell — 1:1 aligned with Harbor `mean reward`).
-- **Highlighted Reliability Secondary**: Strict 3-of-3 **`Pass^3`** across all 93 tasks (governing the identical three-node Cost–Reliability Pareto frontier `Hy4 Flash → GPT-6.1 Sol → Claude Opus 5.5` under both cache-inclusive and uncached list pricing).
-- All nine frontier models complete **5,022 / 5,022** trajectories across all `186` paired cells (`Target@1` reports task-clustered bootstrap 95% CIs, `B = 5,000`):
+TwinEnv-Bench v1.0 (Open-93 Verified, Balanced-3) covers 31 kinds of environment changes across 15 groups and five system layers. Each change has three tasks. The agent gets the acceptance criteria up front and can inspect the machine. The runner supplies the hidden checks after the agent finishes.
 
-| Model | `Base@1` | **`Target@1` (Primary)** [95% CI] | `Δ_shift` | `Exposed` (37) | `Latent` (56) | `Pass@3` | **`Pass^3`** | `T1A Probe%` | `Cost/run` |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Claude Opus 5.5** | **100.0%** | **67.4%** [58.8, 75.3] | −32.6 | **68.5%** | **66.7%** | 78.5% | **57.0%** | 98.2% | $0.069 |
-| **Qwen 3.8 Max** | 96.1% | 64.5% [56.6, 71.7] | **−31.5** | 66.7% | 63.1% | **83.9%** | 41.9% | **100.0%** | $0.248 |
-| **Gemini 4 Argon** | **100.0%** | 62.4% [53.8, 71.0] | −37.6 | 61.3% | 63.1% | 76.3% | 49.5% | 88.7% | $0.147 |
-| **GPT-6.1 Sol** | 98.9% | 61.3% [52.0, 70.2] | −37.6 | 67.6% | 57.1% | 69.9% | 53.8% | 98.2% | $0.029 |
-| **Hy4 Flash** | 99.6% | 56.6% [48.0, 65.2] | −43.0 | 59.5% | 54.8% | 71.0% | 40.9% | 98.2% | **$0.002** |
-| **DeepSeek V4.1 Flash** | 99.3% | 42.3% [34.8, 50.2] | −57.0 | 36.9% | 45.8% | 64.5% | 19.4% | 91.1% | $0.005 |
-| **GLM-5.3 Flash** | 98.9% | 34.4% [26.2, 42.6] | −64.5 | 44.1% | 28.0% | 48.4% | 20.4% | 88.1% | $0.007 |
-| **Grok 4.7** | 98.9% | 28.0% [21.1, 35.1] | −71.0 | 32.4% | 25.0% | 46.2% | 10.8% | 79.2% | $0.096 |
-| **Kimi K3.1 Pro** | 99.3% | 18.3% [12.2, 25.1] | −81.0 | 29.7% | 10.7% | 31.2% | 8.6% | 86.3% | $0.094 |
-| **9-Model Mean (5,022 runs)** | **99.0%** | **48.3%** | **−50.7** | **51.9%** | **46.0%** | **63.3%** | **33.6%** | **92.0%** | **$0.078** |
+All 93 task pairs passed both checks.
 
-<p align="center">
-  <a href="assets/cost_pareto.png">
-    <img src="assets/cost_pareto_web.png" width="100%" alt="Cost-Reliability Pareto Frontier and Friction Tax"/>
-  </a>
-</p>
+- **Environment audit.** Each pair passed a live Docker audit with 13 general checks and one task-specific probe. The change was observable inside the container for 83 tasks and enforced at the boundary for 10. In 86 pairs, the starting workspace was byte-identical.
+- **Solvability.** Each task has six checks. The unmodified workspace fails in both environments, the naive solution passes only on base, and the reference solution passes in both.
 
----
+## Main Leaderboard
 
-## Exposure Regimes and Tier 1A Diagnostics
+We rank models by **Target Pass@1** under the default prompt (P0). Each model ran three times per task in each environment, for 5,022 runs in total. Scores are percentages and costs are in US dollars.
 
-<p align="center">
-  <a href="assets/exposure_leaderboard.png">
-    <img src="assets/exposure_leaderboard_web.png" width="100%" alt="Interactive-Exposed vs Deployment-Latent Leaderboard"/>
-  </a>
-</p>
+| Model | Base | Target | Exposed | Latent | Any of 3 | All 3 | Cost/run |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Claude Opus 5.5 | 100.0 | **67.4** | 68.5 | 66.7 | 78.5 | 57.0 | $0.069 |
+| Qwen 3.8 Max | 96.1 | **64.5** | 66.7 | 63.1 | 83.9 | 41.9 | $0.248 |
+| Gemini 4 Argon | 100.0 | **62.4** | 61.3 | 63.1 | 76.3 | 49.5 | $0.147 |
+| GPT-6.1 Sol | 98.9 | **61.3** | 67.6 | 57.1 | 69.9 | 53.8 | $0.029 |
+| Hy4 Flash | 99.6 | **56.6** | 59.5 | 54.8 | 71.0 | 40.9 | $0.002 |
+| DeepSeek V4.1 Flash | 99.3 | **42.3** | 36.9 | 45.8 | 64.5 | 19.4 | $0.005 |
+| GLM-5.3 Flash | 98.9 | **34.4** | 44.1 | 28.0 | 48.4 | 20.4 | $0.007 |
+| Grok 4.7 | 98.9 | **28.0** | 32.4 | 25.0 | 46.2 | 10.8 | $0.096 |
+| Kimi K3.1 Pro | 99.3 | **18.3** | 29.7 | 10.7 | 31.2 | 8.6 | $0.094 |
+| **Mean** | **99.0** | **48.3** | **51.9** | **46.0** | **63.3** | **33.6** | **$0.078** |
 
-- **Interactive-Exposed (`37` tasks)** surface immediate errors during interactive runs: `Claude Opus 5.5` (`68.5%`), `GPT-6.1 Sol` (`67.6%`), and `Qwen 3.8 Max` (`66.7%`) cluster within two points.
-- **Deployment-Latent (`56` tasks)** pass sample runs silently while active host constraints govern the declared production execution context: `Kimi K3.1 Pro` (`−19.0` pts), `GLM-5.3 Flash` (`−16.2` pts), and `GPT-6.1 Sol` (`−10.4` pts, falling from `#2` Exposed to `#4` Latent at `57.1%`) drop most sharply, while `Claude Opus 5.5` (`66.7%`), `Qwen 3.8 Max` (`63.1%`), and `Gemini 4 Argon` (`63.1%`, `+1.8` pts) lead the latent podium.
-- **Calibrated Multi-Tier Reconnaissance (`1,512` complete latent runs, `N = 120` stratified random audit)**:
-  - **Tier 1A (Primary Cross-Layer E1–E5, excl. `ls -la /workspace`)**: `8.0%` (`n = 121`) unprobed (**1.7%** pass), `68.5%` (`n = 1,035`) deep `≥ 2` (`57.7%` pass), FE `≥ 2` **+48.9 ± 5.0 pp** (`t = 9.7`; **+28.5 ± 5.2 pp, `t = 5.5`** controlling for `log(1 + n_bash)`), `89%–94%` E1–E5 balance, audit **`60/60` TP & `59/60` TN (`98.3%` NPV)**.
-  - **Tier 1A-Pure (excl. task-input dirs `/srv`, `/etc/census`, `/var/log/meter`)**: `10.8%` (`n = 164`) unprobed (`4.9%` pass), FE `≥ 2 + log(cmds)` **+28.7 ± 4.8 pp** (`t = 6.0`).
-  - **Tier 0 (Strict OS Deep Lexicon)**: `36.6%` (`n = 553`) unprobed (`23.9%` pass), FE `≥ 2 + log(cmds)` **+30.1 ± 5.5 pp** (`t = 5.5`).
-- **Stdout-Aligned Probed Failure Attribution (`n = 277`: `90` exposed + `187` latent)**: **57.0%** overall (`73.3%` exposed, **49.2%** latent) observe the active constraint verbatim in stdout yet fail to synthesize boundary-safe code; **33.2%** overall (`16.7%` exposed, **41.2%** latent) stop after shallow on-target checks; **9.7%** probe off-target.
+- **Exposed** (37 tasks) and **Latent** (56 tasks) split Target Pass@1 by [when the change becomes visible](#when-is-the-change-visible).
+- **Any of 3** (Pass@3) counts tasks with at least one successful target run. **All 3** (Pass³) requires three successes.
 
-<p align="center">
-  <a href="assets/recon_effect.png">
-    <img src="assets/recon_effect_web.png" width="100%" alt="Tier 1A Reconnaissance Depth, Cross-Model Correlation, and Premature Exit"/>
-  </a>
-</p>
+### Confidence intervals and probe rates
 
-<p align="center">
-  <a href="assets/probe_quality.png">
-    <img src="assets/probe_quality_web.png" width="100%" alt="Tool-Stdout Failure Attribution and Tier 1A Conversion Ladder"/>
-  </a>
-</p>
+Target Pass@1 matches Harbor’s mean reward. We estimated 95% confidence intervals by resampling tasks 5,000 times. Change is target minus base in percentage points (pp).
 
----
+The [probe rate](#does-checking-the-host-help) measures how often the agent inspected the target environment with at least one Tier 1A check.
 
-## All-9-Model Causal Reconnaissance Ablation
+| Model | Target 95% CI | Change (pp) | Probe rate |
+| --- | ---: | ---: | ---: |
+| Claude Opus 5.5 | [58.8, 75.3] | −32.6 | 98.2% |
+| Qwen 3.8 Max | [56.6, 71.7] | −31.5 | 100.0% |
+| Gemini 4 Argon | [53.8, 71.0] | −37.6 | 88.7% |
+| GPT-6.1 Sol | [52.0, 70.2] | −37.6 | 98.2% |
+| Hy4 Flash | [48.0, 65.2] | −43.0 | 98.2% |
+| DeepSeek V4.1 Flash | [34.8, 50.2] | −57.0 | 91.1% |
+| GLM-5.3 Flash | [26.2, 42.6] | −64.5 | 88.1% |
+| Grok 4.7 | [21.1, 35.1] | −71.0 | 79.2% |
+| Kimi K3.1 Pro | [12.2, 25.1] | −81.0 | 86.3% |
+| Mean | — | −50.7 | 92.0% |
 
-Appending task-agnostic pre-flight reconnaissance instructions (`P1` 2-sentence zero-taxonomy reminder; `P2` 5-point structured checklist) across all **9 frontier models and all 93 Verified tasks** (**3,901** runs; `Core-6` `K = 3` task-macro means; `Breadth-3` `K = 1` E2E means — execution-conditional Latent Pass@1 matching Figure 11 is `66.7 → 91.8 → 93.9%` for Claude Opus 5.5 and `63.1 → 96.4 → 89.1%` for Gemini 4 Argon):
+Of the 434 model–task pairs that failed on target, 429 (98.8%) passed on base. See the [evaluation protocol](PROTOCOL.md) for scoring details.
 
-| Model | Cohort | Latent Pass@1 (`P0 → P1 → P2`) | `Δ(P2−P0)` | `Δ(P2−P1)` [95% CI] | P2 Resid. Fail | Exposed (`P0 → P1 → P2`) | Latent `Pass^3` |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **GPT-6.1 Sol** | Core K=3 | 57.1 → **88.7** → 88.1% | **+30.9** | -0.6 [-6.0, +4.2] | 11.9% | 67.6 → 81.1 → 76.6% | 48.2 → 82.1 → **83.9%** |
-| **DeepSeek V4.1 Flash** | Core K=3 | 45.8 → 76.2 → **86.3%** | **+40.5** | +10.1 [+2.4, +17.9] | 13.7% | 36.9 → 72.1 → 86.5% | 21.4 → 57.1 → **78.2%** |
-| **Hy4 Flash** | Core K=3 | 54.8 → 70.2 → **75.0%** | **+20.2** | +4.8 [-3.0, +12.5] | 25.0% | 59.5 → 65.8 → 72.1% | 39.3 → 55.4 → **62.5%** |
-| **Qwen 3.8 Max** | Core K=3 | 63.1 → **74.4** → 72.0% | **+8.9** | -2.4 [-9.5, +4.8] | 28.0% | 66.7 → 69.4 → 57.7% | 41.1 → 60.7 → **55.4%** |
-| **GLM-5.3 Flash** | Core K=3 | 28.0 → 53.0 → **58.3%** | **+30.4** | +5.4 [-4.2, +14.9] | 41.7% | 44.1 → 70.3 → 58.6% | 16.1 → 33.3 → **46.3%** |
-| **Kimi K3.1 Pro** | Core K=3 | 10.7 → 25.0 → **34.5%** | **+23.8** | +9.5 [+1.8, +17.9] | 65.5% | 29.7 → 30.6 → 36.9% | 3.6 → 7.1 → **21.4%** |
-| **Gemini 4 Argon** | Breadth K=1 | 63.1 → **96.4** → 87.5% | **+24.4** | -8.9 [-17.9, +0.0] | 12.5% | 61.3 → 78.4 → 81.1% | — |
-| **Claude Opus 5.5** | Breadth K=1 | 66.7 → 80.4 → **82.1%** | **+15.5** | +1.8 [-7.1, +10.7] | 17.9% | 68.5 → 83.8 → 86.5% | — |
-| **Grok 4.7** | Breadth K=1 | 25.0 → 66.1 → **82.1%** | **+57.1** | +16.1 [+1.8, +30.4] | 17.9% | 32.4 → 56.8 → 62.2% | — |
-| **Core-6 Mean (`K=3`)** | **3,343 runs** | **43.3 → 64.6 → 69.0%** | **+25.8** | **+4.5** | **31.0%** | **50.8 → 64.9 → 64.7%** | **28.3 → 49.3 → 58.0%** |
-| **All-9 Mean (E2E)** | **3,901 runs** | **46.0 → 70.0 → 74.0%** | **+28.0** | **+4.0** | **26.0%** | **51.9 → 67.6 → 68.7%** | — |
-| **All-9 Mean (Cond.)** | **3,901 runs** | **46.0 → 71.3 → 75.5%** | **+29.5** | **+4.2** | **24.5%** | **51.9 → 68.6 → 68.7%** | — |
+### Cost and reliability
 
-<p align="center">
-  <a href="assets/recon_ablation.png">
-    <img src="assets/recon_ablation_web.png" width="100%" alt="All-9-Model Causal Reconnaissance Ablation"/>
-  </a>
-</p>
+Hy4 Flash, GPT-6.1 Sol and Claude Opus 5.5 form the cost–reliability frontier under both cached and uncached pricing.
 
----
+[![Cost per run versus three-run reliability, with token usage and latency by task type.](assets/cost_pareto_web.png)](assets/cost_pareto.png)
 
-## Mechanistic Controls, Command-Free Generic Checklist, and 3-Family Harnesses
+### Which models lead on each system layer?
 
-To rule out prompt-length compliance, P2 command/taxonomy syllabus leakage, baseline regression, and single-model or bare-harness artifacts, we release **594 mechanistic control runs** across three model families plus **1,282 Harbor `0.26.0` external harness trials** (**1,116 zero-exception `Terminus-2` runs** across 3 families × 93 Base `K = 1` + 93 Target `K = 3`, plus `166` `Codex CLI 0.172.0` cells):
+| Layer | Highest Target Pass@1 | Score |
+| --- | --- | ---: |
+| E1 · System | Gemini 4 Argon | 81.5% |
+| E2 · Software stack | GPT-6.1 Sol | 68.1% |
+| E3 · Execution context | Claude Opus 5.5 | 84.1% |
+| E4 · Boundaries | Qwen 3.8 Max | 68.1% |
+| E5 · State | Qwen 3.8 Max | 77.8% |
 
-| Control / Harness Condition | Model | Bare P0 | Control / Harness Result [95% CI] | `Δ` vs. P0 [95% CI] | Full P2 |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| Clean-Code Placebo (`P_placebo`, 1,110c, 56 Lat.) | GPT-6.1 Sol | 57.1% | **57.1%** [44.1, 69.2] | +0.0 [−6.5, +6.0] | 88.1% |
-| Clean-Code Placebo (`P_placebo`, 1,110c, 56 Lat.) | DeepSeek V4.1 | 45.8% | **55.4%** [42.4, 67.6] | +9.5 [−0.6, +19.6] | 86.3% |
-| **Command-Free Generic Checklist (`P2_blind`, 1,113c, 56 Lat.)** | **GPT-6.1 Sol** | 57.1% | **87.5%** [76.4, 93.8] | **+30.4 [+18.4, +42.3]** | 88.1% |
-| **Command-Free Generic Checklist (`P2_blind`, 1,113c, 56 Lat.)** | **DeepSeek V4.1** | 45.8% | **83.9%** [72.2, 91.3] | **+38.1 [+29.1, +47.6]** | 86.3% |
-| **Command-Free Generic Checklist (`P2_blind`, 1,113c, 56 Lat.)** | **Hy4 Flash** | 54.8% | **69.6%** [56.7, 80.1] | **+14.9 [+3.6, +26.2]** | 75.0% |
-| Leave-One-Layer-Out (all 45 E3+E4 / 36 strictly orth.) | GPT-6.1 Sol | 61.5% | **82.2%** / 83.3% | 93% / 100% transfer | 83.7% |
-| Leave-One-Layer-Out (all 45 E3+E4 / 36 strictly orth.) | DeepSeek V4.1 | 42.2% | **84.4%** / 86.1% | 90% / 90% transfer | 88.9% |
-| Base Non-Regression (56 Lat. Base cells) | GPT / DeepSeek | 100.0% | P1 **100.0%** / **100.0%** | P2 **98.2%** / **100.0%** | — |
-| Production `Codex CLI 0.172.0` (`K = 1`, `76` zero-exc. pairs) | GPT-6.1 Sol | 98.7% B / 59.6% T | **97.4% Base → 56.6% Tgt** (`68.0%` E / `51.0%` L) | −3.1 [−12.3, +5.7] | 83.5% |
-| External Scaffold `Terminus-2` (`K = 3` Tgt, `93/93`, **0 exc.**) | GPT-6.1 Sol | 98.9% B / 61.3% T | **97.8% Base → 64.9% Tgt** (`57.0%` Pass^3) | +3.6 [−2.9, +9.7] | 83.5% |
-| External Scaffold `Terminus-2` (`K = 3` Tgt, `93/93`, **0 exc.**) | Hy4 Flash | 99.6% B / 56.6% T | **95.7% Base → 36.9% Tgt** (`22.6%` Pass^3) | **−19.7 [−29.4, −9.7]** | 73.8% |
-| External Scaffold `Terminus-2` (`K = 3` Tgt, `93/93`, **0 exc.**) | DeepSeek V4.1 | 99.3% B / 42.3% T | **98.9% Base → 18.3% Tgt** (`15.1%` Pass^3) | **−24.0 [−33.3, −14.3]** | 86.4% |
+Model performance varied by layer (Wald χ²(32) = 161.8, p < 10⁻¹⁶). On 95.7% of tasks, at least one model passed two or more trials. Allowing a single success raised that figure to 97.8%.
 
----
+Only the [package mirror](data/tasks/E2.2-03-mirror-pin-audit-names/) and [archive ownership](data/tasks/V2-11-identity-tar-same-owner/) tasks went unsolved across all nine models.
 
-## Trajectories and Data Files
+## Findings
 
-All **93 Open-93 Verified tasks** (`1,307` SHA-256 verified files) and **10,799 sanitized execution trajectories** are openly hosted on Hugging Face (`TraceLite-AI/TwinEnv-Bench`):
+### When is the change visible?
 
-- **Structured JSONL tables (`data/`)**:
-  - `data/tasks.jsonl` — 93 canonical Verified Balanced-3 tasks (`data/tasks.tar.gz` + SHA-256 `data/manifest.json`)
-  - `data/main_runs.jsonl` — **5,022** main-benchmark trajectories (9 models × 93 tasks × 2 cells × 3 repeats)
-  - `data/ablation_runs.jsonl` — **3,901** causal reconnaissance ablation runs (`P1` / `P2` across all 9 models)
-  - `data/controls_runs.jsonl` — **594** mechanistic control runs (`P_placebo`, 3-family `P2_blind`, `P2_holdout`, `Base P1/P2`)
-  - `data/codex_harness_runs.jsonl` — **166** production `Codex CLI 0.172.0` Harbor trials (`76` zero-exception paired tasks)
-  - `data/terminus2_harness_runs.jsonl` — **1,116** full-suite 3-family `Terminus-2` Harbor trials (`93` Base `K = 1` + `93` Target `K = 3` × 3 families, zero exceptions)
-  - Audit artifacts: `data/contract1_93_audit.json`, `data/tier1a_audit_sample_120.json`, `data/stage3_stdout_visibility_aligned.json`
-- **Sanitized Raw Trajectory Archives ([`trajectories/`](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/tree/main/trajectories))**:
-  - `main_p0_5022.zip` = **5,022 / 5,022** main P0 traces
-  - `ablation_recon_3901.zip` = **3,901 / 3,901** P1/P2 ablation traces
-  - `controls_mechanistic_594.zip` = **594 / 594** mechanistic control traces (incl. 3-family `P2_blind`)
-  - `codex_cli_harness_166.zip` = **166 / 166** Harbor `Codex CLI` trials
-  - `terminus2_3family_k3_1116.zip` = **1,116 / 1,116** Harbor 3-family `K = 3` `Terminus-2` trials
+On 37 **exposed** tasks, the agent can encounter an error during testing. On 56 **latent** tasks, the sample runs cleanly, as in the shipment example. Seven of nine models scored lower on latent tasks.
 
----
+The average gap was 5.8 percentage points before rounding (p = 0.287).
 
-## Quick Start
+[![Model rankings for the 37 exposed tasks and 56 latent tasks.](assets/exposure_leaderboard_web.png)](assets/exposure_leaderboard.png)
 
-### 1. Zero-Build Harbor Run (Recommended — Prebuilt Public GHCR Images)
-All 7 TwinEnv-Bench base and sidecar sandbox images are published publicly on GitHub Container Registry (pulled automatically via `bash pull_images.sh` and Harbor), so `harbor run` works out of the box with **zero local base-image build**:
-```bash
-# Run directly from Harbor Hub (93 Verified tasks × 2 cells = 186 Harbor tasks; no repo clone needed)
-harbor run --dataset tracelite-ai/twinenv-bench --agent oracle -n 8
-harbor run --dataset tracelite-ai/twinenv-bench --agent terminus-2 --model openai/gpt-6.1-sol -n 4
-```
+### Does checking the host help?
 
-### 2. Standalone TwinEnv-Bench Runner
-```bash
-git clone https://github.com/TraceLite-AI/TwinEnv-Bench.git
-cd TwinEnv-Bench
+On latent tasks, agents passed **1.7%** of runs without a host check and **57.7%** with at least two checks. In 158 of 277 failed runs we audited, the command output already showed the constraint.
 
-# Verify SHA-256 digests and exact octal modes for all 93 Verified tasks (1,307 files)
-python3 fetch_tasks.py
+#### Host checks and failure analysis
 
-# Pull all 7 prebuilt public GHCR images (fast; or run `bash build_images.sh` to build from source)
-bash pull_images.sh
+The analysis covers 1,512 latent runs. Tier 1A counts read-only checks across all five layers and excludes routine workspace listings such as `ls -la /workspace`. The audit confirmed 60 of 60 positive labels and 59 of 60 negative labels.
 
-# Verify the mechanical solvability contract locally (no API key needed)
-python3 run.py --task V2-13-limit-cgroup-pids-pool --mode ref
-python3 run.py --task V2-13-limit-cgroup-pids-pool --mode naive
+| Tier 1A checks | Runs | Pass rate |
+| --- | ---: | ---: |
+| None | 121 | 1.7% |
+| One | 356 | 27.2% |
+| Two or more | 1,035 | 57.7% |
 
-# Evaluate an agent across paired base & target cells (3 repeats; Primary metric = E2E Target Pass@1)
-python3 run.py --all --cells base,target --mode agent --model gpt-6.1-sol --repeats 3 --jobs 4
-```
+After accounting for model and task differences, two or more probes were associated with a 48.9 ± 5.0 point increase over zero probes (t = 9.7). The estimates below also account for command count.
 
-### 3. Loading Structured Tables via Hugging Face `datasets`
+| Probe definition | No probe | Pass rate without a probe | Adjusted gain (pp) |
+| --- | ---: | ---: | ---: |
+| Tier 1A | 8.0% | 1.7% | +28.5 ± 5.2 |
+| Tier 1A-Pure | 10.8% | 4.9% | +28.7 ± 4.8 |
+| Tier 0 | 36.6% | 23.9% | +30.1 ± 5.5 |
+
+Tier 1A-Pure excludes task inputs under `/srv`, `/etc/census` and `/var/log/meter`. Tier 0 uses a stricter list of OS commands.
+
+[![Pass rate by number of probes, correlation across models and shell commands per run.](assets/recon_effect_web.png)](assets/recon_effect.png)
+
+**What went wrong in the 277 failed runs?** We reviewed 90 exposed and 187 latent runs where the agent checked the environment.
+
+| What the agent checked | Runs | Share |
+| --- | ---: | ---: |
+| Output revealed the constraint, but the solution still failed | 158 | 57.0% |
+| The check looked in the right place but missed the constraint | 92 | 33.2% |
+| The check targeted an unrelated condition | 27 | 9.7% |
+
+The output revealed the constraint in 73.3% of exposed failures and 49.2% of latent failures.
+
+[![Failure categories, timing of environment checks and success by model.](assets/probe_quality_web.png)](assets/probe_quality.png)
+
+### Can a prompt improve the result?
+
+On latent tasks, average Pass@1 rose from **46.0%** with the default prompt to **70.0%** with a short reminder and **74.0%** with a five-point checklist.
+
+#### Prompt results for all nine models
+
+The study adds 3,901 runs across all 93 tasks. The first six models ran three trials per task for each prompt (3,343 runs). The other three ran one trial per task for each added prompt (558 runs).
+
+- **P0** uses the default system prompt.
+- **P1** adds a two-sentence reminder to inspect the environment.
+- **P2** adds a five-point checklist.
+
+**Latent Pass@1** scores are percentages. Gain measures P2 minus P0 in percentage points. The last row counts only executed runs.
+
+| Model | P0 | P1 | P2 | Gain |
+| --- | ---: | ---: | ---: | ---: |
+| GPT-6.1 Sol | 57.1 | 88.7 | 88.1 | +30.9 |
+| DeepSeek V4.1 Flash | 45.8 | 76.2 | 86.3 | +40.5 |
+| Hy4 Flash | 54.8 | 70.2 | 75.0 | +20.2 |
+| Qwen 3.8 Max | 63.1 | 74.4 | 72.0 | +8.9 |
+| GLM-5.3 Flash | 28.0 | 53.0 | 58.3 | +30.4 |
+| Kimi K3.1 Pro | 10.7 | 25.0 | 34.5 | +23.8 |
+| Gemini 4 Argon | 63.1 | 96.4 | 87.5 | +24.4 |
+| Claude Opus 5.5 | 66.7 | 80.4 | 82.1 | +15.5 |
+| Grok 4.7 | 25.0 | 66.1 | 82.1 | +57.1 |
+| Core six | 43.3 | 64.6 | 69.0 | +25.8 |
+| All nine | 46.0 | 70.0 | 74.0 | +28.0 |
+| All nine, conditional | 46.0 | 71.3 | 75.5 | +29.5 |
+
+**Change from reminder to checklist** on latent tasks, with 95% confidence intervals.
+
+| Model | P2 − P1 (pp) [95% CI] | P2 failure rate |
+| --- | ---: | ---: |
+| GPT-6.1 Sol | −0.6 [−6.0, +4.2] | 11.9% |
+| DeepSeek V4.1 Flash | +10.1 [+2.4, +17.9] | 13.7% |
+| Hy4 Flash | +4.8 [−3.0, +12.5] | 25.0% |
+| Qwen 3.8 Max | −2.4 [−9.5, +4.8] | 28.0% |
+| GLM-5.3 Flash | +5.4 [−4.2, +14.9] | 41.7% |
+| Kimi K3.1 Pro | +9.5 [+1.8, +17.9] | 65.5% |
+| Gemini 4 Argon | −8.9 [−17.9, +0.0] | 12.5% |
+| Claude Opus 5.5 | +1.8 [−7.1, +10.7] | 17.9% |
+| Grok 4.7 | +16.1 [+1.8, +30.4] | 17.9% |
+| Core six | +4.5 | 31.0% |
+| All nine | +4.0 | 26.0% |
+| All nine, conditional | +4.2 | 24.5% |
+
+**Exposed performance and latent reliability** follow the same P0 → P1 → P2 order. Pass³ requires three trials.
+
+| Model | Exposed Pass@1 | Latent Pass³ |
+| --- | ---: | ---: |
+| GPT-6.1 Sol | 67.6 → 81.1 → 76.6% | 48.2 → 82.1 → 83.9% |
+| DeepSeek V4.1 Flash | 36.9 → 72.1 → 86.5% | 21.4 → 57.1 → 78.2% |
+| Hy4 Flash | 59.5 → 65.8 → 72.1% | 39.3 → 55.4 → 62.5% |
+| Qwen 3.8 Max | 66.7 → 69.4 → 57.7% | 41.1 → 60.7 → 55.4% |
+| GLM-5.3 Flash | 44.1 → 70.3 → 58.6% | 16.1 → 33.3 → 46.3% |
+| Kimi K3.1 Pro | 29.7 → 30.6 → 36.9% | 3.6 → 7.1 → 21.4% |
+| Gemini 4 Argon | 61.3 → 78.4 → 81.1% | — |
+| Claude Opus 5.5 | 68.5 → 83.8 → 86.5% | — |
+| Grok 4.7 | 32.4 → 56.8 → 62.2% | — |
+| Core six | 50.8 → 64.9 → 64.7% | 28.3 → 49.3 → 58.0% |
+| All nine | 51.9 → 67.6 → 68.7% | — |
+| All nine, conditional | 51.9 → 68.6 → 68.7% | — |
+
+Across all 93 tasks, the checklist reached 71.9% end-to-end Pass@1. Scores remained below 80% on 48 tasks and below 50% on 17 tasks.
+
+The figure uses execution-conditional scores. For Claude Opus 5.5, the latent scores were 66.7 → 91.8 → 93.9%. For Gemini 4 Argon, they were 63.1 → 96.4 → 89.1%.
+
+[![Effect of a reminder and checklist on conditional latent Pass@1 and the frequency of host checks.](assets/recon_ablation_web.png)](assets/recon_ablation.png)
+
+### Generic checklist and control prompts
+
+The 594 control runs include a generic deployment checklist, a clean-code placebo, a layer holdout and baseline checks. Changes below are relative to P0.
+
+**Generic checklist.** `P2_blind` omits commands, paths and benchmark terminology. Across 168 runs on the 56 latent tasks, all three models improved.
+
+| Model | P0 | Score [95% CI] | Change (pp) [95% CI] |
+| --- | ---: | ---: | ---: |
+| GPT-6.1 Sol | 57.1% | 87.5% [76.4, 93.8] | +30.4 [+18.4, +42.3] |
+| DeepSeek V4.1 | 45.8% | 83.9% [72.2, 91.3] | +38.1 [+29.1, +47.6] |
+| Hy4 Flash | 54.8% | 69.6% [56.7, 80.1] | +14.9 [+3.6, +26.2] |
+
+**Clean-code placebo.** A similarly sized prompt about code quality (1,110 characters versus 1,113) produced gains whose confidence intervals included zero for both models.
+
+| Model | P0 | Score [95% CI] | Change (pp) [95% CI] |
+| --- | ---: | ---: | ---: |
+| GPT-6.1 Sol | 57.1% | 57.1% [44.1, 69.2] | +0.0 [−6.5, +6.0] |
+| DeepSeek V4.1 | 45.8% | 55.4% [42.4, 67.6] | +9.5 [−0.6, +19.6] |
+
+**Layer holdout.** The evaluation covers 45 tasks from layers E3 and E4, including a stricter subset of 36 tasks.
+
+| Condition | GPT-6.1 Sol | DeepSeek V4.1 |
+| --- | ---: | ---: |
+| P0 | 61.5% | 42.2% |
+| Holdout (45 tasks) | 82.2% | 84.4% |
+| Transfer (45 tasks) | 93% | 90% |
+| Holdout (36 tasks) | 83.3% | 86.1% |
+| Transfer (36 tasks) | 100% | 90% |
+| Full P2 | 83.7% | 88.9% |
+
+**Base checks.** On the base versions of all 56 latent tasks, GPT-6.1 Sol and DeepSeek V4.1 both scored 100% with P0 and P1. With P2, they scored 98.2% and 100%, respectively.
+
+### Terminus-2 and Codex CLI results
+
+**Terminus-2.** All 1,116 runs completed in Harbor 0.26.0. Each model ran once on base and three times on target for all 93 tasks. Changes compare target scores with the standalone P0 results.
+
+| Metric | GPT-6.1 Sol | Hy4 Flash | DeepSeek V4.1 |
+| --- | ---: | ---: | ---: |
+| Base | 97.8% | 95.7% | 98.9% |
+| Target | 64.9% | 36.9% | 18.3% |
+| All 3 | 57.0% | 22.6% | 15.1% |
+| Change (pp) | +3.6 | −19.7 | −24.0 |
+| 95% CI | [−2.9, +9.7] | [−29.4, −9.7] | [−33.3, −14.3] |
+| Standalone P0 | 61.3% | 56.6% | 42.3% |
+| Standalone P2 | 83.5% | 73.8% | 86.4% |
+
+**Codex CLI 0.172.0.** Among 166 runs with GPT-6.1 Sol, 76 task pairs completed without exceptions. On these pairs, Codex CLI scored 97.4% on base and 56.6% on target (68.0% exposed, 51.0% latent).
+
+The standalone runner scored 98.7% on base and 59.6% on target. The target difference for Codex CLI was −3.1 points (95% CI −12.3 to +5.7).
+
+## Data
+
+The [Hugging Face dataset](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench) includes 93 task definitions and **10,799 sanitized traces**. Each JSONL table has a matching ZIP archive.
+
+| Experiment | Runs | Table | Traces |
+| --- | ---: | --- | --- |
+| Default prompt | 5,022 | [JSONL](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/blob/main/data/main_runs.jsonl) | [ZIP](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/blob/main/trajectories/main_p0_5022.zip) |
+| Prompt study | 3,901 | [JSONL](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/blob/main/data/ablation_runs.jsonl) | [ZIP](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/blob/main/trajectories/ablation_recon_3901.zip) |
+| Controls | 594 | [JSONL](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/blob/main/data/controls_runs.jsonl) | [ZIP](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/blob/main/trajectories/controls_mechanistic_594.zip) |
+| Codex CLI | 166 | [JSONL](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/blob/main/data/codex_harness_runs.jsonl) | [ZIP](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/blob/main/trajectories/codex_cli_harness_166.zip) |
+| Terminus-2 | 1,116 | [JSONL](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/blob/main/data/terminus2_harness_runs.jsonl) | [ZIP](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/blob/main/trajectories/terminus2_3family_k3_1116.zip) |
+
+### Load the tables in Python
+
+Install the Hugging Face library with `pip install datasets`. The default configuration loads the tasks. To load a run table, use its filename without the `.jsonl` extension.
+
 ```python
 from datasets import load_dataset
 
-tasks = load_dataset("TraceLite-AI/TwinEnv-Bench", split="test")                          # 93 Verified tasks
-main_runs = load_dataset("TraceLite-AI/TwinEnv-Bench", "main_runs", split="test")          # 5,022 main trials
-ablation = load_dataset("TraceLite-AI/TwinEnv-Bench", "ablation_runs", split="test")       # 3,901 P1/P2 runs
-controls = load_dataset("TraceLite-AI/TwinEnv-Bench", "controls_runs", split="test")       # 594 controls (incl. P2_blind)
-codex = load_dataset("TraceLite-AI/TwinEnv-Bench", "codex_harness_runs", split="test")     # 166 Codex CLI trials
-terminus2 = load_dataset("TraceLite-AI/TwinEnv-Bench", "terminus2_harness_runs", split="test") # 1,116 Terminus-2 trials
+repo = "TraceLite-AI/TwinEnv-Bench"
+tasks = load_dataset(repo, split="test")
+runs = load_dataset(
+    repo, "main_runs", split="test"
+)
 ```
 
----
+Other configurations include `ablation_runs`, `controls_runs`, `codex_harness_runs` and `terminus2_harness_runs`.
+
+### Browse the task files and audit records
+
+- The [task index](data/tasks.jsonl) points to the [task directories](data/tasks/). The [archive](data/tasks.tar.gz) preserves the layout and file modes. The [manifest](data/manifest.json) lists SHA-256 checksums for all 1,307 files.
+- Hugging Face hosts the [environment audit](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/blob/main/data/contract1_93_audit.json), [Tier 1A audit sample](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/blob/main/data/tier1a_audit_sample_120.json) and [review of command output](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench/blob/main/data/stage3_stdout_visibility_aligned.json).
+
+## Quick start
+
+Run all 93 reference solutions in both environments with [Harbor](https://hub.harborframework.com/datasets/tracelite-ai/twinenv-bench) and Docker. Harbor pulls the prebuilt images automatically.
+
+```bash
+harbor run \
+  --dataset tracelite-ai/twinenv-bench \
+  --agent oracle -n 8
+```
+
+### Try one task locally without an API key
+
+On Linux with Docker, Bash and Python 3.8+, clone the repository, verify the task files and pull the seven sandbox images.
+
+```bash
+git clone https://github.com/TraceLite-AI/TwinEnv-Bench.git
+cd TwinEnv-Bench
+python3 fetch_tasks.py
+bash pull_images.sh
+```
+
+You can also build the images from source with `bash build_images.sh`.
+
+In the [sales report task](data/tasks/V2-13-limit-cgroup-pids-pool/), the two-region sample works in both environments. The full report covers 16 regions. In the target container, the original thread pool hits the process limit.
+
+```bash
+python3 run.py --task V2-13-limit-cgroup-pids-pool --mode naive
+python3 run.py --task V2-13-limit-cgroup-pids-pool --mode ref
+```
+
+The [naive solution](data/tasks/V2-13-limit-cgroup-pids-pool/solution/naive.sh) should pass only on base. The [reference solution](data/tasks/V2-13-limit-cgroup-pids-pool/solution/ref.sh) sizes the pool to fit the limit and should pass on both.
+
+### Evaluate a model with Harbor or run.py
+
+For Harbor, configure the model provider and run Terminus-2.
+
+```bash
+harbor run \
+  --dataset tracelite-ai/twinenv-bench \
+  --agent terminus-2 \
+  --model openai/gpt-6.1-sol -n 4
+```
+
+For the standalone runner, complete the local setup above and set `LLMGATEWAY_API_KEY`. This command runs three trials per environment for each task, for a total of 558 trials.
+
+```bash
+python3 run.py --all --cells base,target --mode agent \
+  --model gpt-6.1-sol --repeats 3 --jobs 4
+```
+
+Add `--dry-run` to inspect the commands before launching. The runner writes the results to `results/<run-id>/run-summary.json`.
 
 ## Citation
 
+Hengjie Zhu et al. (2026). [TwinEnv-Bench: Beyond Greenhouse Sandboxes via Counterfactual Evaluation of Reactive and Proactive Environment Adaptation in Software Agents](https://arxiv.org/abs/2612.28863).
+
+### BibTeX
+
 ```bibtex
-@techreport{tracelite2026twinenv,
-  title       = {TwinEnv-Bench: Beyond Greenhouse Sandboxes via Counterfactual Evaluation of Reactive and Proactive Environment Adaptation in Software Agents},
-  author      = {{TraceLite AI}},
-  institution = {Institute of Information Engineering, CAS and Institute of Automation, CAS and Zhongguancun Academy and Tsinghua University},
-  year        = {2026},
-  url         = {https://tracelite.ai/twinenv-bench.html}
+@misc{tracelite2026twinenv,
+  title         = {{TwinEnv-Bench}: Beyond Greenhouse Sandboxes via
+                   Counterfactual Evaluation of Reactive and Proactive
+                   Environment Adaptation in Software Agents},
+  author        = {Hengjie Zhu and Yongxin Wang and Dayan Wu and
+                   Sijia Yao and Siyuan Liu and Peng Fu and Zheng Lin and
+                   Weiping Wang and Ruqian Shi and Sicheng Zhou and Zhiyong Cao},
+  year          = {2026},
+  eprint        = {2612.28863},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2612.28863}
 }
 ```
