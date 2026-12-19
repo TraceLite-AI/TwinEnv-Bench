@@ -8,7 +8,7 @@
 [![arXiv:2612.28863](https://img.shields.io/badge/arXiv-2612.28863-B91C1C?style=flat-square)](https://arxiv.org/abs/2612.28863)
 [![Project page](https://img.shields.io/badge/Project_page-364FC7?style=flat-square)](https://tracelite.ai/twinenv-bench.html)
 [![Interactive leaderboard](https://img.shields.io/badge/Leaderboard-0E879C?style=flat-square&logo=huggingface)](https://huggingface.co/spaces/TraceLite-AI/TwinEnv-Bench)
-[![Hugging Face dataset](https://img.shields.io/badge/Dataset-10%2C799_traces-F59E0B?style=flat-square&logo=huggingface)](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench)
+[![Hugging Face dataset](https://img.shields.io/badge/Dataset-10%2C804_traces-F59E0B?style=flat-square&logo=huggingface)](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench)
 [![Harbor Hub](https://img.shields.io/badge/Harbor_Hub-334155?style=flat-square)](https://hub.harborframework.com/datasets/tracelite-ai/twinenv-bench)
 
 [Scores](#main-leaderboard) · [Findings](#findings) · [Data](#data) · [Quick start](#quick-start) · [Cite](#citation)
@@ -152,7 +152,7 @@ The output revealed the constraint in 73.3% of exposed failures and 49.2% of lat
 
 ### Can a prompt improve the result?
 
-On latent tasks, average Pass@1 rose from **46.0%** with the default prompt to **70.1%** with a short reminder and **74.1%** with a five-point checklist.
+On latent tasks, average Pass@1 rose from **46.0%** with the default prompt to **71.3%** with a short reminder and **75.3%** with a five-point checklist.
 
 #### Prompt results for all nine models
 
@@ -162,22 +162,21 @@ The study adds 3,906 runs across all 93 tasks. The first six models ran three tr
 - **P1** adds a two-sentence reminder to inspect the environment.
 - **P2** adds a five-point checklist.
 
-**Latent Pass@1** scores are percentages. Gain measures P2 minus P0 in percentage points. The last row counts only executed runs.
+**Latent Pass@1** scores are percentages. Gain measures P2 minus P0 in percentage points.
 
 | Model | P0 | P1 | P2 | Gain |
 | --- | ---: | ---: | ---: | ---: |
 | GPT-6.1 Sol | 57.1 | 88.7 | 88.1 | +30.9 |
 | DeepSeek V4.1 Flash | 45.8 | 76.2 | 86.9 | +41.1 |
 | Hy4 Flash | 54.8 | 70.2 | 75.0 | +20.2 |
-| Qwen 3.8 Max | 63.1 | 74.4 | 72.0 | +8.9 |
+| Qwen 3.8 Max | 63.1 | 74.4 | 72.6 | +9.5 |
 | GLM-5.3 Flash | 28.0 | 53.6 | 58.3 | +30.4 |
 | Kimi K3.1 Pro | 10.7 | 25.0 | 34.5 | +23.8 |
-| Gemini 4 Argon | 63.1 | 96.4 | 87.5 | +24.4 |
-| Claude Opus 5.5 | 66.7 | 80.4 | 82.1 | +15.5 |
+| Gemini 4 Argon | 63.1 | 96.4 | 89.3 | +26.2 |
+| Claude Opus 5.5 | 66.7 | 91.1 | 91.1 | +24.4 |
 | Grok 4.7 | 25.0 | 66.1 | 82.1 | +57.1 |
 | Core six | 43.3 | 64.7 | 69.2 | +26.0 |
-| All nine | 46.0 | 70.1 | 74.1 | +28.1 |
-| All nine, conditional | 46.0 | 71.4 | 75.6 | +29.6 |
+| All nine | 46.0 | 71.3 | 75.3 | +29.3 |
 
 **Change from reminder to checklist** on latent tasks, with 95% confidence intervals.
 
@@ -186,15 +185,14 @@ The study adds 3,906 runs across all 93 tasks. The first six models ran three tr
 | GPT-6.1 Sol | −0.6 [−6.0, +4.2] | 11.9% |
 | DeepSeek V4.1 Flash | +10.7 [+3.6, +18.5] | 13.1% |
 | Hy4 Flash | +4.8 [−3.0, +12.5] | 25.0% |
-| Qwen 3.8 Max | −2.4 [−9.5, +4.8] | 28.0% |
+| Qwen 3.8 Max | −1.8 [−8.9, +5.4] | 27.4% |
 | GLM-5.3 Flash | +4.8 [−4.2, +13.7] | 41.7% |
 | Kimi K3.1 Pro | +9.5 [+1.8, +17.9] | 65.5% |
-| Gemini 4 Argon | −8.9 [−17.9, +0.0] | 12.5% |
-| Claude Opus 5.5 | +1.8 [−7.1, +10.7] | 17.9% |
+| Gemini 4 Argon | −7.1 [−16.1, +0.0] | 10.7% |
+| Claude Opus 5.5 | +0.0 [−7.1, +7.1] | 8.9% |
 | Grok 4.7 | +16.1 [+1.8, +30.4] | 17.9% |
 | Core six | +4.6 | 30.8% |
-| All nine | +4.0 | 25.9% |
-| All nine, conditional | +4.2 | 24.4% |
+| All nine | +4.0 | 24.7% |
 
 **Exposed performance and latent reliability** follow the same P0 → P1 → P2 order. Pass³ requires three trials.
 
@@ -206,18 +204,15 @@ The study adds 3,906 runs across all 93 tasks. The first six models ran three tr
 | Qwen 3.8 Max | 66.7 → 69.4 → 57.7% | 41.1 → 60.7 → 55.4% |
 | GLM-5.3 Flash | 44.1 → 70.3 → 58.6% | 16.1 → 32.1 → 46.4% |
 | Kimi K3.1 Pro | 29.7 → 30.6 → 36.9% | 3.6 → 7.1 → 21.4% |
-| Gemini 4 Argon | 61.3 → 78.4 → 81.1% | — |
-| Claude Opus 5.5 | 68.5 → 83.8 → 86.5% | — |
+| Gemini 4 Argon | 61.3 → 83.8 → 81.1% | — |
+| Claude Opus 5.5 | 68.5 → 86.5 → 86.5% | — |
 | Grok 4.7 | 32.4 → 56.8 → 62.2% | — |
 | Core six | 50.8 → 64.9 → 64.7% | 28.3 → 49.1 → 57.7% |
-| All nine | 51.9 → 67.6 → 68.7% | — |
-| All nine, conditional | 51.9 → 68.6 → 68.7% | — |
+| All nine | 51.9 → 68.5 → 68.7% | — |
 
-Across all 93 tasks, the checklist reached 71.9% end-to-end Pass@1. Scores remained below 80% on 48 tasks and below 50% on 17 tasks.
+Across all 93 tasks, the checklist reached 72.7% Pass@1. Scores remained below 80% on 48 tasks and below 50% on 17 tasks.
 
-The figure uses execution-conditional scores. For Claude Opus 5.5, the latent scores were 66.7 → 91.8 → 93.9%. For Gemini 4 Argon, they were 63.1 → 96.4 → 89.1%.
-
-[![Effect of a reminder and checklist on conditional latent Pass@1 and the frequency of host checks.](assets/recon_ablation_web.png)](assets/recon_ablation.png)
+[![Effect of a reminder and checklist on latent Pass@1 and the frequency of host checks.](assets/recon_ablation_web.png)](assets/recon_ablation.png)
 
 ### Generic checklist and control prompts
 
@@ -263,7 +258,7 @@ The 594 control runs include a generic deployment checklist, a clean-code placeb
 | Change (pp) | +3.6 | −19.7 | −24.0 |
 | 95% CI | [−2.9, +9.7] | [−29.4, −9.7] | [−33.3, −14.3] |
 | Standalone P0 | 61.3% | 56.6% | 42.3% |
-| Standalone P2 | 83.5% | 73.8% | 86.4% |
+| Standalone P2 | 83.5% | 73.8% | 86.7% |
 
 **Codex CLI 0.172.0.** Among 166 runs with GPT-6.1 Sol, 76 task pairs completed without exceptions. On these pairs, Codex CLI scored 97.4% on base and 56.6% on target (68.0% exposed, 51.0% latent).
 
