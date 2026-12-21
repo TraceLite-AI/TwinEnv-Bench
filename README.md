@@ -361,7 +361,7 @@ Hengjie Zhu et al. (2026). [TwinEnv-Bench: Beyond Greenhouse Sandboxes via Count
                    Counterfactual Evaluation of Reactive and Proactive
                    Environment Adaptation in Software Agents},
   author        = {Hengjie Zhu and Yongxin Wang and Dayan Wu and
-                   Sijia Yao and Siyuan Liu and Peng Fu and Zheng Lin and
+                   Jingxuan Yu and Sijia Yao and Siyuan Liu and Peng Fu and Zheng Lin and
                    Weiping Wang and Ruqian Shi and Sicheng Zhou and Zhiyong Cao},
   year          = {2026},
   eprint        = {2612.28863},
